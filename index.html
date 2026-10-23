@@ -1202,12 +1202,13 @@ body.dev-mode .debug-snake-button {
 
 <div class="mobile-menu" id="mm">
   <button class="mobile-close" id="mc">&#x2715;</button>
-  <a href="#leistungen" onclick="closeMM()" data-lang="nav-leistungen">Leistungen</a>
-  <a href="#praxen" onclick="closeMM()" data-lang="nav-praxen">Praxen</a>
   <a href="pan-physio_25/preise.html" onclick="closeMM()" data-lang="nav-preise">Preise</a>
-  <a href="#testimonials" onclick="closeMM()" data-lang="nav-testimonials">Rezensionen</a>
   <a href="pan-physio_25/ueber_mich.html" onclick="closeMM()" data-lang="nav-ueber">&#xDC;ber mich</a>
   <a href="pan-physio_25/musikergesundheit.html" onclick="closeMM()" data-lang="nav-musiker">Musikergesundheit</a>
+  <div class="mm-divider"></div>
+  <a href="#leistungen" onclick="closeMM()" data-lang="nav-leistungen">Leistungen</a>
+  <a href="#praxen" onclick="closeMM()" data-lang="nav-praxen">Praxen</a>
+  <a href="#testimonials" onclick="closeMM()" data-lang="nav-testimonials">Rezensionen</a>
   <a href="#kontakt" onclick="closeMM()" data-lang="nav-kontakt">Kontakt</a>
   <div class="mm-divider"></div>
   <a href="#" onclick="closeReviews();openImpressum();closeMM();" style="font-size:13px;opacity:0.5;">Impressum</a>
@@ -1237,13 +1238,9 @@ body.dev-mode .debug-snake-button {
   </a>
 
   <ul class="nav-links">
-    <li><a href="#leistungen" data-lang="nav-leistungen">Leistungen</a></li>
-    <li><a href="#praxen" data-lang="nav-praxen">Praxen</a></li>
     <li><a href="pan-physio_25/preise.html" data-lang="nav-preise">Preise</a></li>
-    <li><a href="#testimonials" data-lang="nav-testimonials">Rezensionen</a></li>
     <li><a href="pan-physio_25/ueber_mich.html" data-lang="nav-ueber">&#xDC;ber mich</a></li>
     <li><a href="pan-physio_25/musikergesundheit.html" data-lang="nav-musiker">Musikergesundheit</a></li>
-    <li><a href="#kontakt" data-lang="nav-kontakt">Kontakt</a></li>
   </ul>
   <div id="lang-switcher">
     <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
@@ -2533,7 +2530,7 @@ function closeGutschein(){
   document.getElementById('gutschein-modal').classList.remove('open');
   document.body.style.overflow='';
 }
-document.getElementById('gutschein-modal').addEventListener('keydown', function(e){
+document.addEventListener('keydown', function(e){
   if(e.key==='Escape') closeGutschein();
 });
 
@@ -2689,7 +2686,7 @@ function escapeHtml(s){
 
 </script>
 <script>
-document.getElementById('footer-year').textContent = new Date().getFullYear();
+document.addEventListener('DOMContentLoaded', function(){ document.getElementById('footer-year').textContent = new Date().getFullYear(); });
 function openWerdegang(){document.getElementById('werdegang-modal').classList.add('open');}
 function closeWerdegang(){document.getElementById('werdegang-modal').classList.remove('open');}
 function openImpressum(){document.getElementById('impressum-modal').classList.add('open');}
@@ -4096,7 +4093,7 @@ document.getElementById('egg4-modal').addEventListener('click', function(e){
     <a href="#kontakt" data-lang="nav-kontakt">Kontakt</a>
     <a href="#" onclick="document.getElementById('impressum-modal').classList.add('open');return false;" data-lang="footer-impressum">Impressum &amp; AGB</a><a href="#" onclick="openDatenschutz();return false;" data-lang="footer-datenschutz">Datenschutz</a>
   </nav>
-  <div class="footer-copy" data-lang="footer-copy">&copy; 2026 PAN Physio. Alle Rechte vorbehalten.</div>
+  <div class="footer-copy" data-lang="footer-copy">&copy; <span id="footer-year">2026</span> PAN Physio. Alle Rechte vorbehalten.</div>
 </footer>
 
 <script>
@@ -4281,7 +4278,7 @@ const TRANSLATIONS = {
     'rv-ph-name':         'Max',
     'rv-ph-ort':          'Wels',
     'rv-ph-text':         'Beschreiben Sie Ihre Erfahrung mit PAN Physio…',
-    'footer-copy':        '\u00a9 2026 PAN Physio. Alle Rechte vorbehalten.',
+    'footer-copy':        '\u00a9 ' + new Date().getFullYear() + ' PAN Physio. Alle Rechte vorbehalten.',
     'footer-impressum':   'Impressum &amp; AGB',
     'footer-datenschutz': 'Datenschutz',
     'agb-info-btn':       'Infos zur Terminabsage',
@@ -4559,7 +4556,7 @@ const TRANSLATIONS = {
     // Codebox
     'scb-label':          'Enter Code',
     // Footer
-    'footer-copy':        '\u00a9 2026 PAN Physio. All rights reserved.',
+    'footer-copy':        '\u00a9 ' + new Date().getFullYear() + ' PAN Physio. All rights reserved.',
     'footer-impressum':   'Legal Notice &amp; Terms',
     'footer-datenschutz': 'Privacy Policy',
     'agb-info-btn':       'Cancellation Info',
