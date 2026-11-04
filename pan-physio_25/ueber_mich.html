@@ -116,6 +116,14 @@ section{padding:100px 0;}
 .portrait-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;display:flex;align-items:center;justify-content:center;}
 .portrait-slide.active{opacity:1;}
 .portrait-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Pfeile der Portrait-Galerie */
+.portrait-pfeil{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(201,168,76,0.45);border-radius:50%;background:rgba(5,8,16,0.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--gold);cursor:pointer;opacity:0.75;transition:opacity .3s,border-color .3s,background .3s;}
+.portrait-pfeil:hover{opacity:1;border-color:var(--gold);background:rgba(5,8,16,0.8);}
+.portrait-pfeil:focus-visible{opacity:1;outline:2px solid var(--gold);outline-offset:2px;}
+.portrait-pfeil.zurueck{left:12px;}
+.portrait-pfeil.vor{right:12px;}
+.portrait-pfeil svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.ueber-portrait.schnell .portrait-slide{transition-duration:.35s;}
 /* Preise */
 #preise{background:var(--bg);padding-top:140px;}
 .preise-split{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
@@ -214,18 +222,20 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;align-i
       <div class="reveal">
         <div class="section-eyebrow" data-lang="eyebrow-ueber">Wer ich bin, f&#xFC;r was ich stehe</div>
         <div class="ueber-portrait" aria-label="Benedikt Panic — PAN Physio">
-          <img class="portrait-slide active" src="../Bilder/ueber-mich/DSC00068.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC00100.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC00168.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09769.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09792.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09798.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09802.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09835.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09872.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09918.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
-          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09969.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide active" src="../Bilder/ueber-mich/DSC09969.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
           <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09985.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09872.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09835.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09802.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09798.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09918.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC00100.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09792.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC09769.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC00168.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <img class="portrait-slide" loading="lazy" src="../Bilder/ueber-mich/DSC00068.jpg" alt="Benedikt Panic, Physiotherapeut PAN Physio Wels" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:contrast(1.05);">
+          <button type="button" class="portrait-pfeil zurueck" data-richtung="-1" aria-label="Vorheriges Bild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5L4.5 8 10 13.5"/></svg></button>
+          <button type="button" class="portrait-pfeil vor" data-richtung="1" aria-label="N&#xE4;chstes Bild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5L11.5 8 6 13.5"/></svg></button>
           <div class="pc tl"></div><div class="pc tr"></div><div class="pc bl"></div><div class="pc br"></div>
         </div>
         <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:200;margin-top:12px;font-family:'DM Sans',sans-serif;">Benedikt Pani&#x107;</p>
@@ -874,15 +884,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // ── PORTRAIT SLIDESHOW ─────────────────────────────────
+// Die Bilder laufen von selbst weiter. Die Pfeile blättern sofort (schnellere Überblendung); danach läuft die Zeit bis zum nächsten Bild neu.
 (function(){
   const slides = document.querySelectorAll('.portrait-slide');
   if(!slides.length) return;
-  let current = 0;
-  setInterval(() => {
+  const box = slides[0].closest('.ueber-portrait');
+  let current = 0, timer;
+  function show(n){
     slides[current].classList.remove('active');
-    current = (current + 1) % slides.length;
+    current = (n + slides.length) % slides.length;
     slides[current].classList.add('active');
-  }, 3500);
+  }
+  function start(){
+    clearInterval(timer);
+    timer = setInterval(() => { if(box) box.classList.remove('schnell'); show(current + 1); }, 3500);
+  }
+  document.querySelectorAll('.portrait-pfeil').forEach(b => b.addEventListener('click', () => {
+    slides.forEach(s => { s.loading = 'eager'; });   // sonst fehlt beim schnellen Blättern ein noch nicht geladenes Bild
+    if(box) box.classList.add('schnell');
+    show(current + Number(b.dataset.richtung));
+    start();
+  }));
+  start();
 })();
 </script>
 <div class="imp-modal" id="werdegang-modal" role="dialog" aria-modal="true" aria-labelledby="wg-title">

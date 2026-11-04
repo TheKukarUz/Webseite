@@ -99,17 +99,22 @@ a{color:inherit;}
 .w-seg button{display:inline-flex;align-items:center;gap:7px;font-family:var(--ui);font-size:13px;padding:7px 15px;border:0;border-radius:999px;background:transparent;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s;}
 .w-seg button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;}
 .w-seg button:hover{color:var(--ink);}
+/* größere Klickfläche (unsichtbar): die Knöpfe sind nur ca. 31 px hoch, das ist am Handy knapp */
+.w-seg button,.w-chip{position:relative;}
+.w-seg button::after,.w-chip::after{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px;}
+.w-list.is-animating .w-item{pointer-events:none;}
 .w-seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);}
 .w-list.is-grid,.w-list.is-grouped{border-top:0;}
 .w-rows{border-top:0;}
 .w-group{margin-bottom:44px;}
 .w-group-title,.w-empty{animation:w-fade .5s ease both;}
-@keyframes w-fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@keyframes w-fade{from{opacity:0.4;transform:translateY(6px);}to{opacity:1;transform:none;}}
 @media(prefers-reduced-motion:reduce){.w-group-title,.w-empty{animation:none;}}
 .w-group-title{display:flex;align-items:baseline;gap:12px;font-family:var(--head);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.2;margin:8px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--rule);}
 .w-group-title span{font-family:var(--ui);font-size:12px;letter-spacing:0.14em;color:var(--muted);}
 .w-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}
 .w-grid .w-item{display:flex;flex-direction:column;position:relative;min-height:250px;padding:26px 26px 24px;gap:0;border:1px solid rgba(22,24,29,0.08);border-radius:20px;background:var(--tile,var(--accent-bg));transition:transform .25s,box-shadow .25s,border-color .25s;}
+.w-grid .w-item::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;}   /* hält die Kachel beim Anheben unter dem Mauszeiger (kein Flackern am Rand) */
 .w-grid .w-item:hover{transform:translateY(-4px);box-shadow:0 14px 28px -14px rgba(22,24,29,0.28);border-color:rgba(22,24,29,0.22);}
 .w-grid .w-item-side{display:contents;}
 .w-grid .w-item-tag{order:1;align-self:flex-start;margin-bottom:18px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.65);color:var(--ink);font-size:11px;line-height:1.5;}

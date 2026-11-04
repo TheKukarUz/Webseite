@@ -157,6 +157,7 @@
   function snapshot(){
     items.forEach(function(it){
       it.rect = it.el.parentNode ? it.el.getBoundingClientRect() : null;
+      it.op = it.rect ? parseFloat(getComputedStyle(it.el).opacity) : 1;   // mitten in einer Animation (schnelles Umschalten) dort weitermachen
     });
   }
   var firstPaint = true;
@@ -164,19 +165,27 @@
     if(firstPaint){ firstPaint = false; return; }
     if(reduceMotion) return;
     var live = items.filter(function(it){ return it.el.parentNode; });
+    // Ändert sich nur das Layout (Liste <-> Kacheln), gleiten die Karten an ihren neuen Platz. Ändert sich die Reihenfolge
+    // (z. B. "Alle Artikel" statt nach Thema), würden sie kreuz und quer fliegen: dann blenden sie nur weich ein.
+    var alt = live.filter(function(it){ return it.rect; });
+    var vorher = alt.slice().sort(function(a, b){ return (a.rect.top - b.rect.top) || (a.rect.left - b.rect.left); });
+    var nachher = alt.slice().sort(function(a, b){ return a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+    var gleiteBleibt = vorher.every(function(it, i){ return it === nachher[i]; });
     live.forEach(function(it){
       var el = it.el;
       el.style.transition = 'none';
-      if(it.rect){
+      if(it.rect && gleiteBleibt){
         var r = el.getBoundingClientRect();
         el.style.transform = 'translate(' + (it.rect.left - r.left) + 'px,' + (it.rect.top - r.top) + 'px)';
-        el.style.opacity = '0.4';
+        el.style.opacity = String(Math.min(it.op, 0.4));
       }else{
         el.style.transform = 'translateY(14px)';
-        el.style.opacity = '0';
+        // schon sichtbare Karten sinken nur auf halbe Deckkraft (und nie unter den Stand der laufenden Animation); nur neu erscheinende starten bei 0
+        el.style.opacity = it.rect ? String(Math.min(it.op, 0.5)) : '0';
       }
     });
     void list.offsetWidth; // Startzustand festschreiben
+    list.classList.add('is-animating');   // bewegte Karten fangen keine Klicks ab (sonst öffnet ein Klick auf einen Knopf versehentlich einen Artikel)
     requestAnimationFrame(function(){
       live.forEach(function(it){
         it.el.style.transition = 'transform .55s cubic-bezier(.22,.8,.2,1), opacity .45s ease';
@@ -186,6 +195,7 @@
       clearTimeout(flipTimer);
       flipTimer = setTimeout(function(){
         live.forEach(function(it){ it.el.style.transition = ''; });
+        list.classList.remove('is-animating');
       }, 650);
     });
   }
