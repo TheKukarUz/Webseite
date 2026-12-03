@@ -1,6 +1,30 @@
 /* PAN Physio — neue Startseite: Sprache, Bewegung, Mausreaktionen.
    Reihenfolge im HTML: translations.js → site.js → kf2.js */
 
+// ══ Überschriften Wort für Wort (Maske) ═══════════════════════════════
+function splitTitel(){
+  document.querySelectorAll('.hero-title,.ph-title,.sec-head .h2').forEach(el => {
+    el.classList.add('split');
+    let n = 0;
+    (function walk(node){
+      Array.from(node.childNodes).forEach(c => {
+        if(c.nodeType === 3){
+          if(!c.nodeValue.trim()) return;
+          const frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(part => {
+            if(!part) return;
+            if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+            const wo = document.createElement('span'); wo.className = 'wo';
+            const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', n++); wi.textContent = part;
+            wo.appendChild(wi); frag.appendChild(wo);
+          });
+          node.replaceChild(frag, c);
+        } else if(c.nodeType === 1 && !c.classList.contains('wo')) walk(c);
+      });
+    })(el);
+  });
+}
+
 // ══ Sprache (DE/EN) ═══════════════════════════════════════════════════
 let currentLang = localStorage.getItem('pan-lang') || 'de';
 
@@ -31,6 +55,7 @@ function setLang(lang){
      document.getElementById('f-checklist').classList.contains('visible')) updateChecklist();
   if(typeof window.kf2Sprache === 'function') window.kf2Sprache();
   const y = document.getElementById('footer-year'); if(y) y.textContent = new Date().getFullYear();
+  splitTitel(); markiereHeute();
 }
 document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 document.addEventListener('DOMContentLoaded', () => { if(currentLang !== 'de') setLang(currentLang); });
@@ -74,8 +99,14 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
 // ══ Kopfzeile, Fortschritt, Mobilmenü ═════════════════════════════════
 (function(){
   const nav = document.getElementById('nav'), bar = document.getElementById('progress');
+  let lastY = window.scrollY;
   function onScroll(){
     nav.classList.toggle('scrolled', window.scrollY > 20);
+    const y = window.scrollY;
+    if(!document.body.classList.contains('menu-open') && !nav.contains(document.activeElement)){
+      if(y > 420 && y > lastY + 6) nav.classList.add('versteckt'); else if(y < lastY - 6 || y < 200) nav.classList.remove('versteckt');
+    }
+    lastY = y;
     const h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
   }
@@ -109,7 +140,7 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
 (function(){
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   document.addEventListener('pointermove', e => {
-    const el = e.target.closest && e.target.closest('.spot,.lz,.pb,#termin-slogan');
+    const el = e.target.closest && e.target.closest('.spot,.lz,.pb,#termin-slogan,#hero,.f-mark');
     if(el){ const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
   }, {passive:true});
 
@@ -173,3 +204,46 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
   host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; m.on = true; }, {passive:true});
   host.addEventListener('pointerleave', () => { m.on = false; });
 })();
+
+
+// ══ Heutiger Tag in den Öffnungszeiten ═══════════════════════════════
+function markiereHeute(){
+  const key = ['praxis-so','praxis-mo','praxis-di','praxis-mi','praxis-do','praxis-fr','praxis-sa'][new Date().getDay()];
+  document.querySelectorAll('.oz .heute').forEach(e => e.classList.remove('heute'));
+  document.querySelectorAll('.oz .tag[data-lang="' + key + '"]').forEach(t => { t.classList.add('heute'); if(t.nextElementSibling) t.nextElementSibling.classList.add('heute'); });
+}
+
+// ══ Leistungen: Vorschaubild am Mauszeiger, Klick öffnet Beschreibung ══
+(function(){
+  const rows = document.querySelectorAll('.lz[data-key]'); if(!rows.length) return;
+  const open = r => { if(typeof openLeistungInfo === 'function') openLeistungInfo(r.dataset.key); };
+  rows.forEach(r => {
+    r.addEventListener('click', () => open(r));
+    const b = r.querySelector('.lz-pfeil'); if(b) b.addEventListener('click', e => { e.stopPropagation(); open(r); });
+  });
+  const box = document.querySelector('.lz-vorschau'); if(!box || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const img = box.querySelector('img'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tx = 0, ty = 0, x = 0, y = 0, rot = 0, raf = 0, an = false;
+  function loop(){
+    raf = 0;
+    const nx = x + (tx - x) * 0.16, ny = y + (ty - y) * 0.16;
+    rot += (Math.max(-9, Math.min(9, (tx - x) * 0.07)) - rot) * 0.2; x = nx; y = ny;
+    box.style.transform = 'translate3d(' + (x + 28).toFixed(1) + 'px,' + (y - 150).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+    if(an || Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) raf = requestAnimationFrame(loop);
+  }
+  rows.forEach(r => {
+    r.addEventListener('pointerenter', e => { img.src = r.dataset.bild; if(!an){ x = tx = e.clientX; y = ty = e.clientY; } an = true; box.classList.add('an'); if(!raf) raf = requestAnimationFrame(loop); });
+    r.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if(reduce){ x = tx; y = ty; } if(!raf) raf = requestAnimationFrame(loop); }, {passive:true});
+    r.addEventListener('pointerleave', () => { an = false; box.classList.remove('an'); });
+  });
+})();
+
+// ══ Porträt im Teaser: sanfte Parallaxe ═══════════════════════════════
+(function(){
+  const bild = document.querySelector('.teaser-bild img'); if(!bild || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = bild.parentNode; let tick = false;
+  function upd(){ tick = false; const r = box.getBoundingClientRect(), vh = window.innerHeight; if(r.bottom < 0 || r.top > vh) return; const p = (r.top + r.height / 2 - vh / 2) / vh; bild.style.transform = 'translateY(' + (p * -44).toFixed(1) + 'px)'; }
+  window.addEventListener('scroll', () => { if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true}); upd();
+})();
+
+splitTitel(); markiereHeute();

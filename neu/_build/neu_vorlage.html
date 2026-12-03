@@ -84,6 +84,7 @@
     <div class="sec-head reveal"><div><div class="eyebrow"><b>01</b><span data-lang="eyebrow-leistungen">Was ich anbiete</span></div><h2 class="h2" data-lang="title-leistungen">Meine <em>Leistungen</em></h2></div></div>
     <div class="lz-list">
 {{LEISTUNGEN}}    </div>
+    <div class="lz-vorschau" aria-hidden="true"><img alt="" width="230" height="307"></div>
     <div class="gift reveal">
       <div class="gift-text">
         <div class="eyebrow"><span data-lang="gutschein-eyebrow">Für Sie oder jemanden, der Ihnen wichtig ist</span></div>
@@ -92,6 +93,19 @@
         <button class="btn" data-magnet onclick="openGutschein()"><span data-lang="btn-gutschein">Gesundheit schenken</span><span class="pfeil">&rarr;</span></button>
       </div>
       <div class="gift-bild"><img loading="lazy" src="img/gutschein.jpg" alt="PAN Physio Gutschein"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ueber-teaser" class="sec" style="padding-top:0">
+  <div class="wrap teaser">
+    <div class="teaser-bild reveal"><img loading="lazy" src="img/ueber-teaser.jpg" width="750" height="1125" alt="Benedikt Panić, Physiotherapeut bei PAN Physio"></div>
+    <div class="teaser-text reveal" style="--d:.1s">
+      <div class="eyebrow"><span data-lang="eyebrow-ueber">Wer ich bin, für was ich stehe</span></div>
+      <p class="teaser-zitat" data-lang="ueber-tagline">Zwischen Symptom und Ursache liegt oft eine Geschichte, die Aufmerksamkeit verdient.</p>
+      <p class="teaser-p" data-lang="ueber-p1">Jeder Mensch bringt seine eigene Geschichte, seine eigenen Gewohnheiten, Belastungen, Gedanken und Muster mit. Genau deshalb interessiert mich Physiotherapie nicht nur als Behandlung einzelner Beschwerden, sondern als Möglichkeit, <strong>den Menschen als Ganzes besser zu verstehen.</strong></p>
+      <p class="teaser-name">Benedikt Panić, BSc</p>
+      <a href="ueber-mich.html" class="btn btn-line" data-magnet><span data-lang="nav-ueber">Über mich</span><span class="pfeil">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -107,6 +121,7 @@
           <address class="praxis-adr">Dragonerstraße 42a<br>4600 Wels, Österreich</address>
           <div><p class="oz-title" data-lang="praxis-oz-title">Öffnungszeiten</p><div class="oz">
 {{OZ_WELS}}</div></div>
+          <a class="textlink praxis-route" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=Dragonerstra%C3%9Fe+42a,+4600+Wels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-lang="praxis-route">Route planen</span></a>
         </div>
       </article>
       <article class="praxis reveal" id="praxis-salzburg" style="--d:.1s">
@@ -116,6 +131,7 @@
           <address class="praxis-adr">Alpenstraße 99<br>5020 Salzburg, Österreich</address>
           <div><p class="oz-title" data-lang="praxis-oz-title">Öffnungszeiten</p><div class="oz">
 {{OZ_SBG}}</div></div>
+          <a class="textlink praxis-route" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=Alpenstra%C3%9Fe+99,+5020+Salzburg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-lang="praxis-route">Route planen</span></a>
         </div>
       </article>
     </div>
@@ -198,16 +214,19 @@
       <a href="#" onclick="oeffne('impressum-modal');return false;" data-lang="footer-impressum">Impressum &amp; AGB</a><a href="#" onclick="openDatenschutz();return false;" data-lang="footer-datenschutz">Datenschutz</a>
     </nav>
     <div class="f-copy">© <span id="footer-year">2026</span> PAN Physio. Alle Rechte vorbehalten.</div>
+    <div class="f-mark spot-f" aria-hidden="true">PAN <em>Physio</em></div>
   </div>
 </footer>
 
 {{M_IMPRESSUM}}
 {{M_DATENSCHUTZ}}
 {{M_GUTSCHEIN}}
+{{M_LEISTUNG}}
 
 {{POPUP}}<script src="translations.js"></script>
 <script src="site.js"></script>
 <script src="kf2.js"></script>
+<script src="ueber-mich.js"></script>
 <script src="../weihnachten.js" defer></script>
 <script src="../pan-glitch.js" defer></script>
 </body>

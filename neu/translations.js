@@ -670,3 +670,7 @@ const TRANSLATIONS = {
 /* Nachträge (fehlten in der alten Seite auf Englisch) */
 Object.assign(TRANSLATIONS.de, {'praxis-sa':'Samstag','praxis-so':'Sonntag','f-whatsapp-hint':'Sie können mich auch gerne per WhatsApp erreichen.'});
 Object.assign(TRANSLATIONS.en, {'praxis-sa':'Saturday','praxis-so':'Sunday','f-whatsapp-hint':'You are also welcome to reach me via WhatsApp.'});
+
+/* Nachträge Runde 2 */
+Object.assign(TRANSLATIONS.de, {'praxis-route':'Route planen'});
+Object.assign(TRANSLATIONS.en, {'praxis-route':'Get directions'});

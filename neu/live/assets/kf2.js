@@ -293,7 +293,12 @@ const PRAXIS_INFO = {
   function kopf(){
     const n = folge().length;
     let segs = '';
-    for(let x = 0; x < n; x++){ const w = (S.fertig || x < S.i) ? 100 : 0; segs += '<span class="kf2-seg"><i style="width:' + w + '%"></i></span>'; }
+    const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    for(let x = 0; x < n; x++){
+      const fertig = S.fertig || x < S.i, aktiv = !S.fertig && x === S.i;
+      segs += '<span class="kf2-st' + (fertig ? ' done' : '') + (aktiv ? ' aktiv' : '') + '"><b class="kf2-dot">' + (fertig ? CHECK : (x + 1)) + '</b>' +
+        (x < n - 1 ? '<span class="kf2-seg"><i' + (fertig ? ' class="voll' + (x === S.i - 1 ? ' neu' : '') + '"' : '') + '></i></span>' : '') + '</span>';
+    }
     return '<div class="kf2-bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + n + '" aria-valuenow="' + (S.fertig ? n : S.i + 1) + '" aria-label="' + esc(tx('fortschritt')) + '">' + segs + '</div>' +
       '<div class="kf2-top"><span>' + (S.i > 0 && !S.fertig ? '<button type="button" class="kf2-back" data-a="zurueck">← ' + esc(tx('zurueck')) + '</button>' : '') + '</span>' +
       '<span class="kf2-count" aria-live="polite">' + esc(S.fertig ? tx('gesendet') : tx('frage').replace('{n}', S.i + 1).replace('{m}', n)) + '</span></div>';

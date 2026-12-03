@@ -185,7 +185,7 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 @media(max-width:860px){.praxen{grid-template-columns:1fr;}}
 
 /* ── Kontakt ───────────────────────────────────────────────────────── */
-.kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:stretch;}
+.kontakt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:52px;align-items:stretch;}
 .termine{padding:26px 28px;border-radius:var(--r);background:var(--accent-bg);border:1px solid var(--rule2);margin-bottom:30px;}
 .termine h3{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:400;font-size:26px;margin-bottom:16px;}
 .termine h3 svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
@@ -368,3 +368,68 @@ button.chip{font-family:var(--ui);cursor:pointer;}
 .skip{position:absolute;left:16px;top:-80px;z-index:500;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;text-decoration:none;transition:top .25s;}
 .skip:focus{top:12px;}
 main:focus{outline:none;}
+
+/* ══ Veredelung (Runde 2) ══════════════════════════════════════════════ */
+/* Seitenwechsel: weiches Überblenden (Browser mit View-Transitions), Kopfzeile bleibt stehen */
+@view-transition{navigation:auto;}
+#nav{view-transition-name:nav;}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;}
+
+/* Kopfzeile fährt beim Runterscrollen weg, beim Hochscrollen zurück */
+#nav{transition:border-color .3s,background .3s,transform .45s var(--ease);}
+#nav.versteckt{transform:translateY(-100%);}
+
+/* Überschriften: Wort für Wort aus der Maske */
+.split.reveal{opacity:1;transform:none;}
+.split .wo{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .09em .16em 0;margin:0 -.09em -.16em 0;}
+.split .wi{display:inline-block;transform:translateY(112%);transition:transform .95s var(--ease);transition-delay:calc(var(--i,0) * 70ms + var(--d,0s));will-change:transform;}
+.split.visible .wi,.visible .split .wi{transform:none;}
+.hero-title em .wo{padding-right:.14em;}
+
+/* Startbereich: Lichtschein folgt dem Mauszeiger */
+#hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(520px circle at var(--mx,60%) var(--my,40%),rgba(43,122,116,0.16),transparent 62%);transition:opacity .6s;}
+#hero:hover::after{opacity:1;}
+
+/* Leistungen: Symbol, Vorschaubild am Mauszeiger, anklickbar */
+.lz{cursor:pointer;}
+.lz-kopf{display:flex;align-items:center;gap:18px;min-width:0;}
+.lz-ico{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--rule);border-radius:50%;color:var(--accent);background:rgba(255,253,248,0.6);transition:background .35s,color .35s,transform .5s var(--ease),border-color .35s;}
+.lz-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.lz:hover .lz-ico{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(-8deg) scale(1.06);}
+button.lz-pfeil{font-family:var(--ui);background:transparent;cursor:pointer;}
+.lz-vorschau{position:fixed;left:0;top:0;z-index:250;width:230px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;box-shadow:0 30px 60px -24px rgba(22,24,29,0.55);transition:opacity .3s;will-change:transform;}
+.lz-vorschau.an{opacity:1;}
+.lz-vorschau img{width:100%;height:100%;object-fit:cover;}
+@media(hover:none),(pointer:coarse){.lz-vorschau{display:none;}}
+@media(max-width:860px){.lz-kopf{gap:14px;}.lz-ico{width:40px;height:40px;}.lz-ico svg{width:19px;height:19px;}}
+
+/* Über-mich-Teaser auf der Startseite */
+.teaser{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center;}
+.teaser-bild{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--paper2);box-shadow:0 30px 60px -36px rgba(22,24,29,0.55);}
+.teaser-bild img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:center top;will-change:transform;}
+.teaser-bild::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,0.45);border-radius:18px;pointer-events:none;}
+.teaser-text .h2{margin-bottom:22px;}
+.teaser-zitat{font-family:var(--head);font-style:italic;font-size:clamp(24px,2.8vw,36px);line-height:1.35;color:var(--ink);margin-bottom:26px;}
+.teaser-text p.teaser-p{font-family:var(--serif);font-size:19px;line-height:1.75;color:var(--ink2);max-width:520px;margin-bottom:34px;}
+.teaser-name{margin-bottom:26px;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);}
+@media(max-width:860px){.teaser{grid-template-columns:1fr;gap:34px;}.teaser-bild{max-width:420px;}}
+
+/* Praxen: heutiger Tag hervorgehoben, Route */
+.oz .tag.heute{color:var(--accent);font-weight:600;}
+.oz .tag.heute::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--accent);vertical-align:middle;box-shadow:0 0 0 4px var(--accent-soft);}
+.oz .zeit.heute,.oz .zu.heute{color:var(--accent);}
+.praxis-route{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;}
+.praxis-route svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+
+/* Rezensionen: große Anführungszeichen */
+.rz{position:relative;}
+.rz::after{content:"\201C";position:absolute;right:22px;top:6px;font-family:var(--head);font-size:92px;line-height:1;color:var(--accent);opacity:.12;pointer-events:none;transition:opacity .4s,transform .5s var(--ease);}
+.rz:hover::after{opacity:.24;transform:translateY(-3px);}
+
+/* Fußzeile: Wortmarke */
+.f-mark{margin:34px -4px -0.2em;font-family:var(--head);font-size:clamp(56px,13vw,172px);line-height:.86;letter-spacing:0.02em;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(246,242,234,0.17);background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(143,195,181,0.55),transparent 70%) no-repeat;-webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:auto;overflow:hidden;}
+.f-mark em{font-style:italic;}
+footer .wrap{position:relative;}
+
+/* Kopfzeile: aktiver Abschnitt auf Unterseiten bleibt markiert */
+@media(prefers-reduced-motion:reduce){.split .wi{transform:none!important;transition:none;}#nav,#nav.versteckt{transition:none;transform:none;}}

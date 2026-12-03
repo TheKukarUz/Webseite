@@ -7,9 +7,20 @@ logo = re.search(r'<a href="#hero" class="nav-logo".*?(<svg.*?</svg>)', old, re.
 logo = logo.replace(' aria-hidden="true"','')
 lk = re.findall(r'data-lang="(lk-title-\w+)">(.*?)</h3>.*?data-lang="(lk-desc-\w+)">(.*?)</p>', old[old.index('<section id="leistungen">'):old.index('<section id="praxen">')], re.S)
 assert len(lk)==5, len(lk)
+ICON = {
+ "physio": '<circle cx="12" cy="5" r="2.2"/><path d="M12 8.2v6M6.5 11.4 12 9.8l5.5 1.6M9 21l3-6.8 3 6.8"/>',
+ "haus": '<path d="M3 11.5 12 4l9 7.5M5.5 10v10.5h13V10M10 20.5v-6h4v6"/>',
+ "regen": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ "mi": '<path d="M4.5 5h11a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H9.5L5.5 18v-3.5h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM19.5 9.5h.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-.5V21l-3.5-3H12"/>',
+ "bgf": '<path d="M4 21V5l9-2v18M13 8l7 2v11M3 21h18M8 8h2M8 12h2M8 16h2"/>',
+}
+MODAL = {"physio":"Physiotherapie","haus":"Hausbesuche","regen":"Mikron&auml;hrstoffe","mi":"Motivational Interviewing","bgf":"Betriebliche"}
 lz = ""
 for i,(tk,tt,dk,dd) in enumerate(lk,1):
-    lz += f'''      <article class="lz reveal" style="--d:{0.05*(i-1):.2f}s"><span class="lz-nr">{i:02d}</span><h3 class="lz-title" data-lang="{tk}">{tt}</h3><p class="lz-desc" data-lang="{dk}">{dd}</p><span class="lz-pfeil" aria-hidden="true">&rarr;</span></article>\n'''
+    k = tk.split("-")[-1]
+    lz += (f'      <article class="lz reveal" style="--d:{0.05*(i-1):.2f}s" data-key="{MODAL[k]}" data-bild="img/leistungen/{k}.jpg"><span class="lz-nr">{i:02d}</span>'
+           f'<div class="lz-kopf"><span class="lz-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICON[k]}</svg></span><h3 class="lz-title" id="lz-t{i}" data-lang="{tk}">{tt}</h3></div>'
+           f'<p class="lz-desc" data-lang="{dk}">{dd}</p><button type="button" class="lz-pfeil" aria-labelledby="lz-t{i}"><span aria-hidden="true">&rarr;</span></button></article>' + chr(10))
 pd = {k:v for k,v in re.findall(r'data-lang="(praxis-(?:wels|sbg)-desc)">(.*?)</p>', old, re.S)}
 rez = json.loads((N/"_build"/"_rez.json").read_text(encoding="utf-8"))
 rz = ""
@@ -29,7 +40,7 @@ oz_s = oz([("praxis-do","Donnerstag","9:00 – 13:00 Uhr","sbg")])
 
 html = open(Path(__file__).parent/"neu_vorlage.html", encoding="utf-8").read()
 for k,v in {"{{LOGO}}":logo,"{{LEISTUNGEN}}":lz,"{{REZENSIONEN}}":rz,"{{WELS_DESC}}":pd["praxis-wels-desc"],"{{SBG_DESC}}":pd["praxis-sbg-desc"],"{{OZ_WELS}}":oz_w,"{{OZ_SBG}}":oz_s,
-            "{{EXTRA_CSS}}":'<link rel="stylesheet" href="popup.css">' + chr(10),"{{POPUP}}":(N/"popup.html").read_text(encoding="utf-8") + chr(10),"{{M_IMPRESSUM}}":modal("impressum"),"{{M_DATENSCHUTZ}}":modal("datenschutz"),"{{M_GUTSCHEIN}}":modal("gutschein")}.items():
+            "{{EXTRA_CSS}}":'<link rel="stylesheet" href="popup.css">' + chr(10),"{{POPUP}}":(N/"popup.html").read_text(encoding="utf-8") + chr(10),"{{M_IMPRESSUM}}":modal("impressum"),"{{M_DATENSCHUTZ}}":modal("datenschutz"),"{{M_GUTSCHEIN}}":modal("gutschein"),"{{M_LEISTUNG}}":modal("leistung")}.items():
     assert k in html, k
     html = html.replace(k, v)
 ld = re.search(r'<script type="application/ld\+json">.*?</script>', old, re.S).group(0)

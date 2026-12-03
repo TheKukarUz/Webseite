@@ -10,7 +10,7 @@ if L.exists(): shutil.rmtree(L)
 
 ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "translations.js", "t-ueber.js", "t-musik.js", "ueber-mich.js"]
 for a in ASSETS: shutil.copy2(N / a, L / "assets" / a)
-for f in (N / "img").iterdir(): shutil.copy2(f, L / "assets" / "img" / f.name)
+shutil.copytree(N / "img", L / "assets" / "img", dirs_exist_ok=True)
 
 old = (ROOT / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
 og_old = re.search(r'<link rel="canonical".*?(?=<link href="https://fonts)', old, re.S).group(0)   # Kopf der alten Startseite (kanonische Adresse, OG, Twitter, Favicon)
