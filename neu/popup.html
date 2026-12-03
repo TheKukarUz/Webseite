@@ -1,0 +1,84 @@
+<!-- ══ GRATIS-PHYSIO-POPUP ═══════════════════════════════════════════════════════════
+     Gilt bis 17.12.2026, 23:59 Uhr (Wiener Zeit); danach erscheint es von selbst nicht mehr (Prüfung im Browser).
+     NACH DER AKTION LÖSCHEN: diesen HTML-Block samt <script> bis "Ende GRATIS-PHYSIO-POPUP", den CSS-Block "GRATIS-PHYSIO-POPUP"
+     weiter oben und das Foto Bilder/gratis-foto.jpg. -->
+<div id="gratis-popup" class="gp" role="dialog" aria-modal="true" aria-labelledby="gp-titel" aria-describedby="gp-lead" hidden>
+  <div class="gp-backdrop" data-gp-close></div>
+  <div class="gp-box" tabindex="-1">
+    <button type="button" class="gp-close" data-gp-close aria-label="Schließen">&times;</button>
+    <div class="gp-inhalt">
+      <p class="gp-eyebrow">Zu meinem Geburtstag</p>
+      <h2 class="gp-titel" id="gp-titel">Gratis Physiotherapie <em>für 3 Menschen</em></h2>
+      <p class="gp-lead" id="gp-lead">Als Danke für ein so erfüllendes Jahr gebe ich an meinem Geburtstag etwas zurück.</p>
+      <ul class="gp-fakten">
+        <li><span>Wann</span>Montag, 21. Dezember 2026, Uhrzeit nach Absprache</li>
+        <li><span>Wo</span>Praxis Wels, Dragonerstraße 42a</li>
+        <li><span>Was</span>60 Minuten: Befund, Behandlung und Tipps für danach</li>
+        <li><span>Plätze</span>3 Plätze, vergeben per Zufall (dazu 2 Nachrückende)</li>
+        <li><span>Anmeldung</span>bis Donnerstag, 17. Dezember 2026, 23:59 Uhr</li>
+      </ul>
+      <a class="gp-btn" href="https://forms.gle/Xm1De6zS9dKGVHj1A" target="_blank" rel="noopener">Jetzt anmelden</a>
+      <p class="gp-klein">Ersetzt keine ärztliche Untersuchung, Heilerfolge werden nicht versprochen. Teilnahme ab 18 Jahren, kein Rechtsanspruch, Bedingungen im Formular.</p>
+    </div>
+    <div class="gp-bild"><img data-src="../Bilder/gratis-foto.jpg" width="800" height="1200" decoding="async" alt="Benedikt Panić lächelt und behandelt in der Praxis den Nacken einer entspannt liegenden Person"></div>
+  </div>
+</div>
+<script>
+(function(){
+  // Bis 17.12.2026, 23:59 Uhr Wiener Zeit (= vor 18.12.2026, 00:00 Uhr +01:00). Danach erscheint das Pop-up nie mehr.
+  if(new Date() >= new Date('2026-12-18T00:00:00+01:00')) return;
+  var KEY = 'pan-gratis-popup-gesehen';   // sessionStorage: pro Sitzung nur einmal, kein Cookie, kein Tracking
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  if(/^#(impressum|datenschutz)$/.test(location.hash)) return;   // Aufruf aus der Wissensplattform: dort öffnet sich das Fenster, nicht dazwischenfunken
+  var pop = document.getElementById('gratis-popup');
+  if(!pop) return;
+  var box = pop.querySelector('.gp-box');
+  var bild = pop.querySelector('img');
+  var offen = false, davor = null, htmlOverflow = '';
+
+  function fokussierbar(){ return [].slice.call(pop.querySelectorAll('a[href],button:not([disabled])')); }
+  function anderesOffen(){ return !!document.querySelector('[class*="modal"].open,#egg-modal.open,.mobile-menu.open'); }
+
+  function oeffnen(){
+    if(offen || anderesOffen()) return;   // z. B. Impressum über #impressum geöffnet: nicht dazwischenfunken
+    offen = true;
+    davor = document.activeElement;
+    htmlOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    pop.hidden = false;
+    requestAnimationFrame(function(){ pop.classList.add('open'); box.focus({preventScroll:true}); });
+  }
+  function schliessen(){
+    if(!offen) return;
+    offen = false;
+    try{ sessionStorage.setItem(KEY, '1'); }catch(e){}
+    pop.classList.remove('open');
+    document.documentElement.style.overflow = htmlOverflow;
+    setTimeout(function(){ pop.hidden = true; }, 360);
+    if(davor && davor.focus && document.contains(davor)) davor.focus({preventScroll:true});
+  }
+
+  pop.addEventListener('click', function(e){
+    if(e.target.closest('[data-gp-close]')) schliessen();
+    else if(e.target.closest('.gp-btn')) setTimeout(schliessen, 0);   // das Formular öffnet in neuem Tab
+  });
+  document.addEventListener('keydown', function(e){
+    if(!offen) return;
+    if(e.key === 'Escape'){ e.preventDefault(); schliessen(); return; }
+    if(e.key !== 'Tab') return;
+    var f = fokussierbar(); if(!f.length) return;
+    var erstes = f[0], letztes = f[f.length - 1], aktiv = document.activeElement;
+    if(!pop.contains(aktiv)){ e.preventDefault(); erstes.focus(); }
+    else if(e.shiftKey && (aktiv === erstes || aktiv === box)){ e.preventDefault(); letztes.focus(); }
+    else if(!e.shiftKey && aktiv === letztes){ e.preventDefault(); erstes.focus(); }
+  });
+
+  // Das Foto wird erst hier geladen: nach Ablauf oder bei schon gesehenem Pop-up wird nichts übertragen.
+  // Öffnen, sobald das Foto da ist (spätestens nach 3 s), unabhängig davon, wie lange die übrige Seite noch lädt.
+  bild.src = bild.getAttribute('data-src');
+  var gezeigt = false;
+  function einmal(){ if(gezeigt) return; gezeigt = true; setTimeout(oeffnen, 700); }
+  if(bild.complete) einmal(); else { bild.addEventListener('load', einmal); bild.addEventListener('error', einmal); setTimeout(einmal, 3000); }
+})();
+</script>
+<!-- ══ Ende GRATIS-PHYSIO-POPUP ═══════════════════════════════════════════════════ -->

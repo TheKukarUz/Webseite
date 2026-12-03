@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAN Physio — Physiotherapie in Wels &amp; Salzburg</title>
+<meta name="description" content="Physiotherapie in Wels &amp; Salzburg: Bewegungsanalyse, Hausbesuche und Spezialisierung auf Musikergesundheit. Jetzt Termin bei PAN Physio vereinbaren.">
+<!-- ENTWURF des neuen Erscheinungsbilds: bewusst nicht für Suchmaschinen, bis er freigegeben ist -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="kf2.css">
+<link rel="stylesheet" href="../weihnachten.css">
+<link rel="stylesheet" href="popup.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "PhysicalTherapist",
+      "@id": "https://www.pan-physio.com/#organization",
+      "name": "PAN Physio",
+      "image": "https://www.pan-physio.com/Bilder/Og-Image.png",
+      "url": "https://www.pan-physio.com/",
+      "email": "benedikt@pan-physio.com",
+      "priceRange": "€€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Dragonerstraße 42a",
+        "addressLocality": "Wels",
+        "postalCode": "4600",
+        "addressCountry": "AT"
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "08:00", "closes": "15:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "22:00" }
+      ],
+      "areaServed": [
+        { "@type": "City", "name": "Wels" },
+        { "@type": "City", "name": "Salzburg" }
+      ],
+      "availableLanguage": ["German", "English"],
+      "knowsAbout": ["Physiotherapie", "Musikergesundheit", "Bewegungsanalyse", "Manuelle Therapie", "Mikronährstoffberatung", "Prävention"],
+      "employee": { "@id": "https://www.pan-physio.com/#benedikt" },
+      "department": {
+        "@type": "PhysicalTherapist",
+        "@id": "https://www.pan-physio.com/#salzburg",
+        "name": "PAN Physio – Praxis Salzburg",
+        "parentOrganization": { "@id": "https://www.pan-physio.com/#organization" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Alpenstraße 99",
+          "addressLocality": "Salzburg",
+          "postalCode": "5020",
+          "addressCountry": "AT"
+        },
+        "description": "Jeden zweiten Donnerstag, 9:00–13:00 Uhr (nach Vereinbarung)."
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.pan-physio.com/#benedikt",
+      "name": "Benedikt Panić",
+      "jobTitle": "Physiotherapeut",
+      "worksFor": { "@id": "https://www.pan-physio.com/#organization" },
+      "email": "benedikt@pan-physio.com",
+      "url": "https://www.pan-physio.com/pan-physio_25/ueber_mich.html"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.pan-physio.com/#website",
+      "url": "https://www.pan-physio.com/",
+      "name": "PAN Physio",
+      "publisher": { "@id": "https://www.pan-physio.com/#organization" },
+      "inLanguage": ["de", "en"]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="progress"></div>
+
+<header id="nav">
+  <a class="skip" href="#main" data-skip>Zum Inhalt springen</a>
+  <div class="nav-in">
+    <a href="#hero" class="brand" aria-label="PAN Physio">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794.09 744.58">
+      <path d="M150.72,24.69c-10.43-1.39-22.2-4.33-31.85-8.47-7.12-3.05-16.95-7.98-19.14-16.22,7.27,2.55,16.1,4.45,23.78,5,124.76,8.99,359.17-41.88,420.74,104.17,40.76,96.68-30.61,177.87-114.35,215.36-118.26,52.95-389.33,44.07-401,219.38-13.25,199,297.13,223.24,311.11,14.95l.1-198.24c24.62-5.55,48.72-12.14,72.22-19.91-.19,25.51.26,51.07.08,76.6-.79,111.13,13.54,226.35-95.64,294.41-142.73,88.98-349.08-12.11-311.99-190.3,36.68-176.21,286.77-149.81,403.49-223.47,108.94-68.76,99.62-229.74-30.48-264.19-49.85-13.2-105.12-5.13-156.3-7.41v324.24l-70.75,19.75V24.69Z"/>
+      <path d="M417.29,455.92v-21.38c92.14-15.32,215.77-32.93,245.98-138.25,26.69-93.04-19.38-182.99-117.06-198.32-4.1-9.14-9.89-18.3-17.05-25.52,39.72.92,82.74,7.43,118.5,25.46,112.44,56.71,125.3,189.76,31.25,271.63-73.45,63.94-171.12,66.04-261.62,86.39Z"/>
+      <path d="M411.66,94.5l1.72,190.77c-21.87,16.7-48.35,26.65-74.31,34.82V94.5c-15.19-4.81-32.74-7.27-44.77-18.54-1.43-1.34-7.58-6.77-5.85-8.48,15.23,6.83,32.01,4.64,48.16,4.99,18.01.39,28.83.27,60.64,0,19-.16,42.28-.04,42.28-.04,2.68,2.58,5.52,5.58,8.38,9.03,3.68,4.44,6.65,8.74,9.04,12.64-1.41.01-15.26.14-45.27.4Z"/>
+      <path d="M221.47,386.79v180.23c0,10.31-5.33,19.7-7.34,23.93-13.07,27.44-45.3,42.58-74.93,41.07,5.7-8.83,10.29-18.12,11.5-28.8l.28-192.29c1.14-3.35,25.9-11.63,31.06-13.37,12.85-4.34,26.24-7.62,39.43-10.76Z"/>
+    </svg>
+      <span class="brand-name nav-brand">PAN <em>Physio</em></span>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-ind" aria-hidden="true"></li>
+      <li><a href="preise.html" data-lang="nav-preise">Preise</a></li>
+      <li><a href="ueber-mich.html" data-lang="nav-ueber">Über mich</a></li>
+      <li><a href="musikergesundheit.html" data-lang="nav-musiker">Musikergesundheit</a></li>
+      <li><a href="../pan-physio_25/wissen.html" data-lang="nav-wissen">Wissen</a></li>
+    </ul>
+    <div class="lang"><button data-set-lang="de" class="active">DE</button><button data-set-lang="en">EN</button></div>
+    <a href="#kontakt" class="btn btn-klein" data-magnet><span data-lang="nav-cta">Termin buchen</span></a>
+    <button class="nav-burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="mmenu" aria-label="Menü">
+  <a href="preise.html" data-lang="nav-preise">Preise</a>
+  <a href="ueber-mich.html" data-lang="nav-ueber">Über mich</a>
+  <a href="musikergesundheit.html" data-lang="nav-musiker">Musikergesundheit</a>
+  <a href="../pan-physio_25/wissen.html" data-lang="nav-wissen">Wissen</a>
+  <a href="#kontakt" data-lang="nav-cta">Termin buchen</a>
+  <div class="lang"><button data-set-lang="de" class="active">DE</button><button data-set-lang="en">EN</button></div>
+</nav>
+
+<main id="main">
+<section id="hero">
+  <canvas class="ribbon" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="eyebrow hero-eyebrow"><span data-lang="hero-eyebrow">Physiotherapie — Wahltherapeut</span></div>
+    <h1 class="hero-title reveal" data-lang="hero-title">Du im Mittelpunkt.<br><em>Gemeinsam zu mehr.</em></h1>
+    <p class="hero-tagline reveal" style="--d:.1s" data-lang="hero-tagline">Individuelle Therapie nach Maß — in der Praxis oder direkt bei Ihnen zuhause.</p>
+    <div class="hero-cta reveal" style="--d:.2s">
+      <a href="#kontakt" class="btn" data-magnet><span data-lang="nav-cta">Termin buchen</span><span class="pfeil">&rarr;</span></a>
+      <a href="#leistungen" class="btn btn-line" data-magnet><span data-lang="sat-leistungen">Leistungen</span></a>
+    </div>
+  </div>
+  <div class="wrap hero-chips reveal" style="--d:.3s">
+    <a class="chip" href="#kontakt"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-lang="sat-kontakt">Kontakt</span></a>
+    <a class="chip" href="ueber-mich.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span data-lang="sat-ueber">Über mich</span></a>
+    <a class="chip" href="#preise"><svg viewBox="0 0 24 24"><path d="M17 7a6 6 0 1 0 0 10M5 10h9M5 14h9"/></svg><span data-lang="sat-preise">Preise</span></a>
+    <a class="chip" href="#rezensionen"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 6.1 6.4.5-5 4.2 1.6 6.3L12 16.9 6.4 20.1 8 13.8 3 9.6l6.4-.5z"/></svg><span data-lang="sat-testimonials">Rezensionen</span></a>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
+
+<section id="termin-slogan">
+  <div class="wrap">
+    <h2 class="ts-title reveal"><span data-lang="ts-title">Termin auf Wunsch zu späten Uhrzeiten, an Wochenenden und <em>ohne Wartezeiten</em></span><span class="ts-info" tabindex="0" role="button" aria-label="Info zur Terminverfügbarkeit"><span class="ts-info-icon">i</span><span class="ts-info-tip" data-lang="ts-info-tip">Um dieses Versprechen einzuhalten, werden wöchentlich innerhalb der regulären Arbeitszeiten gezielt Termine für Notfälle und besonders dringende Fälle freigehalten. Ausgenommen sind Abwesenheitszeiten, etwa durch Urlaub oder Fortbildungen.</span></span></h2>
+    <p class="ts-sub reveal" data-lang="ts-sub">Bei anderen noch auf der Warteliste — bei mir schon in der Therapie.</p>
+    <a href="#kontakt" class="btn btn-hell reveal" data-magnet><span data-lang="ts-cta">Jetzt Termin buchen</span><span class="pfeil">&rarr;</span></a>
+  </div>
+</section>
+
+<section id="leistungen" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow"><b>01</b><span data-lang="eyebrow-leistungen">Was ich anbiete</span></div><h2 class="h2" data-lang="title-leistungen">Meine <em>Leistungen</em></h2></div></div>
+    <div class="lz-list">
+      <article class="lz reveal" style="--d:0.00s"><span class="lz-nr">01</span><h3 class="lz-title" data-lang="lk-title-physio">Physiotherapie &amp; Bewegungstherapie</h3><p class="lz-desc" data-lang="lk-desc-physio">Individuell angepasste Therapie zur Verbesserung von Beweglichkeit, Belastbarkeit und k&ouml;rperlicher Funktion &mdash; evidenzbasiert, aufmerksam und auf die pers&ouml;nliche Lebensrealit&auml;t abgestimmt.</p><span class="lz-pfeil" aria-hidden="true">&rarr;</span></article>
+      <article class="lz reveal" style="--d:0.05s"><span class="lz-nr">02</span><h3 class="lz-title" data-lang="lk-title-haus">Hausbesuche</h3><p class="lz-desc" data-lang="lk-desc-haus">Therapeutische Betreuung im gewohnten Umfeld. Besonders sinnvoll bei eingeschr&auml;nkter Mobilit&auml;t, nach Operationen oder wenn der Weg in die Praxis zus&auml;tzlichen Stress verursacht.</p><span class="lz-pfeil" aria-hidden="true">&rarr;</span></article>
+      <article class="lz reveal" style="--d:0.10s"><span class="lz-nr">03</span><h3 class="lz-title" data-lang="lk-title-regen">Regeneration &amp; Gesundheitsfaktoren</h3><p class="lz-desc" data-lang="lk-desc-regen">Gesundheit wird von vielen Faktoren beeinflusst. Deshalb flie&szlig;en bei Bedarf auch Themen wie Stressregulation, Schlaf, Belastungsmanagement, K&ouml;rperwahrnehmung sowie Grundlagen der Mikron&auml;hrstoffversorgung in die therapeutische Betrachtung mit ein &mdash; immer individuell und alltagsnah.</p><span class="lz-pfeil" aria-hidden="true">&rarr;</span></article>
+      <article class="lz reveal" style="--d:0.15s"><span class="lz-nr">04</span><h3 class="lz-title" data-lang="lk-title-mi">Motivational Interviewing</h3><p class="lz-desc" data-lang="lk-desc-mi">Gespr&auml;chsorientierter Ansatz zur F&ouml;rderung nachhaltiger Ver&auml;nderungen. Ziel ist nicht kurzfristige Motivation, sondern langfristige Selbstwirksamkeit und ein besseres Verst&auml;ndnis f&uuml;r den eigenen K&ouml;rper.</p><span class="lz-pfeil" aria-hidden="true">&rarr;</span></article>
+      <article class="lz reveal" style="--d:0.20s"><span class="lz-nr">05</span><h3 class="lz-title" data-lang="lk-title-bgf">Betriebliche Gesund&shy;heitspr&auml;vention</h3><p class="lz-desc" data-lang="lk-desc-bgf">Gesundheitsf&ouml;rdernde Workshops und Ma&szlig;nahmen f&uuml;r Unternehmen und Firmen &mdash; zu Themen wie ergonomisches Arbeiten, Belastungsmanagement und gesundheitsf&ouml;rdernde Bewegung im Berufsalltag. Praxisnah, nachhaltig und auf den Arbeitsalltag abgestimmt.</p><span class="lz-pfeil" aria-hidden="true">&rarr;</span></article>
+    </div>
+    <div class="gift reveal">
+      <div class="gift-text">
+        <div class="eyebrow"><span data-lang="gutschein-eyebrow">Für Sie oder jemanden, der Ihnen wichtig ist</span></div>
+        <h2 class="h2" data-lang="gutschein-title">Gesundheit schenken</h2>
+        <p data-lang="gutschein-p2">Die Gutscheine sind individuell auf einen frei wählbaren Betrag ausstellbar und werden als hochwertige physische Gutscheinkarte erstellt.</p>
+        <button class="btn" data-magnet onclick="openGutschein()"><span data-lang="btn-gutschein">Gesundheit schenken</span><span class="pfeil">&rarr;</span></button>
+      </div>
+      <div class="gift-bild"><img loading="lazy" src="img/gutschein.jpg" alt="PAN Physio Gutschein"></div>
+    </div>
+  </div>
+</section>
+
+<section id="praxen" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow"><b>02</b><span data-lang="eyebrow-praxen">Standorte</span></div><h2 class="h2" data-lang="title-praxen">Meine <em>Praxen</em></h2></div></div>
+    <div class="praxen">
+      <article class="praxis reveal" id="praxis-wels">
+        <div class="praxis-bild"><img loading="lazy" src="img/praxis-wels.jpg" alt="Praxis Wels"><div class="praxis-ort"><b>Wels</b><span data-lang="praxis-wels-region">Oberösterreich</span></div></div>
+        <div class="praxis-body">
+          <p class="praxis-desc" data-lang="praxis-wels-desc">Eine meiner Räumlichkeiten befindet sich direkt im Anytime Fitness in Wels. Die moderne Umgebung bietet ideale Voraussetzungen für eine aktive und praxisnahe Therapie. Neben der physiotherapeutischen Behandlung können Bewegungsabläufe gezielt analysiert, Übungen direkt umgesetzt und der Übergang in ein selbstständiges Training optimal begleitet werden.<br><br>Die Therapie richtet sich dabei nicht nur an sportlich aktive Menschen, sondern an alle Personen, die ihre Beweglichkeit, Belastbarkeit und Lebensqualität nachhaltig verbessern möchten.</p>
+          <address class="praxis-adr">Dragonerstraße 42a<br>4600 Wels, Österreich</address>
+          <div><p class="oz-title" data-lang="praxis-oz-title">Öffnungszeiten</p><div class="oz">
+<span class="tag" data-lang="praxis-mo">Montag</span><span class="zu" data-lang="praxis-geschlossen">geschlossen</span>
+<span class="tag" data-lang="praxis-di">Dienstag</span><span class="zu" data-lang="praxis-geschlossen">geschlossen</span>
+<span class="tag" data-lang="praxis-mi">Mittwoch</span><div class="zeit">8:00 – 15:00 Uhr</div>
+<span class="tag" data-lang="praxis-do">Donnerstag</span><span class="zu" data-lang="praxis-geschlossen">geschlossen</span>
+<span class="tag" data-lang="praxis-fr">Freitag</span><div class="zeit">8:00 – 22:00 Uhr</div>
+<span class="tag" data-lang="praxis-sa">Samstag</span><div class="zeit">8:00 – 22:00 Uhr<small data-lang="praxis-vereinbarung">nach Vereinbarung</small></div>
+<span class="tag" data-lang="praxis-so">Sonntag</span><div class="zeit">8:00 – 22:00 Uhr<small data-lang="praxis-vereinbarung">nach Vereinbarung</small></div>
+</div></div>
+        </div>
+      </article>
+      <article class="praxis reveal" id="praxis-salzburg" style="--d:.1s">
+        <div class="praxis-bild"><img loading="lazy" src="img/praxis-salzburg.jpg" alt="Praxis Salzburg"><div class="praxis-ort"><b>Salzburg</b><span data-lang="praxis-sbg-region">Salzburg</span></div></div>
+        <div class="praxis-body">
+          <p class="praxis-desc" data-lang="praxis-sbg-desc">Mein zweiter Praxisstandort befindet sich im 50plus Center in Salzburg. Das Center ist auf die Bedürfnisse älterer Menschen ausgerichtet und bietet ein Umfeld, in dem Bewegung, Selbstständigkeit und Lebensqualität im Mittelpunkt stehen.<br><br>Meine Räumlichkeit ist in diese Struktur eingebunden und ermöglicht physiotherapeutische Betreuung in ruhiger und persönlicher Atmosphäre. Der Standort eignet sich besonders für Menschen, die ihre Mobilität erhalten, im Alltag sicherer werden oder nach gesundheitlichen Veränderungen gezielt begleitet werden möchten.</p>
+          <address class="praxis-adr">Alpenstraße 99<br>5020 Salzburg, Österreich</address>
+          <div><p class="oz-title" data-lang="praxis-oz-title">Öffnungszeiten</p><div class="oz">
+<span class="tag" data-lang="praxis-do">Donnerstag</span><div class="zeit">9:00 – 13:00 Uhr<small data-lang="praxis-sbg-note">jeden zweiten Donnerstag</small></div>
+</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow"><b>03</b><span data-lang="eyebrow-kontakt">Ich freue mich auf Sie</span></div><h2 class="h2" data-lang="title-kontakt">Termin <em>vereinbaren</em></h2></div></div>
+    <div class="kontakt">
+      <div class="reveal">
+        <div class="termine">
+          <h3><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M15 5v8M33 5v8"/><path d="M14 26h4M22 26h4M30 26h4M14 33h4M22 33h4M30 33h4" stroke-width="2.6"/></svg><span data-lang="termine-title">Termine</span></h3>
+          <div class="t-rows">
+            <div class="t-ort" data-lang="termine-wels">Praxis Wels</div><div class="t-zeit" data-lang="termine-wels-zeit">Mi 8–15 · Fr 8–22 Uhr<br>Sa, So 8–22 Uhr nach Vereinbarung</div>
+            <div class="t-ort" data-lang="termine-sbg">Praxis Salzburg</div><div class="t-zeit" data-lang="termine-sbg-zeit">Jeden zweiten Donnerstag, 9–13 Uhr</div>
+            <div class="t-ort" data-lang="termine-haus">Hausbesuch</div><div class="t-zeit" data-lang="termine-haus-zeit">Nach Vereinbarung</div>
+          </div>
+          <p class="t-lead" data-lang="termine-lead">Fragen Sie gerne unverbindlich einen Termin an.</p>
+        </div>
+        <div class="k-info">
+          <div class="ki"><div class="ki-label" data-lang="kontakt-tel">Telefon</div><div class="ki-val"><a class="ki-link" href="tel:+436507711308">+43 (0) 650 7711308</a></div><p class="ki-hint" data-lang="f-whatsapp-hint">Sie können mich auch gerne per WhatsApp erreichen.</p></div>
+          <div class="ki"><div class="ki-label" data-lang="kontakt-email">E-Mail</div><div class="ki-val"><a class="ki-link" href="mailto:benedikt@pan-physio.com">benedikt@pan-physio.com</a></div></div>
+          <div class="ki"><div class="ki-label" data-lang="kontakt-adresse">Adresse</div><div class="ki-val"><a class="ki-link" href="#praxis-wels" onclick="zeigePraxis('wels');return false;">Dragonerstraße 42a, 4600 Wels</a><br><a class="ki-link" href="#praxis-salzburg" onclick="zeigePraxis('salzburg');return false;">Alpenstraße 99, 5020 Salzburg</a></div></div>
+        </div>
+      </div>
+      <div class="k-form reveal" style="--d:.1s">
+        <div class="kf kf2" id="kf2" role="region" aria-label="Terminanfrage">
+          <noscript><p>Bitte schreiben Sie mir an <a href="mailto:benedikt@pan-physio.com">benedikt@pan-physio.com</a> oder rufen Sie an: +43 (0) 650 7711308.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rezensionen" class="sec" style="padding-top:0">
+  <span id="testimonials" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow"><b>04</b><span data-lang="eyebrow-testimonials">Stimmen meiner Patienten</span></div><h2 class="h2" data-lang="title-testimonials">Rezensionen, die <em>zählen</em></h2></div></div>
+    <div class="rez">
+      <figure class="rz spot reveal" style="--d:0.00s"><div class="rz-sterne" aria-label="5 von 5 Sternen">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><blockquote class="rz-text">&ldquo;Ich habe &uuml;ber Anytime Fitness in Wels den Kontakt zu Benni bekommen. Er hat mir sehr geholfen meine Achillodynie wieder in den Griff zu bekommen. Neben der kompetenen und abwechlungsreichen Therapieeinheiten hat er mir immer wieder neue &Uuml;bungen gezeigt und war sehr um meinen Heilungsfortschritt bem&uuml;ht. Benni ist ein sehr sympathischer, kompetenter und kommunikativer junger Mann mit Visionen nicht nur in seinem Fachgebiet. W&auml;hrend der Therapieeinheiten hatten wir interessante Gespr&auml;che und ich kann ihn nur weiterempfehlen.&rdquo;</blockquote><figcaption class="rz-autor">&mdash; G&uuml;nter</figcaption></figure>
+      <figure class="rz spot reveal" style="--d:0.06s"><div class="rz-sterne" aria-label="5 von 5 Sternen">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><blockquote class="rz-text">&ldquo;Ich hatte selten das Gef&uuml;hl, so genau geh&ouml;rt zu werden. Es wird wirklich nachgefragt, statt gleich loszulegen &ndash; und die Behandlung setzt dann genau dort an, wo es n&ouml;tig ist = hohe fachliche Kompetenz. Ich war schneller wieder fit, als ich gedacht h&auml;tte. Sehr gerne weiterempfohlen!&rdquo;</blockquote><figcaption class="rz-autor">&mdash; Lisa, <span style="opacity:.6">Salzburg</span></figcaption></figure>
+      <figure class="rz spot reveal" style="--d:0.12s"><div class="rz-sterne" aria-label="5 von 5 Sternen">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><blockquote class="rz-text">&ldquo;Ich bin durch einen gl&uuml;cklichen Zufall auf Benedikt gesto&szlig;en und seitdem begleitet er meine Mama zuverl&auml;ssig auf ihrem Weg &ndash; erst mit Hausbesuchen, mittlerweile direkt im Pflegeheim. Was mich besonders beeindruckt: er nimmt meine Mama genau so an, wie sie an dem jeweiligen Tag gerade ist, und findet immer genau das, was sie in diesem Moment braucht. Bei &auml;lteren Menschen kann sich das von Tag zu Tag &auml;ndern, und oft ist es gar nicht nur die Therapie an sich, sondern einfach jemand, der da ist und zuh&ouml;rt. Genau das bringt Benedikt mit: fachlich f&auml;hig und gleichzeitig sehr einf&uuml;hlsam. Ich kann ihn zu 100% weiterempfehlen und bin sehr dankbar, dass wir ihn gefunden haben.&rdquo;</blockquote><figcaption class="rz-autor">&mdash; Nicole, <span style="opacity:.6">Wels</span></figcaption></figure>
+      <figure class="rz spot reveal" style="--d:0.00s"><div class="rz-sterne" aria-label="5 von 5 Sternen">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><blockquote class="rz-text">&ldquo;Seit 2024 werde ich von Benedikt wegen einer neurologischen Erkrankung behandelt, haupts&auml;chlich im Rahmen von Hausbesuchen. Als ehemaliger Sportler bin ich Patient bei ihm. Benedikt ist der ideale Physiotherapeut; im Laufe der Jahre habe ich seine Fachkompetenz, sein Einf&uuml;hlungsverm&ouml;gen, sein Engagement und seine Freundlichkeit sehr sch&auml;tzen gelernt.&rdquo;</blockquote><figcaption class="rz-autor">&mdash; Klaus, <span style="opacity:.6">Salzburg</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="preise" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow"><b>05</b><span data-lang="eyebrow-preise">Transparente Kosten</span></div><h2 class="h2" data-lang="title-preise">Meine <em>Preise</em></h2></div></div>
+    <div class="preise">
+      <div class="pb spot reveal">
+        <h3 class="pb-title" data-lang="pb-title-praxis">In der Praxis</h3>
+        <p class="pb-sub" data-lang="pb-sub-praxis">Behandlung in einer meiner Praxen</p>
+        <ul><li><span class="dur">30 Minuten</span><span class="price">55,– €</span></li><li><span class="dur">45 Minuten</span><span class="price">75,– €</span></li><li><span class="dur">60 Minuten</span><span class="price">95,– €</span></li></ul>
+      </div>
+      <div class="pb featured spot reveal" style="--d:.1s">
+        <span class="pb-badge">Empfohlen</span>
+        <h3 class="pb-title" data-lang="preis-haus">Hausbesuch</h3>
+        <p class="pb-sub" data-lang="pb-sub-haus">Therapie direkt bei Ihnen zuhause</p>
+        <ul><li><span class="dur">30 Minuten</span><span class="price">80,– €</span></li><li><span class="dur">45 Minuten</span><span class="price">100,– €</span></li><li><span class="dur">60 Minuten</span><span class="price">125,– €</span></li></ul>
+      </div>
+      <div class="pb breit spot reveal">
+        <div><h3 class="pb-title" data-lang="pb-title-bgf">Betriebliche Gesundheitsförderung</h3><p class="pb-sub" data-lang="pb-sub-bgf">Workshop für Unternehmen &amp; Firmen</p></div>
+        <span class="price" data-lang="preis-anfrage">Preis auf Anfrage</span>
+      </div>
+    </div>
+    <p class="preis-note reveal" data-lang="preis-disclaimer">Die Verrechnung erfolgt als Wahltherapie. Eine teilweise Rückerstattung durch die gesetzliche Krankenkasse ist je nach Versicherung und Verordnung möglich.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <p class="f-claim" data-lang="hero-title">Du im Mittelpunkt.<br><em>Gemeinsam zu mehr.</em></p>
+      <a href="#kontakt" class="btn" data-magnet><span data-lang="nav-cta">Termin buchen</span><span class="pfeil">&rarr;</span></a>
+    </div>
+    <nav class="f-nav">
+      <a href="ueber-mich.html" data-lang="nav-ueber">Über mich</a><a href="#leistungen" data-lang="nav-leistungen">Leistungen</a>
+      <a href="preise.html" data-lang="nav-preise">Preise</a><a href="../portfolio_33.html" target="_blank">Benedikt Panić</a>
+      <a href="#kontakt" data-lang="nav-kontakt">Kontakt</a>
+      <a href="#" onclick="oeffne('impressum-modal');return false;" data-lang="footer-impressum">Impressum &amp; AGB</a><a href="#" onclick="openDatenschutz();return false;" data-lang="footer-datenschutz">Datenschutz</a>
+    </nav>
+    <div class="f-copy">© <span id="footer-year">2026</span> PAN Physio. Alle Rechte vorbehalten.</div>
+  </div>
+</footer>
+
+<div class="imp-modal" id="impressum-modal">
+  <div class="imp-backdrop" onclick="document.getElementById('impressum-modal').classList.remove('open')"></div>
+  <div class="imp-box">
+    <button class="imp-close" onclick="document.getElementById('impressum-modal').classList.remove('open')">&#x2715;</button>
+
+    <div class="imp-eyebrow">Rechtliches</div>
+    <h2 class="imp-title">Impressum &amp; AGB</h2>
+
+    <div class="imp-section">
+      <div class="imp-section-title">Diensteanbieter</div>
+      <p>
+        <strong style="color:var(--white)">PAN Physio</strong><br>
+        Benedikt Pani&#x107;<br>
+        Andreas-Hofer-Stra&#xDF;e 9<br>
+        4600 Wels<br>
+        &#xD6;sterreich
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <div class="imp-section-title">Kontakt</div>
+      <p>
+        E-Mail: <a href="mailto:benedikt@pan-physio.com">benedikt@pan-physio.com</a><br>
+        Web: <a href="https://www.pan-physio.com" target="_blank">www.pan-physio.com</a>
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <div class="imp-section-title">Berufsrechtliche Angaben</div>
+      <p>
+        Die Berufsbezeichnung <strong style="color:var(--white)">Physiotherapeut/in</strong> wurde in der Republik &#xD6;sterreich verliehen.<br><br>
+        Die berufsrechtliche Regelung ergibt sich aus dem <strong style="color:var(--white)">MTD-Gesetz (Bundesgesetz &uuml;ber die Regelung der gehobenen medizinisch-technischen Dienste)</strong> sowie dem <strong style="color:var(--white)">Gesundheits- und Krankenpflegegesetz (GuKG)</strong>.<br><br>
+        Die berufsrechtlichen Regelungen k&ouml;nnen unter folgendem Link eingesehen werden:<br>
+        <a href="https://www.ris.bka.gv.at" target="_blank">www.ris.bka.gv.at</a> (Rechtsinformationssystem des Bundes)
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <div class="imp-section-title">Aufsichtsbeh&ouml;rde</div>
+      <p>
+        Gesundheit &Ouml;sterreich GmbH (G&Ouml;G)<br>
+        Stubenring 6, 1010 Wien<br>
+        <a href="https://www.goeg.at" target="_blank">www.goeg.at</a>
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <div class="imp-section-title">Umsatzsteuer</div>
+      <p>
+        Gem&auml;&szlig; &sect; 6 Abs. 1 Z 19 UStG sind &auml;rztliche und &auml;rztlich &auml;quivalente Leistungen von der Umsatzsteuer befreit. Eine Umsatzsteuer-Identifikationsnummer ist daher nicht vorhanden.
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <div class="imp-section-title">Haftungsausschluss</div>
+      <p>
+        Die Inhalte dieser Website wurden mit gr&ouml;&szlig;ter Sorgfalt erstellt. F&uuml;r die Richtigkeit, Vollst&auml;ndigkeit und Aktualit&auml;t der Inhalte wird jedoch keine Gew&auml;hr &uuml;bernommen. Als Diensteanbieter sind wir gem&auml;&szlig; den einschl&auml;gigen gesetzlichen Bestimmungen f&uuml;r eigene Inhalte auf diesen Seiten verantwortlich.
+      </p>
+    </div>
+
+    <p class="imp-eyebrow" style="margin-top:8px;">Vertragsbedingungen</p>
+    <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--white);margin-bottom:20px;">Allgemeine Gesch&auml;ftsbedingungen</h3>
+
+    <div data-lang="agb-body"><div class="imp-section">
+      <p class="imp-section-title">1. Geltungsbereich</p>
+      <p>
+        Diese Allgemeinen Gesch&auml;ftsbedingungen gelten f&uuml;r s&auml;mtliche Behandlungs- und Beratungsleistungen, die im Rahmen der Praxis PAN Physio &ndash; Benedikt Pani&#x107; vereinbart und erbracht werden, unabh&auml;ngig davon, ob die Terminvereinbarung online, telefonisch oder pers&ouml;nlich erfolgt.
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">2. Leistungsumfang</p>
+      <p>
+        Die angebotenen physiotherapeutischen Leistungen dienen der Verbesserung von Beweglichkeit, Belastbarkeit und k&ouml;rperlicher Funktion und ersetzen keine &auml;rztliche Diagnose oder Behandlung. Patientinnen und Patienten sind verpflichtet, gesundheitsrelevante Informationen &ndash; etwa bestehende Erkrankungen, Verletzungen oder Medikamenteneinnahme &ndash; wahrheitsgem&auml;&szlig; und vollst&auml;ndig anzugeben, da diese f&uuml;r eine sichere Behandlung erforderlich sind.
+      </p>
+    </div>
+
+    <div class="imp-section" id="storno-section">
+      <p class="imp-section-title">3. Terminvereinbarung und Absage</p>
+      <p>
+        Vereinbarte Termine sind verbindlich. Eine Absage oder Verschiebung ist bis sp&auml;testens <strong style="color:var(--white)">24 Stunden</strong> vor dem vereinbarten Termin kostenfrei m&ouml;glich. Erfolgt die Absage sp&auml;ter oder wird der Termin nicht wahrgenommen, wird das vereinbarte Honorar f&uuml;r die ausgefallene Behandlungseinheit in Rechnung gestellt, sofern der Termin nicht anderweitig vergeben werden kann. Ausgenommen sind F&auml;lle nachgewiesener kurzfristiger Verhinderung aus wichtigem Grund (z.&nbsp;B. akute Erkrankung, Unfall).<br><br>
+        Rechtsgrundlage ist &sect; 1168 ABGB, wonach dem Auftragnehmer bei Verhinderung der Leistungserbringung aus Gr&uuml;nden auf Seiten des Auftraggebers das vereinbarte Entgelt unter Anrechnung ersparter Aufwendungen zusteht.
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">4. Zahlungsbedingungen</p>
+      <p>
+        Das vereinbarte Honorar ist, sofern nicht anders vereinbart, innerhalb von <strong style="color:var(--white)">14 Tagen</strong> nach Erhalt der Rechnung ohne Abzug f&auml;llig. Bei Zahlungsverzug gelten die gesetzlichen Bestimmungen, insbesondere hinsichtlich der Verzugszinsen.
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">5. Gutscheine</p>
+      <p>
+        Ausgestellte Gutscheine sind ab dem Datum der Ausstellung <strong style="color:var(--white)">ein Jahr</strong> g&uuml;ltig. Nach Ablauf dieser Frist ist eine Einl&ouml;sung nicht mehr m&ouml;glich.
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">6. Schlussbestimmungen</p>
+      <p>
+        Sollten einzelne Bestimmungen dieser Allgemeinen Gesch&auml;ftsbedingungen unwirksam sein oder werden, bleibt die Wirksamkeit der &uuml;brigen Bestimmungen hiervon unber&uuml;hrt. An die Stelle der unwirksamen Bestimmung tritt eine Regelung, die dem wirtschaftlichen Zweck der unwirksamen Bestimmung am n&auml;chsten kommt. F&uuml;r Vertr&auml;ge mit PAN Physio gilt &ouml;sterreichisches Recht.
+      </p>
+    </div></div>
+
+    <p class="imp-note">
+      Gem&auml;&szlig; &sect; 5 ECG (E-Commerce-Gesetz) und &sect; 25 MedienG verpflichtet. &bull; Stand: 2026
+    </p>
+  </div>
+</div>
+
+<div class="imp-modal" id="datenschutz-modal" role="dialog" aria-modal="true" aria-labelledby="ds-title">
+  <div class="imp-backdrop" onclick="closeDatenschutz()"></div>
+  <div class="imp-box">
+    <button class="imp-close" onclick="closeDatenschutz()" aria-label="Datenschutz schließen">&#x2715;</button>
+    <p class="imp-eyebrow">Rechtliches</p>
+    <h2 id="ds-title" class="imp-title">Datenschutz&shy;erkl&auml;rung</h2>
+
+    <div class="imp-section">
+      <p class="imp-section-title">1. Verantwortlicher</p>
+      <p>
+        <strong style="color:var(--white)">PAN Physio &mdash; Benedikt Pani&#x107;</strong><br>
+        Andreas-Hofer-Stra&szlig;e 9<br>
+        4600 Wels, &Ouml;sterreich<br>
+        E-Mail: <a href="mailto:benedikt@pan-physio.com">benedikt@pan-physio.com</a>
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">2. Allgemeine Datenverarbeitung</p>
+      <p>
+        Personenbezogene Daten werden auf dieser Website nur in dem Umfang verarbeitet, der f&uuml;r den Betrieb der Website und die Erbringung angefragter Leistungen erforderlich ist.<br><br>
+        Die Verarbeitung erfolgt auf Basis folgender Rechtsgrundlagen gem&auml;&szlig; DSGVO:
+      </p>
+      <ul style="margin-top:12px;padding-left:18px;color:rgba(240,237,232,0.7);font-size:14px;line-height:2;">
+        <li><strong style="color:var(--white)">Art. 6 Abs. 1 lit. a</strong> &mdash; Einwilligung der betroffenen Person</li>
+        <li><strong style="color:var(--white)">Art. 6 Abs. 1 lit. b</strong> &mdash; Erf&uuml;llung eines Vertrags oder vorvertraglicher Ma&szlig;nahmen</li>
+        <li><strong style="color:var(--white)">Art. 6 Abs. 1 lit. f</strong> &mdash; Berechtigtes Interesse des Verantwortlichen</li>
+      </ul>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">3. Server-Logfiles &amp; Hosting</p>
+      <p>
+        Beim Aufruf dieser Website werden technische Zugriffsdaten automatisch erfasst und in Server-Logfiles gespeichert. Dazu geh&ouml;ren unter anderem Browsertyp, Betriebssystem, Datum und Uhrzeit des Zugriffs sowie die aufgerufene Seite.<br><br>
+        Diese Daten werden ausschlie&szlig;lich zur Sicherstellung des technischen Betriebs verwendet und nicht mit personenbezogenen Daten verkn&uuml;pft. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse).
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">4. Kontaktformular</p>
+      <p>
+        Wenn Sie das Kontaktformular nutzen, werden die von Ihnen eingegebenen Daten zur Bearbeitung Ihrer Anfrage verarbeitet. Je nach Art der Anfrage umfasst dies folgende Daten:<br><br>
+        <strong style="color:var(--white);">Pflichtfelder:</strong> Vorname, Nachname, E-Mail-Adresse, Leistung, Nachricht, Adresse (Straße, PLZ, Ort) sowie Zustimmung zur Datenschutzerklärung.<br>
+        <strong style="color:var(--white);">Optionale Felder:</strong> Telefonnummer, Beschwerdebereich.<br>
+        <strong style="color:var(--white);">Bei Hausbesuchen:</strong> Adresse des Behandlungsorts.<br><br>
+        Die Adresse wird zur Rechnungsstellung sowie zur Terminplanung bei Hausbesuchen benötigt. Eine Weitergabe an unbeteiligte Dritte erfolgt nicht.<br><br>
+        Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (vorvertragliche Maßnahmen) sowie Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO (Einwilligung durch Abschicken des Formulars).<br><br>
+        <span style="color:var(--gold);font-size:13px;letter-spacing:0.02em;">&#9432;&nbsp; Bitte &uuml;bermitteln Sie &uuml;ber das Kontaktformular keine sensiblen Gesundheitsdaten.</span>
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">5. Externe Dienste</p>
+
+      <p style="color:var(--white);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;margin-top:16px;">Formspree</p>
+      <p>
+        Das Kontaktformular dieser Website verwendet den Dienst <strong style="color:var(--white);">Formspree</strong> (Formspree Inc., 2261 Market Street #4990, San Francisco, CA 94114, USA) zur Übermittlung von Formulardaten per E-Mail. Die von Ihnen eingegebenen Daten werden dabei an Server von Formspree in den USA übertragen.<br><br>
+        Die Übermittlung in ein Drittland (USA) erfolgt auf Basis von Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO (Einwilligung) sowie, sofern anwendbar, auf Basis von Standardvertragsklauseln gemäß Art.&nbsp;46 DSGVO. Formspree verarbeitet die Daten ausschließlich zur Weiterleitung der Nachricht und speichert diese nur so lange wie für diesen Zweck erforderlich.<br>
+        <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Datenschutzerklärung Formspree</a>
+      </p>
+
+      <p style="color:var(--white);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;margin-top:20px;">Google Fonts</p>
+      <p>
+        Diese Website verwendet Schriftarten von Google Fonts (Google LLC, USA). Beim Laden der Seite baut Ihr Browser eine Verbindung zu Googles Servern auf, wobei Ihre IP-Adresse &uuml;bertragen werden kann. Die Einbindung erfolgt auf Basis von Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an einheitlicher Darstellung).<br>
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerkl&auml;rung Google</a>
+      </p>
+
+      <p style="color:var(--white);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;margin-top:20px;">CDNJS / Cloudflare CDN</p>
+      <p>
+        F&uuml;r die Auslieferung der 3D-Animationsbibliothek Three.js wird das Content Delivery Network (CDN) von Cloudflare (Cloudflare Inc., USA) genutzt. Dabei kann Ihre IP-Adresse an Cloudflare-Server &uuml;bertragen werden. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO.<br>
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Datenschutzerkl&auml;rung Cloudflare</a>
+      </p>
+
+      <p style="color:var(--white);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;margin-top:20px;">Three.js</p>
+      <p>
+        Three.js ist eine Open-Source-JavaScript-Bibliothek zur Darstellung der interaktiven 3D-Animation auf dieser Website. Three.js selbst verarbeitet keine personenbezogenen Daten. Die Bibliothek wird &uuml;ber CDNJS geladen (siehe oben).
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">6. Rezensionen</p>
+      <p>
+        Wenn Sie eine Rezension hinterlassen, werden die von Ihnen freiwillig angegebenen Daten (Vorname, Ort, Bewertungstext) nach Pr&uuml;fung durch uns auf der Website ver&ouml;ffentlicht. Eine Pflicht zur Angabe Ihres vollen Namens besteht nicht.<br><br>
+        Rechtsgrundlage ist Ihre ausdr&uuml;ckliche Einwilligung gem&auml;&szlig; Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO. Sie k&ouml;nnen die L&ouml;schung Ihrer Rezension jederzeit durch eine formlose E-Mail an <a href="mailto:benedikt@pan-physio.com">benedikt@pan-physio.com</a> verlangen.
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">7. Cookies</p>
+      <p>
+        Diese Website verwendet <strong style="color:var(--white)">keine Tracking- oder Marketing-Cookies</strong>. Es werden keine Nutzerdaten zu Werbezwecken erfasst, weitergegeben oder analysiert.<br><br>
+        Technisch notwendige Speicherungen im Browser (z.&nbsp;B. session-basierte Daten) werden ausschlie&szlig;lich f&uuml;r den Betrieb der Website eingesetzt und nach dem Schlie&szlig;en des Browsers gel&ouml;scht.<br><br>
+        Diese Website speichert Ihre gew&auml;hlte Spracheinstellung (Deutsch/Englisch) im <strong style="color:var(--white);">lokalen Browserspeicher (localStorage)</strong> unter dem Schl&uuml;ssel <code style="font-size:12px;color:var(--gold);">pan-lang</code>. Diese Einstellung verbleibt lokal auf Ihrem Ger&auml;t, wird nicht an Server &uuml;bertragen und dient ausschlie&szlig;lich der Benutzerfreundlichkeit. Sie k&ouml;nnen diese Einstellung jederzeit &uuml;ber die Browsereinstellungen l&ouml;schen.
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">8. Ihre Rechte</p>
+      <p>Als betroffene Person haben Sie folgende Rechte:</p>
+      <ul style="margin-top:12px;padding-left:18px;color:rgba(240,237,232,0.7);font-size:14px;line-height:2.2;">
+        <li><strong style="color:var(--white)">Auskunft</strong> &mdash; Sie k&ouml;nnen Auskunft &uuml;ber Ihre gespeicherten Daten verlangen (Art.&nbsp;15 DSGVO).</li>
+        <li><strong style="color:var(--white)">Berichtigung</strong> &mdash; Unrichtige Daten k&ouml;nnen Sie korrigieren lassen (Art.&nbsp;16 DSGVO).</li>
+        <li><strong style="color:var(--white)">L&ouml;schung</strong> &mdash; Sie k&ouml;nnen die L&ouml;schung Ihrer Daten verlangen, sofern keine gesetzlichen Aufbewahrungspflichten bestehen (Art.&nbsp;17 DSGVO).</li>
+        <li><strong style="color:var(--white)">Einschr&auml;nkung</strong> &mdash; Die Verarbeitung Ihrer Daten kann unter bestimmten Voraussetzungen eingeschr&auml;nkt werden (Art.&nbsp;18 DSGVO).</li>
+        <li><strong style="color:var(--white)">Widerspruch</strong> &mdash; Sie k&ouml;nnen der Verarbeitung Ihrer Daten widersprechen (Art.&nbsp;21 DSGVO).</li>
+        <li><strong style="color:var(--white)">Daten&uuml;bertragbarkeit</strong> &mdash; Sie k&ouml;nnen Ihre Daten in einem g&auml;ngigen Format erhalten (Art.&nbsp;20 DSGVO).</li>
+      </ul>
+      <p style="margin-top:16px;">
+        Zur Aus&uuml;bung Ihrer Rechte wenden Sie sich bitte an:<br>
+        <a href="mailto:benedikt@pan-physio.com">benedikt@pan-physio.com</a>
+      </p>
+    </div>
+
+    <div class="imp-section">
+      <p class="imp-section-title">9. Beschwerderecht</p>
+      <p>
+        Sie haben das Recht, sich bei der zust&auml;ndigen Datenschutzbeh&ouml;rde zu beschweren:<br><br>
+        <strong style="color:var(--white)">&Ouml;sterreichische Datenschutzbeh&ouml;rde</strong><br>
+        Barichgasse 40&ndash;42<br>
+        1030 Wien<br>
+        <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a>
+      </p>
+    </div>
+
+    <p class="imp-note">Stand: 2026 &bull; DSGVO-konform f&uuml;r &Ouml;sterreich &bull; Keine Tracking-Cookies</p>
+  </div>
+</div>
+
+<div class="imp-modal" id="gutschein-modal" role="dialog" aria-modal="true">
+  <div class="imp-backdrop" onclick="closeGutschein()"></div>
+  <div class="imp-box" style="max-width:640px;padding:40px 44px;">
+    <button class="imp-close" onclick="closeGutschein()" aria-label="Schließen">&#x2715;</button>
+    <div class="section-eyebrow" data-lang="gutschein-eyebrow" style="margin-bottom:12px;">Für Sie oder jemanden, der Ihnen wichtig ist</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--white);margin:0 0 20px;" data-lang="gutschein-title">Gesundheit schenken</h2>
+    <img loading="lazy" src="img/gutschein.jpg" alt="PAN Physio Gutschein" style="width:100%;border-radius:10px;margin-bottom:24px;box-shadow:0 12px 40px rgba(0,0,0,0.5);">
+    <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:14px;" data-lang="gutschein-p1">Manche Geschenke bleiben länger in Erinnerung als Dinge. Mit einem PAN Physio Gutschein schenken Sie Aufmerksamkeit und einen Beitrag zu mehr Wohlbefinden.</p>
+    <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:20px;" data-lang="gutschein-p2">Die Gutscheine sind individuell auf einen frei wählbaren Betrag ausstellbar und werden als hochwertige physische Gutscheinkarte erstellt.</p>
+    <div style="background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.18);border-radius:10px;padding:18px 20px;margin-bottom:20px;">
+      <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;" data-lang="gutschein-how-title">So funktioniert's</p>
+      <ol style="color:var(--muted);font-size:13.5px;line-height:1.8;margin:0;padding-left:18px;">
+        <li data-lang="gutschein-step1">Wählen Sie im Kontaktformular „Gutschein“ aus.</li>
+        <li data-lang="gutschein-step2">Wählen Sie den Betrag, Ihr Gutschein ist frei wählbar.</li>
+        <li data-lang="gutschein-step3">Anschließend erhalten Sie die Rechnung per E-Mail.</li>
+        <li data-lang="gutschein-step4">Nach Zahlungseingang wird Ihr Gutschein vorbereitet.</li>
+      </ol>
+    </div>
+    <p style="color:rgba(201,168,76,0.6);font-size:12.5px;line-height:1.6;margin:0;" data-lang="gutschein-footer">Bei Fragen unterstütze ich Sie gerne telefonisch oder in einer meiner Praxen.</p>
+  </div>
+</div>
+
+
+<!-- ══ GRATIS-PHYSIO-POPUP ═══════════════════════════════════════════════════════════
+     Gilt bis 17.12.2026, 23:59 Uhr (Wiener Zeit); danach erscheint es von selbst nicht mehr (Prüfung im Browser).
+     NACH DER AKTION LÖSCHEN: diesen HTML-Block samt <script> bis "Ende GRATIS-PHYSIO-POPUP", den CSS-Block "GRATIS-PHYSIO-POPUP"
+     weiter oben und das Foto Bilder/gratis-foto.jpg. -->
+<div id="gratis-popup" class="gp" role="dialog" aria-modal="true" aria-labelledby="gp-titel" aria-describedby="gp-lead" hidden>
+  <div class="gp-backdrop" data-gp-close></div>
+  <div class="gp-box" tabindex="-1">
+    <button type="button" class="gp-close" data-gp-close aria-label="Schließen">&times;</button>
+    <div class="gp-inhalt">
+      <p class="gp-eyebrow">Zu meinem Geburtstag</p>
+      <h2 class="gp-titel" id="gp-titel">Gratis Physiotherapie <em>für 3 Menschen</em></h2>
+      <p class="gp-lead" id="gp-lead">Als Danke für ein so erfüllendes Jahr gebe ich an meinem Geburtstag etwas zurück.</p>
+      <ul class="gp-fakten">
+        <li><span>Wann</span>Montag, 21. Dezember 2026, Uhrzeit nach Absprache</li>
+        <li><span>Wo</span>Praxis Wels, Dragonerstraße 42a</li>
+        <li><span>Was</span>60 Minuten: Befund, Behandlung und Tipps für danach</li>
+        <li><span>Plätze</span>3 Plätze, vergeben per Zufall (dazu 2 Nachrückende)</li>
+        <li><span>Anmeldung</span>bis Donnerstag, 17. Dezember 2026, 23:59 Uhr</li>
+      </ul>
+      <a class="gp-btn" href="https://forms.gle/Xm1De6zS9dKGVHj1A" target="_blank" rel="noopener">Jetzt anmelden</a>
+      <p class="gp-klein">Ersetzt keine ärztliche Untersuchung, Heilerfolge werden nicht versprochen. Teilnahme ab 18 Jahren, kein Rechtsanspruch, Bedingungen im Formular.</p>
+    </div>
+    <div class="gp-bild"><img data-src="../Bilder/gratis-foto.jpg" width="800" height="1200" decoding="async" alt="Benedikt Panić lächelt und behandelt in der Praxis den Nacken einer entspannt liegenden Person"></div>
+  </div>
+</div>
+<script>
+(function(){
+  // Bis 17.12.2026, 23:59 Uhr Wiener Zeit (= vor 18.12.2026, 00:00 Uhr +01:00). Danach erscheint das Pop-up nie mehr.
+  if(new Date() >= new Date('2026-12-18T00:00:00+01:00')) return;
+  var KEY = 'pan-gratis-popup-gesehen';   // sessionStorage: pro Sitzung nur einmal, kein Cookie, kein Tracking
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  if(/^#(impressum|datenschutz)$/.test(location.hash)) return;   // Aufruf aus der Wissensplattform: dort öffnet sich das Fenster, nicht dazwischenfunken
+  var pop = document.getElementById('gratis-popup');
+  if(!pop) return;
+  var box = pop.querySelector('.gp-box');
+  var bild = pop.querySelector('img');
+  var offen = false, davor = null, htmlOverflow = '';
+
+  function fokussierbar(){ return [].slice.call(pop.querySelectorAll('a[href],button:not([disabled])')); }
+  function anderesOffen(){ return !!document.querySelector('[class*="modal"].open,#egg-modal.open,.mobile-menu.open'); }
+
+  function oeffnen(){
+    if(offen || anderesOffen()) return;   // z. B. Impressum über #impressum geöffnet: nicht dazwischenfunken
+    offen = true;
+    davor = document.activeElement;
+    htmlOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    pop.hidden = false;
+    requestAnimationFrame(function(){ pop.classList.add('open'); box.focus({preventScroll:true}); });
+  }
+  function schliessen(){
+    if(!offen) return;
+    offen = false;
+    try{ sessionStorage.setItem(KEY, '1'); }catch(e){}
+    pop.classList.remove('open');
+    document.documentElement.style.overflow = htmlOverflow;
+    setTimeout(function(){ pop.hidden = true; }, 360);
+    if(davor && davor.focus && document.contains(davor)) davor.focus({preventScroll:true});
+  }
+
+  pop.addEventListener('click', function(e){
+    if(e.target.closest('[data-gp-close]')) schliessen();
+    else if(e.target.closest('.gp-btn')) setTimeout(schliessen, 0);   // das Formular öffnet in neuem Tab
+  });
+  document.addEventListener('keydown', function(e){
+    if(!offen) return;
+    if(e.key === 'Escape'){ e.preventDefault(); schliessen(); return; }
+    if(e.key !== 'Tab') return;
+    var f = fokussierbar(); if(!f.length) return;
+    var erstes = f[0], letztes = f[f.length - 1], aktiv = document.activeElement;
+    if(!pop.contains(aktiv)){ e.preventDefault(); erstes.focus(); }
+    else if(e.shiftKey && (aktiv === erstes || aktiv === box)){ e.preventDefault(); letztes.focus(); }
+    else if(!e.shiftKey && aktiv === letztes){ e.preventDefault(); erstes.focus(); }
+  });
+
+  // Das Foto wird erst hier geladen: nach Ablauf oder bei schon gesehenem Pop-up wird nichts übertragen.
+  // Öffnen, sobald das Foto da ist (spätestens nach 3 s), unabhängig davon, wie lange die übrige Seite noch lädt.
+  bild.src = bild.getAttribute('data-src');
+  var gezeigt = false;
+  function einmal(){ if(gezeigt) return; gezeigt = true; setTimeout(oeffnen, 700); }
+  if(bild.complete) einmal(); else { bild.addEventListener('load', einmal); bild.addEventListener('error', einmal); setTimeout(einmal, 3000); }
+})();
+</script>
+<!-- ══ Ende GRATIS-PHYSIO-POPUP ═══════════════════════════════════════════════════ -->
+
+<script src="translations.js"></script>
+<script src="site.js"></script>
+<script src="kf2.js"></script>
+<script src="../weihnachten.js" defer></script>
+<script src="../pan-glitch.js" defer></script>
+</body>
+</html>
