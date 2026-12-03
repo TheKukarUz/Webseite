@@ -365,66 +365,110 @@ section{padding:100px 0;}
 .checklist-box li::before{content:'—';color:rgba(201,168,76,0.45);flex-shrink:0;}
 
 /* ── KONTAKTFORMULAR IN SCHRITTEN (kf2) ─────────────────────────────── */
-.kf2{background:linear-gradient(135deg,#0A0E1A,#060810);border:1px solid rgba(201,168,76,0.25);border-radius:22px;padding:26px 26px 28px;gap:0;}
-.kf2-bar{display:flex;gap:6px;margin:0 0 10px;}
-.kf2-seg{flex:1;height:5px;border-radius:5px;background:rgba(240,237,232,0.12);overflow:hidden;}
-.kf2-seg i{display:block;height:100%;width:0;background:var(--gold);border-radius:5px;transition:width .45s ease;}
-.kf2-top{display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:14px;font-size:12px;letter-spacing:0.06em;color:var(--muted);}
-.kf2-back{display:inline-flex;align-items:center;gap:6px;margin-left:-10px;padding:6px 10px;border:0;border-radius:999px;background:none;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;transition:background .2s;}
+.kf2{background:linear-gradient(135deg,#0A0E1A,#060810);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:18px 20px 20px;gap:0;}
+.kf2-bar{display:flex;gap:6px;margin:0 0 8px;}
+.kf2-seg{flex:1;height:4px;border-radius:4px;background:rgba(240,237,232,0.12);overflow:hidden;}
+.kf2-seg i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px;transition:width .45s ease;}
+.kf2-top{display:flex;align-items:center;justify-content:space-between;min-height:26px;margin-bottom:8px;font-size:12px;letter-spacing:0.06em;color:var(--muted);}
+.kf2-back{display:inline-flex;align-items:center;gap:6px;margin-left:-10px;padding:4px 10px;border:0;border-radius:999px;background:none;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;transition:background .2s;}
 .kf2-back:hover{background:rgba(201,168,76,0.1);}
 .kf2-step{animation:kf2in .35s ease both;}
 @keyframes kf2in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-.kf2-q{margin:0 0 6px;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:var(--white);outline:none;}
-.kf2-sub{margin:0 0 18px;font-size:13px;line-height:1.6;color:var(--muted);}
-.kf2-opts{display:grid;gap:10px;margin:0 0 8px;}
+.kf2-q{margin:0 0 4px;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(20px,2.1vw,24px);line-height:1.2;color:var(--white);outline:none;}
+.kf2-sub{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--muted);}
+.kf2-opts{display:grid;gap:8px;margin:0 0 6px;}
+.kf2-opts.zwei{grid-template-columns:1fr 1fr;}
 .kf2-opts.drei{grid-template-columns:repeat(3,1fr);}
-.kf2-card{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(201,168,76,0.22);border-radius:16px;background:rgba(240,237,232,0.03);color:var(--white);font-size:15px;line-height:1.35;cursor:pointer;transition:border-color .2s,background .2s;}
+.kf2-card{position:relative;display:flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid rgba(201,168,76,0.22);border-radius:14px;background:rgba(240,237,232,0.03);color:var(--white);font-size:14px;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s;}
 .kf2-card:hover{border-color:rgba(201,168,76,0.6);background:rgba(201,168,76,0.07);}
 .kf2-card.on{border-color:var(--gold);background:rgba(201,168,76,0.13);}
 .kf2-card input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
 .kf2-card:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:2px;}
-.kf2-ic{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:12px;background:rgba(201,168,76,0.12);color:var(--gold);}
-.kf2-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-.kf2-ct small{display:block;margin-top:2px;font-size:12px;color:var(--muted);}
-.kf2-opts.drei .kf2-card{flex-direction:column;gap:8px;padding:14px 8px;font-size:13px;text-align:center;}
-.kf2-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
-.kf2-chip{padding:9px 15px;border:1px solid rgba(201,168,76,0.3);border-radius:999px;background:transparent;color:var(--white);font:inherit;font-size:13px;cursor:pointer;transition:border-color .2s,background .2s,color .2s;}
+.kf2-ic{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:10px;background:rgba(201,168,76,0.12);color:var(--gold);}
+.kf2-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.kf2-ct small{display:block;margin-top:2px;font-size:11.5px;line-height:1.35;color:var(--muted);}
+.kf2-opts.drei .kf2-card{flex-direction:column;gap:6px;padding:10px 6px;font-size:13px;text-align:center;}
+.kf2-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.kf2-chip{padding:7px 13px;border:1px solid rgba(201,168,76,0.3);border-radius:999px;background:transparent;color:var(--white);font:inherit;font-size:12.5px;cursor:pointer;transition:border-color .2s,background .2s,color .2s;}
 .kf2-chip:hover{border-color:rgba(201,168,76,0.65);}
 .kf2-chip.active{border-color:var(--gold);background:rgba(201,168,76,0.18);color:var(--gold2);}
 .kf2-chip:focus-visible,.kf2-go:focus-visible,.kf2-back:focus-visible,.kf2-link:focus-visible,.kf2-skip:focus-visible{outline:2px solid var(--gold2);outline-offset:2px;}
-.kf2-f{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;}
+.kf2-f{display:flex;flex-direction:column;gap:5px;margin:0 0 9px;}
 .kf2-f label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
-.kf2-in{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--bg3);color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color .25s,box-shadow .25s;resize:none;-webkit-appearance:none;appearance:none;}
+.kf2-in{width:100%;box-sizing:border-box;padding:10px 13px;border:1px solid var(--border);border-radius:11px;background:var(--bg3);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .25s,box-shadow .25s;resize:none;-webkit-appearance:none;appearance:none;}
 .kf2-in:focus{border-color:rgba(201,168,76,0.6);box-shadow:0 0 0 3px rgba(201,168,76,0.14);}
 .kf2-in::placeholder{color:rgba(240,237,232,0.3);}
 .kf2-eur{position:relative;}
 .kf2-eur .kf2-in{padding-right:40px;}
 .kf2-eur::after{content:"€";position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;}
-.kf2-extra{margin:12px 0 0;}
+.kf2-extra{margin:8px 0 0;}
 .kf2-extra[hidden],.kf2-f[hidden]{display:none;}
-.kf2-info{margin:12px 0 4px;padding:12px 14px;border:1px solid rgba(201,168,76,0.2);border-radius:14px;background:rgba(201,168,76,0.05);font-size:13px;line-height:1.7;color:rgba(240,237,232,0.75);}
-.kf2-link{display:inline-block;margin:8px 0 2px;padding:0;border:0;border-bottom:1px solid rgba(201,168,76,0.4);background:none;color:var(--gold);font:inherit;font-size:12px;cursor:pointer;}
-.kf2-hinweis{margin:-4px 0 12px;font-size:12px;line-height:1.5;color:var(--muted);}
-.kf2-err{min-height:0;margin:6px 0 4px;font-size:13px;line-height:1.5;color:rgba(240,150,150,0.95);}
+.kf2-info{margin:8px 0 2px;padding:8px 12px;border:1px solid rgba(201,168,76,0.2);border-radius:12px;background:rgba(201,168,76,0.05);font-size:12px;line-height:1.55;color:rgba(240,237,232,0.75);}
+.kf2-link{display:inline-block;margin:6px 0 0;padding:0;border:0;border-bottom:1px solid rgba(201,168,76,0.4);background:none;color:var(--gold);font:inherit;font-size:12px;cursor:pointer;}
+.kf2-hinweis{margin:-3px 0 9px;font-size:12px;line-height:1.45;color:var(--muted);}
+.kf2-err{min-height:0;margin:5px 0 2px;font-size:13px;line-height:1.5;color:rgba(240,150,150,0.95);}
 .kf2-err:empty{display:none;}
-.kf2-go{display:block;width:100%;margin-top:10px;padding:15px 24px;border:0;border-radius:999px;background:var(--gold);color:var(--bg);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:background .3s;}
+.kf2-go{display:block;width:100%;margin-top:8px;padding:13px 24px;border:0;border-radius:999px;background:var(--gold);color:var(--bg);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:background .3s;}
 .kf2-go:hover{background:var(--gold2);}
 .kf2-go:disabled{opacity:.6;cursor:default;}
 .kf2-go.kf2-auto{display:none;}
 .kf2-step.kf2-showgo .kf2-go.kf2-auto{display:block;}
-.kf2-skip{display:block;margin:6px auto 0;padding:8px 14px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;}
+.kf2-skip{display:block;margin:4px auto 0;padding:6px 14px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;}
 .kf2-skip:hover{color:var(--gold);}
-.kf2-ds{display:flex;gap:12px;align-items:flex-start;margin:8px 0 4px;font-size:12px;line-height:1.6;color:var(--muted);cursor:pointer;}
-.kf2-ds input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer;}
+.kf2-ds{display:flex;gap:10px;align-items:flex-start;margin:6px 0 2px;font-size:12px;line-height:1.5;color:var(--muted);cursor:pointer;}
+.kf2-ds input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--gold);cursor:pointer;}
 .kf2-ds a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);}
 .kf2-gotcha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-.kf2-done{padding:6px 0 0;text-align:center;}
-.kf2-haken{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;margin-bottom:12px;border-radius:50%;background:rgba(201,168,76,0.15);color:var(--gold);}
-.kf2-haken svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.kf2-done .checklist-box{margin-top:16px;border-radius:14px;text-align:left;}
-@media(max-width:500px){.kf2{padding:20px 16px 22px;border-radius:18px;}}
+.kf2-done{padding:2px 0 0;text-align:center;}
+.kf2-haken{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:8px;border-radius:50%;background:rgba(201,168,76,0.15);color:var(--gold);}
+.kf2-haken svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.kf2-done .checklist-box{margin-top:12px;padding:14px 16px;border-radius:12px;text-align:left;}
+@media(max-width:480px){.kf2{padding:15px 14px 17px;border-radius:18px;}.kf2-opts.zwei:not(.kurz){grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){.kf2-step{animation:none;}.kf2-seg i{transition:none;}}
 /* ── Ende KONTAKTFORMULAR IN SCHRITTEN (CSS) ── */
+
+/* ── KONTAKTBEREICH KOMPAKT ─────────────────────────────────────────── */
+#kontakt{padding:64px 0;}
+#kontakt .section-title{margin-bottom:26px;}
+.kontakt-split{gap:44px;}
+.termine-card{padding:18px 22px 16px;margin-bottom:16px;text-align:left;}
+.termine-icon{display:inline-block;width:28px;height:28px;margin:0 10px 0 0;vertical-align:middle;}
+.termine-title{display:inline-block;margin-bottom:12px;font-size:21px;vertical-align:middle;}
+.termine-rows{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin-bottom:12px;text-align:left;}
+.termine-rows > div{display:contents;}
+.termine-ort{margin:3px 0 0;white-space:nowrap;}
+.termine-zeit{font-size:13.5px;line-height:1.5;}
+.termine-lead{padding-top:11px;font-size:12.5px;}
+.ki-row{display:flex;flex-wrap:wrap;gap:0 36px;}
+.ki{margin-bottom:14px;}
+.ki-link{color:var(--white);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);transition:border-color .3s,color .3s;}
+.ki-link:hover{color:var(--gold);border-color:var(--gold);}
+.praxis-card{scroll-margin-top:90px;}
+@media(max-width:820px){#kontakt{padding:48px 0;}.kontakt-split{gap:26px;}}
+/* Formular füllt die rechte Spalte (nur wenn die Spalten nebeneinander stehen) */
+@media(min-width:821px){
+  .kontakt-split{align-items:stretch;}
+  .kf2{padding:24px 26px 26px;border-radius:22px;}
+  .kf2-step{flex:1;display:flex;flex-direction:column;}
+  .kf2-q{margin-bottom:6px;font-size:26px;}
+  .kf2-sub{margin-bottom:16px;font-size:13px;}
+  .kf2-opts{flex:1;align-content:center;gap:12px;grid-auto-rows:minmax(min-content,130px);}
+  .kf2-opts.drei{grid-auto-rows:minmax(min-content,140px);}
+  .kf2-card{min-height:76px;padding:14px 18px;gap:14px;font-size:15.5px;}
+  .kf2-opts.drei .kf2-card{min-height:92px;gap:10px;font-size:14px;}
+  .kf2-ic{width:42px;height:42px;border-radius:12px;}
+  .kf2-ic svg{width:21px;height:21px;}
+  .kf2-in{padding:12px 15px;font-size:15px;}
+  .kf2-f{margin-bottom:12px;}
+  .kf2-chip{padding:8px 15px;font-size:13px;}
+  .kf2-go{margin-top:auto;padding:15px 24px;}
+  .kf2-err{margin-bottom:8px;}
+  .kf2-done{margin:auto 0;}
+  .kf2-opts.kurz{grid-auto-rows:minmax(min-content,76px);}
+  .kf2-opts.kurz .kf2-card{min-height:54px;padding:10px 18px;}
+  #kf2-datumbox:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+}
+/* ── Ende KONTAKTBEREICH KOMPAKT ── */
 
 footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
 @media(max-width:600px){footer{padding:28px 20px;flex-direction:column;align-items:flex-start;}}
@@ -1555,9 +1599,11 @@ body.dev-mode .debug-snake-button {
           </div>
           <div class="termine-lead" data-lang="termine-lead">Fragen Sie gerne unverbindlich einen Termin an.</div>
         </div>
+        <div class="ki-row">
         <div class="ki"><div><div class="ki-label" data-lang="kontakt-tel">Telefon</div><div class="ki-val">+43 (0) 650 7711308</div><div style="font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:0.03em;" data-lang="f-whatsapp-hint">Sie können mich auch gerne per WhatsApp erreichen.</div></div></div>
         <div class="ki"><div><div class="ki-label" data-lang="kontakt-email">E-Mail</div><div class="ki-val"><a href="mailto:benedikt@pan-physio.com" style="color:var(--white);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);transition:border-color .3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.3)'">benedikt@pan-physio.com</a></div></div></div>
-        <div class="ki"><div><div class="ki-label" data-lang="kontakt-adresse">Adresse</div><div class="ki-val">Dragonerstra&#xDF;e 42a, 4600 Wels<br>Alpenstra&#xDF;e 99, 5020 Salzburg</div></div></div>
+        </div>
+        <div class="ki"><div><div class="ki-label" data-lang="kontakt-adresse">Adresse</div><div class="ki-val"><a class="ki-link" href="#praxis-wels" onclick="zeigePraxis('wels');return false;">Dragonerstra&#xDF;e 42a, 4600 Wels</a><br><a class="ki-link" href="#praxis-salzburg" onclick="zeigePraxis('salzburg');return false;">Alpenstra&#xDF;e 99, 5020 Salzburg</a></div></div></div>
         <div class="ki"><div>
           <button onclick="document.getElementById('praxen').scrollIntoView({behavior:'smooth'});setTimeout(()=>{togglePraxis('wels');togglePraxis('salzburg');},600);" style="margin-top:4px;padding:10px 22px;background:transparent;border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:background .3s,border-color .3s;" onmouseover="this.style.background='rgba(201,168,76,0.08)';this.style.borderColor='var(--gold)'" onmouseout="this.style.background='transparent';this.style.borderColor='rgba(201,168,76,0.4)'" data-lang="kontakt-oz-btn">Öffnungszeiten ansehen</button>
         </div></div>
@@ -2237,14 +2283,14 @@ const PRAXIS_INFO = {
   // ── Schritte ──
   function schrittAnliegen(){
     const o = [['praxis-wels','o_wels','o_wels_s','pin'], ['praxis-salzburg','o_salz','o_salz_s','pin'], ['hausbesuch','o_haus','o_haus_s','home'], ['gutschein','o_gut','o_gut_s','gift']];
-    return h3(tx('q1')) + sub(tx('q1s')) + '<div class="kf2-opts" role="radiogroup" aria-labelledby="kf2-h">' +
+    return h3(tx('q1')) + sub(tx('q1s')) + '<div class="kf2-opts zwei" role="radiogroup" aria-labelledby="kf2-h">' +
       o.map(x => card('leistung', x[0], tx(x[1]), tx(x[2]), x[3], S.leistung === x[0])).join('') + '</div>' + fehlerBox + go(tx('weiter'), true);
   }
   function schrittWann(){
     const o = [['asap','w_asap'], ['woche','w_woche'], ['datum','w_datum'], ['flex','w_flex']];
     const praxis = S.leistung === 'praxis-wels' || S.leistung === 'praxis-salzburg';
     const info = (praxis && typeof PRAXIS_INFO !== 'undefined') ? ((PRAXIS_INFO[lang()] || PRAXIS_INFO.de)[S.leistung] || '') : '';
-    return h3(tx('q2w')) + sub(tx('q2ws')) + '<div class="kf2-opts" role="radiogroup" aria-labelledby="kf2-h">' +
+    return h3(tx('q2w')) + sub(tx('q2ws')) + '<div class="kf2-opts zwei kurz" role="radiogroup" aria-labelledby="kf2-h">' +
       o.map(x => card('wann', x[0], tx(x[1]), '', '', S.wann === x[0])).join('') + '</div>' +
       '<div class="kf2-extra" id="kf2-datumbox"' + (S.wann === 'datum' ? '' : ' hidden') + '>' +
         feld('kf2-datum', tx('datum_l'), S.datum, { type:'date', min:isoHeute() }) + feld('kf2-zeit', tx('zeit_l'), S.zeit, { ph:tx('zeit_ph') }) + '</div>' +
@@ -2253,7 +2299,7 @@ const PRAXIS_INFO = {
   }
   function schrittBetrag(){
     const minuten = ['b_30', 'b_45', 'b_60'];
-    return h3(tx('q2b')) + sub(tx('q2bs')) + '<div class="kf2-opts" role="radiogroup" aria-labelledby="kf2-h">' +
+    return h3(tx('q2b')) + sub(tx('q2bs')) + '<div class="kf2-opts zwei" role="radiogroup" aria-labelledby="kf2-h">' +
       BETRAEGE.map((b, i) => card('betrag', String(b), b + ' €', tx(minuten[i]), '', S.betrag === String(b))).join('') +
       card('betrag', 'frei', tx('b_frei'), '', '', S.betrag === 'frei') + '</div>' +
       '<div class="kf2-extra" id="kf2-freibox"' + (S.betrag === 'frei' ? '' : ' hidden') + '>' + feld('kf2-frei', tx('betrag_l'), S.frei, { type:'text', mode:'numeric', ph:tx('betrag_ph'), eur:true }) + '</div>' +
@@ -2302,7 +2348,7 @@ const PRAXIS_INFO = {
   function kopf(){
     const n = folge().length;
     let segs = '';
-    for(let x = 0; x < n; x++){ const w = (S.fertig || x < S.i) ? 100 : (x === S.i ? 50 : 0); segs += '<span class="kf2-seg"><i style="width:' + w + '%"></i></span>'; }
+    for(let x = 0; x < n; x++){ const w = (S.fertig || x < S.i) ? 100 : 0; segs += '<span class="kf2-seg"><i style="width:' + w + '%"></i></span>'; }
     return '<div class="kf2-bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + n + '" aria-valuenow="' + (S.fertig ? n : S.i + 1) + '" aria-label="' + esc(tx('fortschritt')) + '">' + segs + '</div>' +
       '<div class="kf2-top"><span>' + (S.i > 0 && !S.fertig ? '<button type="button" class="kf2-back" data-a="zurueck">← ' + esc(tx('zurueck')) + '</button>' : '') + '</span>' +
       '<span class="kf2-count" aria-live="polite">' + esc(S.fertig ? tx('gesendet') : tx('frage').replace('{n}', S.i + 1).replace('{m}', n)) + '</span></div>';
@@ -2893,6 +2939,14 @@ function togglePraxis(id){
     expand.style.maxHeight = expand.scrollHeight + 'px';
     if(arrow) arrow.textContent = '\u2191';
   }
+}
+
+// Adressen im Kontaktbereich: öffnen die jeweilige Praxis-Karte (mit allen Angaben) und scrollen dorthin
+function zeigePraxis(id){
+  var card = document.getElementById('praxis-' + id);
+  if(!card) return;
+  if(!card.classList.contains('open')) togglePraxis(id);
+  setTimeout(function(){ card.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
 }
 
 function toggleLk(btn){
