@@ -674,3 +674,19 @@ Object.assign(TRANSLATIONS.en, {'praxis-sa':'Saturday','praxis-so':'Sunday','f-w
 /* Nachträge Runde 2 */
 Object.assign(TRANSLATIONS.de, {'praxis-route':'Route planen'});
 Object.assign(TRANSLATIONS.en, {'praxis-route':'Get directions'});
+
+/* Runde 3: Preise */
+Object.assign(TRANSLATIONS.de, {
+  'pb-empfohlen':'Empfohlen',
+  'pa-eyebrow':'Ablauf','pa-title':'So kommen Sie zu Ihrem <em>Termin</em>',
+  'pa-t1':'Anfrage','pa-d1':'Per Formular, Telefon oder WhatsApp — ganz unverbindlich.',
+  'pa-t2':'Termin nach Wunsch','pa-d2':'In der Praxis oder bei Ihnen zuhause, auf Wunsch auch zu späten Uhrzeiten und an Wochenenden.',
+  'pa-t3':'Honorarnote','pa-d3':'Die Verrechnung erfolgt als Wahltherapie. Eine teilweise Rückerstattung durch die Krankenkasse ist je nach Versicherung und Verordnung möglich.'
+});
+Object.assign(TRANSLATIONS.en, {
+  'pb-empfohlen':'Recommended',
+  'pa-eyebrow':'How it works','pa-title':'How to get your <em>appointment</em>',
+  'pa-t1':'Enquiry','pa-d1':'By form, phone or WhatsApp — completely non-binding.',
+  'pa-t2':'Appointment on request','pa-d2':'At the practice or at your home, and on request also at late hours and at weekends.',
+  'pa-t3':'Invoice','pa-d3':'Billing is done as private (elective) therapy. Partial reimbursement by your health insurance may be possible, depending on your insurance and referral.'
+});

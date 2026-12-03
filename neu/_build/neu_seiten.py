@@ -34,30 +34,53 @@ def page(name, title, desc, kopf_aktiv, inhalt, modals="", extra_t="", extra_js=
     h += LOGO_SCRIPTS.replace("{{EXTRA_T}}", extra_t).replace("{{EXTRA_JS}}", extra_js)
     (N/name).write_text(h, encoding="utf-8"); print(name, len(h)//1024, "KB")
 
-def kopfbereich(eyebrow_key, eyebrow, title_key, title_html, lead_key="", lead=""):
+def kopfbereich(eyebrow_key, eyebrow, title_key, title_html, lead_key="", lead="", klasse=""):
     l = '<p class="lead reveal" style="--d:.1s" data-lang="%s">%s</p>' % (lead_key, lead) if lead_key else ""
-    return ('<section class="page-head">\n  <canvas class="ribbon" aria-hidden="true"></canvas>\n  <div class="wrap">\n'
+    return ('<section class="page-head' + (' ' + klasse if klasse else '') + '">\n  <canvas class="ribbon" aria-hidden="true"></canvas>\n  <div class="wrap">\n'
             '    <div class="eyebrow"><span data-lang="%s">%s</span></div>\n    <h1 class="ph-title reveal" data-lang="%s">%s</h1>\n    %s\n  </div>\n</section>\n' % (eyebrow_key, eyebrow, title_key, title_html, l))
 def cta(text_key, text, klein=False):
     c = ' klein' if klein else ''
     return ('<section class="cta-band"><div class="wrap">\n  <p class="reveal%s" data-lang="%s">%s</p>\n  <a href="index.html#kontakt" class="btn btn-hell reveal" data-magnet><span data-lang="nav-cta">Termin buchen</span><span class="pfeil">&rarr;</span></a>\n</div></section>\n' % (c, text_key, text))
 
 # ═══ Preise ═══
+def schritt(nr, k, t, d):
+    return '<li class="schritt reveal" style="--d:%.2fs"><span class="s-nr">%s</span><h3 data-lang="pa-t%s">%s</h3><p data-lang="pa-d%s">%s</p></li>' % (0.08 * (nr - 1), "0%d" % nr, nr, t, nr, d)
+ABLAUF_PREISE = ('<section class="sec ablauf"><div class="wrap">\n'
+    '  <div class="sec-head reveal"><div><div class="eyebrow"><span data-lang="pa-eyebrow">Ablauf</span></div><h2 class="h2" data-lang="pa-title">So kommen Sie zu Ihrem <em>Termin</em></h2></div></div>\n'
+    '  <ol class="schritte">' +
+    schritt(1, "", "Anfrage", "Per Formular, Telefon oder WhatsApp — ganz unverbindlich.") +
+    schritt(2, "", "Termin nach Wunsch", "In der Praxis oder bei Ihnen zuhause, auf Wunsch auch zu späten Uhrzeiten und an Wochenenden.") +
+    schritt(3, "", "Honorarnote", "Die Verrechnung erfolgt als Wahltherapie. Eine teilweise Rückerstattung durch die Krankenkasse ist je nach Versicherung und Verordnung möglich.") +
+    '</ol>\n</div></section>\n')
 pa = V.index('<div class="preise">'); pb = V.index('</p>', V.index('class="preis-note')) + 4
 preise_block = V[pa:pb]
 inhalt = kopfbereich("eyebrow-preise", "Transparente Kosten", "title-preise", "Meine <em>Preise</em>") \
     + '<section class="sec" style="padding-top:36px"><div class="wrap">\n' + preise_block + '\n</div></section>\n' \
+    + ABLAUF_PREISE \
     + cta("hero-tagline", "Individuelle Therapie nach Maß — in der Praxis oder direkt bei Ihnen zuhause.")
 page("preise.html", "Preise — PAN Physio Wels &amp; Salzburg", "Preise für Physiotherapie in der Praxis und bei Hausbesuchen: transparent und als Wahltherapie. PAN Physio, Wels &amp; Salzburg.", "preise.html", inhalt)
 
 # ═══ Musikergesundheit ═══
-def row(h_key, p_key, lead=False):
-    h = ('<h2 data-lang="%s">%s</h2>' % (h_key, de[h_key])) if h_key else '<div></div>'
-    return '  <div class="mg%s reveal">%s<div class="txt"><p data-lang="%s">%s</p></div></div>\n' % (' lead-row' if lead else '', h, p_key, de[p_key])
-mg = kopfbereich("eyebrow-musiker", de["eyebrow-musiker"], "title-musiker", de["title-musiker"], "musiker-hero-sub", de["musiker-hero-sub"])
+def row(h_key, p_key, lead=False, nr="", extra=""):
+    h = ('<div class="mg-h"><span class="mg-nr">%s</span><h2 data-lang="%s">%s</h2></div>' % (nr, h_key, de[h_key])) if h_key else '<div></div>'
+    return '  <div class="mg%s reveal">%s<div class="txt"><p data-lang="%s">%s</p>%s</div></div>\n' % (' lead-row' if lead else '', h, p_key, de[p_key], extra)
+MC = [("mc1", "Überlastung", "Sehnenreizungen an Hand, Unterarm und Schulter", '<path d="M5 14c2-6 5-8 8-8s5 2 6 5M5 14l-1 5 5-1M19 11l1-4-4 1"/>'),
+      ("mc2", "Dysbalancen", "Muskulär im Nacken- und Rückenbereich", '<path d="M4 8h16M4 16h16M8 4v16M16 4v16"/>'),
+      ("mc3", "Druckstellen", "Nervenirritationen an Kinn und Schulter, etwa bei Geige oder Bratsche", '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/>'),
+      ("mc4", "Koordination", "In selteneren Fällen musikerspezifische Dystonie", '<path d="M3 12h3l2-6 4 12 3-9 2 3h4"/>')]
+def mcards():
+    return '<div class="mcs">' + "".join('<div class="mc spot"><span class="mc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span><h3 data-lang="%s-t">%s</h3><p data-lang="%s-d">%s</p></div>' % (ic, k, t, k, d) for k, t, d, ic in MC) + '</div>'
+def mab():
+    st = [("1", "Untersuchung", "Das gesamte Bewegungsmuster beim Musizieren – wenn möglich am eigenen Instrument."),
+          ("2", "Behandlungsplan", "Individuell abgestimmt, für den Weg zurück zum Instrument."),
+          ("3", "Aufwärmen & Vorbeugen", "Aufwärmen, Regenerieren, Vorbeugen – alltagstauglich.")]
+    return ('<div class="mab reveal"><div class="eyebrow"><span data-lang="mab-eyebrow">Ablauf der Therapie</span></div><ol class="schritte">' +
+            "".join('<li class="schritt"><span class="s-nr">0%s</span><h3 data-lang="mab-t%s">%s</h3><p data-lang="mab-d%s">%s</p></li>' % (n, n, t, n, d) for n, t, d in st) + '</ol></div>\n')
+mg = kopfbereich("eyebrow-musiker", de["eyebrow-musiker"], "title-musiker", de["title-musiker"], "musiker-hero-sub", de["musiker-hero-sub"], klasse="musik")
 mg += '<section class="sec" style="padding-top:36px;padding-bottom:0"><div class="wrap">\n'
-mg += row("", "musiker-p1", True) + row("musiker-h-beschwerden", "musiker-p2") + row("musiker-h-instrument", "musiker-p3")
-mg += '  <div class="mg-zitat reveal"><div class="eyebrow"><span data-lang="musiker-eyebrow-personal">%s</span></div><p data-lang="musiker-p4">%s</p></div>\n' % (de["musiker-eyebrow-personal"], de["musiker-p4"])
+mg += row("", "musiker-p1", True) + row("musiker-h-beschwerden", "musiker-p2", nr="01", extra=mcards()) + row("musiker-h-instrument", "musiker-p3", nr="02")
+mg += '  <div class="mg-zitat reveal"><div class="eyebrow"><span data-lang="musiker-eyebrow-personal">%s</span></div><p data-lang="musiker-p4">%s</p><div class="mz-wer"><img src="img/musiker-rund.jpg" width="56" height="56" alt="" loading="lazy"><span>Benedikt Panić, BSc</span></div></div>\n' % (de["musiker-eyebrow-personal"], de["musiker-p4"])
+mg += mab()
 mg += '</div></section>\n'
 mg += ('<section class="mg-band"><div class="mg-band-bild"><img src="img/musiker.jpg" width="1500" height="1001" alt="Benedikt Panić – Physiotherapeut und Musiker" loading="lazy"></div>\n'
        '  <div class="mg-band-text reveal">\n'

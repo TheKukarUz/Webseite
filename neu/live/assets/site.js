@@ -240,10 +240,23 @@ function markiereHeute(){
 
 // ══ Porträt im Teaser: sanfte Parallaxe ═══════════════════════════════
 (function(){
-  const bild = document.querySelector('.teaser-bild img'); if(!bild || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const box = bild.parentNode; let tick = false;
-  function upd(){ tick = false; const r = box.getBoundingClientRect(), vh = window.innerHeight; if(r.bottom < 0 || r.top > vh) return; const p = (r.top + r.height / 2 - vh / 2) / vh; bild.style.transform = 'translateY(' + (p * -44).toFixed(1) + 'px)'; }
+  const bilder = document.querySelectorAll('.teaser-bild img,.mg-band-bild img'); if(!bilder.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let tick = false;
+  function upd(){ tick = false; bilder.forEach(bild => { const r = bild.parentNode.getBoundingClientRect(), vh = window.innerHeight; if(r.bottom < 0 || r.top > vh) return; const p = (r.top + r.height / 2 - vh / 2) / vh; bild.style.transform = 'translateY(' + (p * -44).toFixed(1) + 'px)'; }); }
   window.addEventListener('scroll', () => { if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true}); upd();
 })();
 
 splitTitel(); markiereHeute();
+
+
+// ══ Preise: Zähler (Runde 3) ═════════════════════════════════════════
+(function(){
+  const preise = document.querySelectorAll('.pb .price'); if(!preise.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if(!x.isIntersecting) return; io.unobserve(x.target);
+    const el = x.target, m = el.textContent.match(/^(\d+)(,– €)$/); if(!m) return;
+    const ziel = +m[1], t0 = performance.now();
+    (function tick(now){ const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(ziel * e) + m[2]; if(k < 1) requestAnimationFrame(tick); })(t0);
+  }), {threshold:0.6});
+  preise.forEach(e => io.observe(e));
+})();
