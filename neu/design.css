@@ -68,7 +68,7 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 .btn{--bf:var(--accent);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 28px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),border-color .35s,color .35s,box-shadow .35s;}
 .btn::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:150%;aspect-ratio:1;border-radius:50%;background:var(--bf);transform:translate(-50%,0) scale(0.2);transition:transform .6s var(--ease),top .6s var(--ease);}
 .btn:hover{border-color:var(--accent);box-shadow:0 12px 26px -14px rgba(30,95,91,0.7);}
-.btn:hover::before{top:-25%;transform:translate(-50%,0) scale(1);}
+.btn:hover::before{top:50%;transform:translate(-50%,-50%) scale(1);}
 .btn .pfeil{display:inline-block;transition:transform .35s var(--ease);}
 .btn:hover .pfeil{transform:translateX(5px);}
 .btn:active{transform:scale(0.97);}
@@ -254,7 +254,7 @@ footer .btn:hover{color:#fff;border-color:var(--accent2);}
 .kf2-go{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:15px 24px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:border-color .35s,box-shadow .35s,transform .3s;}
 .kf2-go::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:150%;aspect-ratio:1;border-radius:50%;background:var(--accent);transform:translate(-50%,0) scale(0.2);transition:transform .6s var(--ease),top .6s var(--ease);}
 .kf2-go:hover{border-color:var(--accent);box-shadow:0 12px 26px -14px rgba(30,95,91,0.7);}
-.kf2-go:hover::before{top:-25%;transform:translate(-50%,0) scale(1);}
+.kf2-go:hover::before{top:50%;transform:translate(-50%,-50%) scale(1);}
 .kf2-go:active{transform:scale(0.98);}
 .kf2-go:disabled{opacity:.6;cursor:default;}
 .kf2-go.kf2-auto{display:none;}

@@ -158,7 +158,7 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
 
 // ══ Partikelband im Startbereich (reagiert auf den Mauszeiger) ═══════
 (function(){
-  const cv = document.querySelector('.ribbon'); if(!cv || !cv.getContext) return;
+  const cv = document.querySelector('.ribbon'); if(!cv || !cv.getContext || window.PAN_NO_RIBBON) return;
   const ctx = cv.getContext('2d'); if(!ctx) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
   const RIBBONS = [
