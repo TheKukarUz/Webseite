@@ -15,7 +15,7 @@
   function zustand(el){
     if(!el || !el.closest) return;
     const l = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'de';
-    ring.classList.toggle('text', !!el.closest('input,textarea,select,[contenteditable="true"]'));
+    ring.classList.toggle('text', !!el.closest('input,textarea,select,[contenteditable="true"],.f-mark.hat-cv'));
     const d = el.closest('[data-cursor]');
     const wort = d ? d.getAttribute('data-cursor') : el.closest('.lz') ? W[l].open : el.closest('a[target="_blank"]') ? W[l].ext : '';
     if(wort !== text){ text = wort; lab.textContent = wort; }

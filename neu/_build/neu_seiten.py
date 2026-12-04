@@ -20,7 +20,7 @@ LOGO = re.search(r'<a href="#hero" class="nav-logo".*?(<svg.*?</svg>)', old, re.
 KOPF = V[i0:i1].replace("{{LOGO}}", LOGO)
 f0 = V.index('<footer>'); f1 = V.index('</footer>') + len('</footer>')
 FUSS = V[f0:f1]
-LOGO_SCRIPTS = '<script src="translations.js"></script>\n{{EXTRA_T}}<script src="site.js"></script>\n{{EXTRA_JS}}<script src="mikro.js"></script>\n<script src="../weihnachten.js" defer></script>\n<script src="../pan-glitch.js" defer></script>\n</body>\n</html>\n'
+LOGO_SCRIPTS = '<script src="translations.js"></script>\n{{EXTRA_T}}<script src="site.js"></script>\n{{EXTRA_JS}}<script src="mikro.js"></script>\n<script src="wortmarke.js"></script>\n<script src="../weihnachten.js" defer></script>\n<script src="../pan-glitch.js" defer></script>\n</body>\n</html>\n'
 
 def sub_links(s):   # Anker der Startseite -> index.html#...
     return re.sub(r'href="#(\w+)"', lambda m: 'href="index.html#' + m.group(1) + '"', s)

@@ -460,6 +460,9 @@ button.lz-pfeil{font-family:var(--ui);background:transparent;cursor:pointer;}
 /* Fußzeile: Wortmarke */
 .f-mark{margin:34px -4px -0.08em;padding:0 .06em .2em;font-family:var(--head);font-size:clamp(56px,13vw,172px);line-height:.98;letter-spacing:0.02em;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(246,242,234,0.17);background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(143,195,181,0.55),transparent 70%) no-repeat;-webkit-background-clip:text;background-clip:text;user-select:none;pointer-events:auto;}
 .f-mark em{font-style:italic;}
+.f-mark.hat-cv{margin:30px 0 -6px;padding:0;background:none;-webkit-text-stroke:0;line-height:0;font-size:0;cursor:crosshair;}
+.f-mark.hat-cv .f-mark-txt{display:none;}
+.f-mark canvas{display:block;width:100%;touch-action:pan-y;}
 footer .wrap{position:relative;}
 
 /* Kopfzeile: aktiver Abschnitt auf Unterseiten bleibt markiert */
