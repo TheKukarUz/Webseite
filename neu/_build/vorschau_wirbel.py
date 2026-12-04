@@ -3,7 +3,7 @@
 from pathlib import Path
 N = Path(__file__).resolve().parent.parent
 src = (N / "index.html").read_text(encoding="utf-8")
-VAR = [("netz", "Nervennetz"), ("tinte", "Tinte"), ("winkel", "Winkelfächer")]
+VAR = [("tinte", "Tinte"), ("winkel", "Winkelfächer")]
 def leiste(aktiv):
     teile = ['<a href="index.html" style="color:#F6F2EA;opacity:.6;text-decoration:none">Original</a>']
     for k, n in VAR:
