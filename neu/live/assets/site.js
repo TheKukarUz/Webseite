@@ -28,12 +28,23 @@ function splitTitel(){
 // ══ Sprache (DE/EN) ═══════════════════════════════════════════════════
 let currentLang = localStorage.getItem('pan-lang') || 'de';
 
+// Seitentitel und Beschreibung (Reiter, Suchergebnis) in beiden Sprachen; Schlüssel = deutscher Titel
+const SEITE_DE = [document.title, (document.querySelector('meta[name="description"]') || {}).content || ''];
+const SEITEN_EN = {
+  'PAN Physio — Physiotherapie in Wels & Salzburg': ['PAN Physio — Physiotherapy in Wels & Salzburg', 'Physiotherapy in Wels & Salzburg: movement analysis, home visits and a specialisation in musicians’ health. Book your appointment with PAN Physio.'],
+  'Preise — PAN Physio Wels & Salzburg': ['Prices — PAN Physio Wels & Salzburg', 'Prices for physiotherapy in the practice and on home visits: transparent and as private-pay therapy. PAN Physio, Wels & Salzburg.'],
+  'Über mich — Benedikt Panić, PAN Physio': ['About me — Benedikt Panić, PAN Physio', 'Benedikt Panić, physiotherapist in Wels & Salzburg: who I am and what I stand for.'],
+  'Musikergesundheit — PAN Physio Wels & Salzburg': ['Musicians’ health — PAN Physio Wels & Salzburg', 'Physiotherapy for musicians: body, instrument and everyday musical life considered together. PAN Physio, Wels & Salzburg.']
+};
+
 function setLang(lang){
   const t = TRANSLATIONS[lang];
   if(!t){ console.warn('setLang: keine Übersetzung für', lang); return; }
   currentLang = lang;
   try{ localStorage.setItem('pan-lang', lang); }catch(e){}
   document.documentElement.lang = lang;
+  const sp = (lang === 'en' && SEITEN_EN[SEITE_DE[0]]) || SEITE_DE, md = document.querySelector('meta[name="description"]');
+  document.title = sp[0]; if(md) md.setAttribute('content', sp[1]);
   document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b.dataset.setLang === lang));
 
   const plainTags = new Set(['LABEL','OPTION','SPAN','DIV','P','H1','H2','H3','BUTTON']);

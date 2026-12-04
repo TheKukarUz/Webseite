@@ -25,7 +25,7 @@ def umbauen(name):
     # Dateien nach /assets/
     for a in ASSETS: s = s.replace('"%s"' % a, '"/assets/%s"' % a)
     s = s.replace('"img/', '"/assets/img/')
-    for a, b in (("../weihnachten.", "/weihnachten."), ("../pan-glitch.js", "/pan-glitch.js"), ("../Bilder/", "/Bilder/"), ("../pan-physio_25/", "/pan-physio_25/"), ("../portfolio_33.html", "/portfolio_33.html")):
+    for a, b in (("../weihnachten.", "/weihnachten."), ("../pan-glitch.js", "/pan-glitch.js"), ("../Bilder/", "/Bilder/"), ("../pan-physio_25/", "/pan-physio_25/")):
         s = s.replace(a, b)
     for a, b in LINKS: s = s.replace(a, b)
     url = "https://www.pan-physio.com" + TARGET[name]
