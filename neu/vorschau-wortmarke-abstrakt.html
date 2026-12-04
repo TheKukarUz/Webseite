@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vorschau Wortmarke abstrakt</title><meta name="robots" content="noindex, nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#16181D;color:#F6F2EA;font-family:'DM Sans',system-ui,sans-serif;padding:32px 0 90px}
+h1{font:400 26px Georgia,serif;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:rgba(246,242,234,.6);font-size:14px;margin:0 20px 30px}
+.p{border-top:1px solid rgba(246,242,234,.12);padding:20px 0 6px}
+.k{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;padding:0 4vw;margin-bottom:6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,242,234,.75)}
+.k b{color:#8FC3B5;font-weight:600}.k span{letter-spacing:0;text-transform:none;opacity:.7}
+canvas{display:block;width:100%;touch-action:pan-y}
+</style></head><body>
+<h1>Wortmarke im Fuß — selbst gebaute Buchstaben</h1>
+<p class="sub">Alle Buchstaben sind aus Linien programmiert, keine Schriftart. Maus (oder Finger) darüber bewegen, in die Fläche klicken.</p>
+<div id="liste"></div>
+<script>
+const TAU = Math.PI * 2, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function arc(cx, cy, rx, ry, a0, a1, n){ n = n || 20; const p = []; for(let i = 0; i <= n; i++){ const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; p.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); } return p; }
+// Strichschrift: Höhe 1, Koordinaten in Einheiten
+const GL = {
+  P:{w:.8, s:[[[0,1],[0,0],[.55,0]].concat(arc(.55,.275,.25,.275,-90,90,14).slice(1)).concat([[0,.55]])]},
+  A:{w:.8, s:[[[0,1],[.4,0],[.8,1]], [[.14,.66],[.66,.66]]]},
+  N:{w:.75, s:[[[0,1],[0,0],[.75,1],[.75,0]]]},
+  H:{w:.7, s:[[[0,0],[0,1]], [[.7,0],[.7,1]], [[0,.5],[.7,.5]]]},
+  Y:{w:.8, s:[[[0,0],[.4,.5],[.8,0]], [[.4,.5],[.4,1]]]},
+  S:{w:.72, s:[arc(.36,.25,.32,.25,-20,-270,18).concat(arc(.36,.75,.32,.25,-90,160,18).slice(1))]},
+  I:{w:0, s:[[[0,0],[0,1]]]},
+  O:{w:.8, s:[arc(.4,.5,.4,.5,0,360,40)]}
+};
+function layout(W, H){
+  const gap = .28, sp = .42; let x = 0; const it = [];
+  for(const ch of 'PAN PHYSIO'){ if(ch === ' '){ x += sp; continue; } it.push({g:GL[ch], x:x}); x += GL[ch].w + gap; }
+  const total = x - gap, s = Math.min(W * .92 / total, H * .6), ox = (W - total * s) / 2, oy = (H - s) / 2, polys = [];
+  it.forEach(i => i.g.s.forEach(p => polys.push(p.map(q => [ox + (i.x + q[0]) * s, oy + q[1] * s]))));
+  return {s:s, ox:ox, oy:oy, total:total, polys:polys};
+}
+// Punkte entlang eines Linienzugs, mit Normale und Bogenlänge
+function sample(poly, step){
+  const out = []; let u = 0, carry = 0;
+  for(let i = 1; i < poly.length; i++){
+    const ax = poly[i-1][0], ay = poly[i-1][1], bx = poly[i][0], by = poly[i][1], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy); if(!len) continue;
+    const nx = -dy / len, ny = dx / len; let d = carry;
+    while(d <= len){ out.push([ax + dx * d / len, ay + dy * d / len, nx, ny, u + d]); d += step; }
+    carry = d - len; u += len;
+  }
+  return out;
+}
+function gauss(){ return Math.random() + Math.random() + Math.random() - 1.5; }
+
+const P = [];   // Felder
+function neu(titel, text, bau){
+  const d = document.createElement('div'); d.className = 'p';
+  d.innerHTML = '<div class="k"><b>' + titel + '</b><span>' + text + '</span></div><canvas></canvas>'; document.getElementById('liste').appendChild(d);
+  const cv = d.querySelector('canvas'), o = {cv:cv, ctx:cv.getContext('2d'), m:{x:-999, y:-999, on:false}, vis:false, t:0, click:0, impl:bau()};
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); o.m.x = e.clientX - r.left; o.m.y = e.clientY - r.top; o.m.on = true; });
+  cv.addEventListener('pointerleave', () => { o.m.on = false; });
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); o.click = {x:e.clientX - r.left, y:e.clientY - r.top, t:o.t}; if(o.impl.klick) o.impl.klick(o); });
+  new IntersectionObserver(es => { o.vis = es[0].isIntersecting; }).observe(cv);
+  P.push(o); return o;
+}
+function groesse(o){
+  const W = o.cv.parentNode.clientWidth, H = Math.max(170, Math.min(300, W * .22 + 70)), dpr = Math.min(devicePixelRatio || 1, 2);
+  o.W = W; o.H = H; o.dpr = dpr; o.cv.width = Math.round(W * dpr); o.cv.height = Math.round(H * dpr); o.cv.style.height = H + 'px';
+  o.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); o.L = layout(W, H); o.impl.bau(o);
+}
+
+// ── 1 · Gelenke ───────────────────────────────────────────
+neu('1 · Gelenke', 'Buchstaben als Skelett aus Linien und Drehpunkten; sie folgen dem Zeiger, am nächsten Gelenk steht der Winkel', () => {
+  let ch = [];
+  function knoten(p, st){
+    const r = [p[0]]; let acc = 0;
+    for(let i = 1; i < p.length; i++){
+      const a = p[i-1], b = p[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if(len > st * 1.3){ const k = Math.round(len / st); for(let j = 1; j < k; j++) r.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]); acc = 0; }
+      let scharf = i === p.length - 1;
+      if(!scharf && i < p.length - 1){ const c = p[i+1], v1 = Math.atan2(b[1] - a[1], b[0] - a[0]), v2 = Math.atan2(c[1] - b[1], c[0] - b[0]); let dv = Math.abs(v2 - v1); if(dv > Math.PI) dv = TAU - dv; scharf = dv > .6; }
+      if(scharf || acc + len >= st){ r.push(b); acc = 0; } else acc += len;
+    }
+    return r;
+  }
+  return {
+    bau(o){ ch = o.L.polys.map(p => knoten(p, o.L.s * .21).map(q => ({hx:q[0], hy:q[1], x:q[0], y:q[1], vx:0, vy:0}))); },
+    draw(o, dt){
+      const c = o.ctx, m = o.m, R = 140; c.clearRect(0, 0, o.W, o.H);
+      let nah = null, nd = 1e9;
+      ch.forEach(k => k.forEach(n => {
+        let ax = (n.hx - n.x) * 34 - n.vx * 7, ay = (n.hy - n.y) * 34 - n.vy * 7;
+        if(m.on){ const dx = m.x - n.x, dy = m.y - n.y, d = Math.hypot(dx, dy); if(d < R){ const q = Math.pow(1 - d / R, 2) * 60; ax += dx * q; ay += dy * q; } if(d < nd){ nd = d; nah = n; } }
+        n.vx += ax * dt; n.vy += ay * dt; n.x += n.vx * dt; n.y += n.vy * dt;
+      }));
+      c.lineWidth = 1.6; c.strokeStyle = 'rgba(143,195,181,.75)'; c.lineJoin = 'round';
+      ch.forEach(k => { c.beginPath(); k.forEach((n, i) => i ? c.lineTo(n.x, n.y) : c.moveTo(n.x, n.y)); c.stroke(); });
+      ch.forEach(k => k.forEach(n => { const mv = Math.min(1, Math.hypot(n.x - n.hx, n.y - n.hy) / 40); c.beginPath(); c.arc(n.x, n.y, 3 + mv * 2, 0, TAU); c.fillStyle = mv > .15 ? '#E8C97A' : '#16181D'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = mv > .15 ? '#E8C97A' : '#8FC3B5'; c.stroke(); }));
+      if(nah && nd < 80){
+        for(const k of ch){ const i = k.indexOf(nah); if(i > 0 && i < k.length - 1){ const a = k[i-1], b = k[i+1]; let w = Math.abs(Math.atan2(a.y - nah.y, a.x - nah.x) - Math.atan2(b.y - nah.y, b.x - nah.x)) * 180 / Math.PI; if(w > 180) w = 360 - w; c.fillStyle = '#E8C97A'; c.font = '500 13px "DM Sans",sans-serif'; c.fillText(Math.round(w) + '°', nah.x + 12, nah.y - 10); break; } }
+      }
+    }
+  };
+});
+
+// ── 2 · Punktfeld ─────────────────────────────────────────
+neu('2 · Punktfeld', 'Tausende Punkte bilden die Buchstaben, der Zeiger verwirbelt sie, sie ordnen sich wieder (wie die Tinte im Startbereich)', () => {
+  let B = [];
+  const TINT = ['143,195,181', '208,231,224', '96,170,150'], AL = [.4, .65, .85, 1];
+  return {
+    bau(o){
+      B = TINT.map(() => AL.map(() => []));
+      o.L.polys.forEach(p => sample(p, 3.4).forEach(q => { for(let k = 0; k < 4; k++){ const off = gauss() * o.L.s * .075, x = q[0] + q[2] * off, y = q[1] + q[3] * off, r = Math.random(); B[r < .5 ? 0 : r < .8 ? 2 : 1][Math.random() < .3 ? 0 : Math.random() < .5 ? 1 : Math.random() < .6 ? 2 : 3].push({hx:x, hy:y, x:x, y:y, vx:0, vy:0, sz:1 + Math.random() * 1.4}); } }));
+    },
+    draw(o, dt, t){
+      const c = o.ctx, m = o.m, R = 120; c.clearRect(0, 0, o.W, o.H);
+      B.forEach((al, ti) => { c.fillStyle = 'rgb(' + TINT[ti] + ')'; al.forEach((arr, ai) => { c.globalAlpha = AL[ai]; arr.forEach(p => {
+        const f = Math.sin(p.hx * .02 + t * .8 + p.hy * .03) * 2.2;
+        let ax = (p.hx - p.x) * 14 - p.vx * 5 + f * 3, ay = (p.hy - p.y) * 14 - p.vy * 5 + Math.cos(p.hy * .025 + t * .7) * 2.2 * 3;
+        if(m.on){ const dx = p.x - m.x, dy = p.y - m.y, d2 = dx * dx + dy * dy; if(d2 < R * R){ const d = Math.sqrt(d2) || 1, q = Math.pow(1 - d / R, 2); ax += (-dy / d) * q * 320 + dx / d * q * 150; ay += (dx / d) * q * 320 + dy / d * q * 150; } }
+        p.vx += ax * dt; p.vy += ay * dt; p.x += p.vx * dt; p.y += p.vy * dt; c.fillRect(p.x, p.y, p.sz, p.sz);
+      }); }); });
+      c.globalAlpha = 1;
+    },
+    klick(o){ B.forEach(al => al.forEach(arr => arr.forEach(p => { const dx = p.x - o.click.x, dy = p.y - o.click.y, d = Math.hypot(dx, dy) || 1; if(d < 260){ const k = 1 - d / 260; p.vx += dx / d * k * 520; p.vy += dy / d * k * 520; } }))); }
+  };
+});
+
+// ── 3 · Echo ──────────────────────────────────────────────
+neu('3 · Echo', 'Jeder Strich als Bündel feiner Linien, die wie Schall schwingen; am Zeiger schlagen sie aus', () => {
+  let S = [];
+  return {
+    bau(o){ S = o.L.polys.map(p => sample(p, 6)); },
+    draw(o, dt, t){
+      const c = o.ctx, m = o.m, K = 15, gp = o.L.s * .0155; c.clearRect(0, 0, o.W, o.H); c.lineWidth = 1; c.lineJoin = 'round';
+      for(let k = 0; k < K; k++){
+        const mid = Math.abs(k - (K - 1) / 2) / ((K - 1) / 2), o2 = (k - (K - 1) / 2) * gp;
+        c.strokeStyle = 'rgba(' + (143 + (1 - mid) * 80 | 0) + ',' + (195 + (1 - mid) * 30 | 0) + ',' + (181 + (1 - mid) * 40 | 0) + ',' + (.22 + .6 * (1 - mid)).toFixed(2) + ')'; c.beginPath();
+        S.forEach(pts => pts.forEach((q, i) => {
+          let boost = 0; if(m.on){ const d = Math.hypot(q[0] - m.x, q[1] - m.y); boost = 10 * Math.pow(Math.max(0, 1 - d / 160), 2); }
+          const w = Math.sin(t * 1.5 + q[4] * .035 + k * .5) * (1.5 + boost), x = q[0] + q[2] * (o2 + w), y = q[1] + q[3] * (o2 + w);
+          if(i === 0 || (q[4] - pts[i-1][4]) > 9) c.moveTo(x, y); else c.lineTo(x, y);
+        }));
+        c.stroke();
+      }
+    }
+  };
+});
+
+// ── 4 · Streifen ──────────────────────────────────────────
+neu('4 · Streifen', 'Dicke Buchstaben, gefüllt mit wandernden Linien wie ein Strichcode oder Ultraschallbild; am Zeiger verdichten sie sich', () => {
+  let mask, tmp;
+  return {
+    bau(o){
+      mask = document.createElement('canvas'); tmp = document.createElement('canvas'); mask.width = tmp.width = o.cv.width; mask.height = tmp.height = o.cv.height;
+      const c = mask.getContext('2d'); c.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); c.lineWidth = o.L.s * .22; c.lineCap = 'butt'; c.lineJoin = 'bevel'; c.strokeStyle = '#fff';
+      o.L.polys.forEach(p => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); });
+    },
+    draw(o, dt, t){
+      const c = o.ctx, m = o.m, g = tmp.getContext('2d'); g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, o.W, o.H);
+      const gr = g.createLinearGradient(0, 0, o.W, 0), ph = (t * .05) % 1; gr.addColorStop(0, '#5FA899'); gr.addColorStop(.5, '#CFE7E0'); gr.addColorStop(1, '#5FA899'); g.fillStyle = gr;
+      for(let y = 0; y < o.H; y += 6){
+        let th = 1.2 + 3.2 * (.5 + .5 * Math.sin(y * .05 + t * 1.2)); if(m.on) th += 3.4 * Math.exp(-Math.pow((y - m.y) / 55, 2));
+        g.fillRect(0, y + 3 - th / 2, o.W, th);
+      }
+      g.globalCompositeOperation = 'destination-in'; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(mask, 0, 0);
+      c.clearRect(0, 0, o.W, o.H); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tmp, 0, 0); c.restore();
+    }
+  };
+});
+
+// ── 5 · Mosaik ────────────────────────────────────────────
+neu('5 · Mosaik', 'Buchstaben aus kleinen Kacheln, die atmen; am Zeiger wachsen und leuchten sie', () => {
+  let cells = [], cs = 10;
+  return {
+    bau(o){
+      cs = Math.max(8, Math.round(o.L.s * .095)); const gw = Math.ceil(o.W / cs), gh = Math.ceil(o.H / cs);
+      const big = document.createElement('canvas'); big.width = o.W; big.height = o.H; const b = big.getContext('2d'); b.lineWidth = o.L.s * .24; b.lineJoin = 'round'; b.lineCap = 'round'; b.strokeStyle = '#fff';
+      o.L.polys.forEach(p => { b.beginPath(); p.forEach((q, i) => i ? b.lineTo(q[0], q[1]) : b.moveTo(q[0], q[1])); b.stroke(); });
+      const sm = document.createElement('canvas'); sm.width = gw; sm.height = gh; const s = sm.getContext('2d'); s.drawImage(big, 0, 0, o.W, o.H, 0, 0, gw, gh);
+      const d = s.getImageData(0, 0, gw, gh).data; cells = [];
+      for(let y = 0; y < gh; y++) for(let x = 0; x < gw; x++){ const a = d[(y * gw + x) * 4 + 3] / 255; if(a > .14) cells.push({x:(x + .5) * cs, y:(y + .5) * cs, a:a, i:x, j:y}); }
+    },
+    draw(o, dt, t){
+      const c = o.ctx, m = o.m; c.clearRect(0, 0, o.W, o.H);
+      cells.forEach(q => {
+        let k = (.25 + .75 * q.a) * (.8 + .2 * Math.sin(t * 1.5 + q.i * .35 + q.j * .5)), lit = 0;
+        if(m.on){ const d = Math.hypot(q.x - m.x, q.y - m.y); if(d < 130){ lit = Math.pow(1 - d / 130, 2); k *= 1 + .8 * lit; } }
+        const s = cs * k; c.fillStyle = lit > .12 ? 'rgba(232,201,122,' + (.5 + .5 * lit).toFixed(2) + ')' : 'rgba(' + (96 + q.a * 112 | 0) + ',' + (170 + q.a * 61 | 0) + ',' + (150 + q.a * 74 | 0) + ',' + (.35 + .6 * q.a).toFixed(2) + ')';
+        c.fillRect(q.x - s / 2, q.y - s / 2, s, s);
+      });
+    }
+  };
+});
+
+// ── 6 · Blaupause ─────────────────────────────────────────
+neu('6 · Blaupause', 'Hohle Röhren-Buchstaben mit Maßangaben: Gelenkpunkte, Winkel, Lineal; der Zeiger zeigt Koordinaten', () => {
+  let ecken = [];
+  return {
+    bau(o){
+      ecken = [];
+      o.L.polys.forEach(p => { for(let i = 1; i < p.length - 1; i++){ const a = p[i-1], b = p[i], c = p[i+1], v1 = Math.atan2(a[1] - b[1], a[0] - b[0]), v2 = Math.atan2(c[1] - b[1], c[0] - b[0]); let w = Math.abs(v1 - v2); if(w > Math.PI) w = TAU - w; if(w < 2.6){ ecken.push({x:b[0], y:b[1], w:w, a0:Math.min(v1, v2), a1:Math.max(v1, v2), v1:v1, v2:v2}); } } });
+    },
+    draw(o, dt, t){
+      const c = o.ctx, m = o.m, L = o.L, bw = L.s * .17; c.clearRect(0, 0, o.W, o.H);
+      c.lineJoin = 'round'; c.lineCap = 'round';
+      const pfad = () => L.polys.forEach(p => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); });
+      c.strokeStyle = 'rgba(143,195,181,.9)'; c.lineWidth = bw; pfad();
+      c.strokeStyle = '#16181D'; c.lineWidth = bw - 3.2; pfad();
+      c.font = '500 10px "DM Sans",monospace'; c.textBaseline = 'middle';
+      ecken.forEach(e => {
+        const d = m.on ? Math.hypot(e.x - m.x, e.y - m.y) : 999, hot = d < 70;
+        c.fillStyle = hot ? '#E8C97A' : '#8FC3B5'; c.beginPath(); c.arc(e.x, e.y, hot ? 3.4 : 2.2, 0, TAU); c.fill();
+        if(hot){ c.strokeStyle = '#E8C97A'; c.lineWidth = 1; c.beginPath(); c.arc(e.x, e.y, 15, e.a0, e.a1, e.a1 - e.a0 > Math.PI); c.stroke();
+          const mid = (e.v1 + e.v2) / 2 + (Math.abs(e.v1 - e.v2) > Math.PI ? Math.PI : 0); c.fillText(Math.round(e.w * 180 / Math.PI) + '°', e.x + Math.cos(mid) * 30 - 10, e.y + Math.sin(mid) * 24); }
+      });
+      // Lineal
+      const y0 = L.oy + L.s + bw * .85 + 10, x0 = L.ox, x1 = L.ox + L.total * L.s; c.strokeStyle = 'rgba(143,195,181,.5)'; c.fillStyle = 'rgba(143,195,181,.6)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+      for(let i = 0, n = Math.floor((x1 - x0) / 10); i <= n; i++){ const x = x0 + i * 10, l = i % 5 === 0; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + (l ? 8 : 4)); c.stroke(); if(i % 10 === 0 && o.W > 500) c.fillText(String(i * 10), x - 6, y0 + 18); }
+      if(m.on){ c.strokeStyle = 'rgba(232,201,122,.55)'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(m.x, 0); c.lineTo(m.x, o.H); c.moveTo(0, m.y); c.lineTo(o.W, m.y); c.stroke(); c.setLineDash([]); c.fillStyle = '#E8C97A'; c.fillText('x ' + Math.round(m.x - x0) + ' · y ' + Math.round(m.y - L.oy), Math.min(o.W - 90, m.x + 10), Math.max(12, m.y - 10)); }
+    }
+  };
+});
+
+// ── 7 · Lichtkegel ────────────────────────────────────────
+neu('7 · Lichtkegel', 'Zuerst nur treibender Staub; die Buchstaben tauchen erst im Lichtkegel auf, der dem Zeiger folgt (ohne Maus wandert er von selbst)', () => {
+  let D = [];
+  return {
+    bau(o){
+      D = [];
+      o.L.polys.forEach(p => sample(p, 3.6).forEach(q => { for(let k = 0; k < 3; k++){ const off = gauss() * o.L.s * .07; D.push({x:q[0] + q[2] * off, y:q[1] + q[3] * off, bx:0, by:0, ph:Math.random() * TAU, sz:1 + Math.random() * 1.3, buchstabe:1}); } }));
+      const n = Math.round(D.length * .55); for(let i = 0; i < n; i++) D.push({x:Math.random() * o.W, y:Math.random() * o.H, ph:Math.random() * TAU, sz:1 + Math.random() * 1.2, buchstabe:0, vx:(Math.random() - .5) * 14, vy:(Math.random() - .5) * 8});
+    },
+    draw(o, dt, t){
+      const c = o.ctx, m = o.m; c.clearRect(0, 0, o.W, o.H);
+      let lx, ly; if(m.on){ lx = m.x; ly = m.y; } else { lx = o.W * (.5 + .46 * Math.sin(t * .35)); ly = o.H * (.5 + .22 * Math.sin(t * .8)); }
+      const R = Math.max(110, o.L.s * 1.15); c.fillStyle = 'rgb(143,195,181)';
+      D.forEach(p => {
+        let x = p.x, y = p.y;
+        if(!p.buchstabe){ p.x += p.vx * dt; p.y += p.vy * dt; if(p.x < 0) p.x += o.W; if(p.x > o.W) p.x -= o.W; if(p.y < 0) p.y += o.H; if(p.y > o.H) p.y -= o.H; }
+        else { x += Math.sin(t * .9 + p.ph) * 1.2; y += Math.cos(t * .8 + p.ph) * 1.2; }
+        const d = Math.hypot(x - lx, y - ly), lit = Math.max(0, 1 - d / R), a = p.buchstabe ? .07 + .93 * lit * lit : .12 + .25 * Math.pow(lit, 1.5);
+        c.globalAlpha = a; c.fillRect(x, y, p.sz, p.sz);
+      });
+      c.globalAlpha = 1;
+    }
+  };
+});
+
+// ── 8 · Fokus ─────────────────────────────────────────────
+neu('8 · Fokus', 'Die Buchstaben sind in Streifen zerschoben und unscharf; wo der Zeiger entlangfährt, werden die Streifen scharf und fügen sich zusammen (Aufmerksamkeit)', () => {
+  let fill;
+  return {
+    bau(o){
+      fill = document.createElement('canvas'); fill.width = o.cv.width; fill.height = o.cv.height; const c = fill.getContext('2d'); c.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+      c.lineWidth = o.L.s * .2; c.lineJoin = 'bevel'; c.lineCap = 'butt'; c.strokeStyle = '#CFE7E0';
+      o.L.polys.forEach(p => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); });
+    },
+    draw(o, dt, t){
+      const c = o.ctx, m = o.m, bh = 5; c.clearRect(0, 0, o.W, o.H);
+      const fy = m.on ? m.y : o.H * (.5 + .38 * Math.sin(t * .6));
+      for(let y = 0; y < o.H; y += bh){
+        const d = Math.abs(y + bh / 2 - fy), f = Math.exp(-Math.pow(d / (o.L.s * .42), 2)), amp = 46 * (1 - f);
+        const dx = Math.sin(y * .11 + t * 1.3) * amp + Math.sin(y * .37 - t * .7) * amp * .4;
+        c.globalAlpha = .3 + .7 * f; c.drawImage(fill, 0, y * o.dpr, fill.width, bh * o.dpr, dx, y, o.W, bh);
+      }
+      c.globalAlpha = 1;
+    }
+  };
+});
+
+let last = performance.now();
+function lauf(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  P.forEach(o => { if(!o.vis || !o.W) return; o.t += dt; o.impl.draw(o, RM ? 0 : dt, o.t); });
+  requestAnimationFrame(lauf);
+}
+function alles(){ P.forEach(groesse); }
+alles(); addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(alles, 200); });
+requestAnimationFrame(lauf);
+</script></body></html>
