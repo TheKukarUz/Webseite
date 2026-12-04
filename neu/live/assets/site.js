@@ -150,6 +150,7 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
 // ══ Mausreaktionen: Lichtfleck + magnetische Knöpfe ══════════════════
 (function(){
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.querySelectorAll('.praxis').forEach(e => e.classList.add('spot'));   // auch die Praxiskarten bekommen den Lichtfleck
   document.addEventListener('pointermove', e => {
     const el = e.target.closest && e.target.closest('.spot,.lz,.pb,#termin-slogan,#hero,.f-mark');
     if(el){ const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); }

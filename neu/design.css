@@ -84,9 +84,13 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 
 /* ── Karten mit Lichtfleck (folgt dem Mauszeiger) ──────────────────── */
 .spot{position:relative;overflow:hidden;}
-.spot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(43,122,116,0.16),transparent 62%);transition:opacity .35s;}
+.spot::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(43,122,116,0.34),rgba(43,122,116,0.13) 40%,transparent 70%);transition:opacity .35s;}
 .spot:hover::before{opacity:1;}
 .spot>*{position:relative;z-index:1;}
+/* Leuchtender Rand: der Rahmen heller Karten glimmt türkis dort, wo der Zeiger ist (dunkle Karte hat ihren eigenen Lichtfleck) */
+.spot:not(.rz):not(.featured)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;padding:1.5px;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(30,95,91,0.95),rgba(30,95,91,0.25) 45%,transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s;}
+.spot:not(.rz):not(.featured):hover::after{opacity:1;}
+.rz:hover{border-color:rgba(30,95,91,0.4);}
 
 /* ── Einblenden beim Scrollen ──────────────────────────────────────── */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s);}
@@ -137,7 +141,7 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 /* ── Leistungen ────────────────────────────────────────────────────── */
 .lz-list{border-top:1px solid var(--ink);}
 .lz{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.25fr) 48px;gap:20px 34px;align-items:start;padding:36px 14px;border-bottom:1px solid var(--rule);transition:padding .45s var(--ease),background .35s;}
-.lz::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(520px circle at var(--mx,30%) var(--my,50%),rgba(43,122,116,0.13),transparent 65%);transition:opacity .35s;}
+.lz::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(560px circle at var(--mx,30%) var(--my,50%),rgba(43,122,116,0.26),rgba(43,122,116,0.09) 42%,transparent 70%);transition:opacity .35s;}
 .lz:hover::before{opacity:1;}
 .lz>*{position:relative;z-index:1;}
 .lz-nr{font-family:var(--head);font-size:34px;line-height:1.1;color:var(--accent);opacity:.55;transition:opacity .3s,transform .5s var(--ease);}
