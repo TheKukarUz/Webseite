@@ -170,6 +170,7 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
 // ══ Partikelband im Startbereich (reagiert auf den Mauszeiger) ═══════
 (function(){
   const cv = document.querySelector('.ribbon'); if(!cv || !cv.getContext || window.PAN_NO_RIBBON) return;
+  if(cv.closest('#hero') && window.PAN_HERO !== 'band') return;   // Startbereich: Winkelfächer (hero-winkel.js); mit window.PAN_HERO='band' kommt das Partikelband zurück
   const ctx = cv.getContext('2d'); if(!ctx) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
   const RIBBONS = [

@@ -8,7 +8,7 @@ ROOT = Path(r"C:/Users/bened/Desktop/PAN Physio/Physio/Webseite/Webseiten-Dokume
 if L.exists(): shutil.rmtree(L)
 (L / "assets" / "img").mkdir(parents=True); (L / "pan-physio_25").mkdir()
 
-ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "translations.js", "t-ueber.js", "t-musik.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js"]
+ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "translations.js", "t-ueber.js", "t-musik.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js", "hero-winkel.js"]
 for a in ASSETS: shutil.copy2(N / a, L / "assets" / a)
 shutil.copytree(N / "img", L / "assets" / "img", dirs_exist_ok=True)
 
