@@ -33,7 +33,7 @@
             p.hx += p.sp * step; if(p.hx > S.W * 1.06){ p.hx -= S.W * 1.10; place(p, S); }
             const k = col(p.hx, S), tx = p.hx, ty = bandT[k] + p.g * sprT[k];
             const f = 1.9 * Math.sin(p.x * 0.0021 + t * 0.11 + p.y * 0.0013) + 1.7 * Math.cos(p.y * 0.0027 - t * 0.09 + p.x * 0.0011);
-            let ax = (tx - p.x) * 0.9 - p.vx * 1.5 + 22 * Math.cos(f), ay = (ty - p.y) * 0.9 - p.vy * 1.5 + 22 * Math.sin(f);
+            let ax = (tx - p.x) * 0.2 - p.vx * 0.85 + 5.5 * Math.cos(f), ay = (ty - p.y) * 0.2 - p.vy * 0.85 + 5.5 * Math.sin(f);
             if(m.on){
               const dx = p.x - m.x, dy = p.y - m.y, d2 = dx * dx + dy * dy;
               if(d2 < R * R){ const d = Math.sqrt(d2) || 1, q = (1 - d / R) * (1 - d / R); ax += m.vx * q * 1.5 + (-dy / d) * q * 230 + dx / d * q * 80; ay += m.vy * q * 1.5 + (dx / d) * q * 230 + dy / d * q * 80; }
