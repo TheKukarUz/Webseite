@@ -64,7 +64,7 @@ const jahr = document.getElementById('footer-year'); if(jahr) jahr.textContent =
 // ══ Fenster (Impressum, Datenschutz, Gutschein) ═══════════════════════
 function oeffne(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
 function schliesse(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
-function openGutschein(){ oeffne('gutschein-modal'); }
+function openGutschein(){ const h = document.querySelector('#gutschein-modal .gm-how'); if(h) h.open = !window.matchMedia('(max-width:820px)').matches; oeffne('gutschein-modal'); }
 function closeGutschein(){ schliesse('gutschein-modal'); }
 function openDatenschutz(){ oeffne('datenschutz-modal'); }
 document.addEventListener('keydown', e => {

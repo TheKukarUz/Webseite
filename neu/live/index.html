@@ -570,23 +570,25 @@
 
 <div class="imp-modal" id="gutschein-modal" role="dialog" aria-modal="true">
   <div class="imp-backdrop" onclick="closeGutschein()"></div>
-  <div class="imp-box" style="max-width:640px;padding:40px 44px;">
+  <div class="imp-box gm-box">
     <button class="imp-close" onclick="closeGutschein()" aria-label="Schließen">&#x2715;</button>
-    <div class="section-eyebrow" data-lang="gutschein-eyebrow" style="margin-bottom:12px;">Für Sie oder jemanden, der Ihnen wichtig ist</div>
-    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--white);margin:0 0 20px;" data-lang="gutschein-title">Gesundheit schenken</h2>
-    <img loading="lazy" src="/assets/img/gutschein-vorlage.jpg" alt="PAN Physio Gutschein" style="width:100%;border-radius:10px;margin-bottom:24px;box-shadow:0 12px 40px rgba(0,0,0,0.5);">
-    <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:14px;" data-lang="gutschein-p1">Manche Geschenke bleiben länger in Erinnerung als Dinge. Mit einem PAN Physio Gutschein schenken Sie Aufmerksamkeit und einen Beitrag zu mehr Wohlbefinden.</p>
-    <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:20px;" data-lang="gutschein-p2">Die Gutscheine sind individuell auf einen frei wählbaren Betrag ausstellbar und werden als hochwertige physische Gutscheinkarte erstellt.</p>
-    <div style="background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.18);border-radius:10px;padding:18px 20px;margin-bottom:20px;">
-      <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;" data-lang="gutschein-how-title">So funktioniert's</p>
-      <ol style="color:var(--muted);font-size:13.5px;line-height:1.8;margin:0;padding-left:18px;">
-        <li data-lang="gutschein-step1">Wählen Sie im Kontaktformular „Gutschein“ aus.</li>
-        <li data-lang="gutschein-step2">Wählen Sie den Betrag, Ihr Gutschein ist frei wählbar.</li>
-        <li data-lang="gutschein-step3">Anschließend erhalten Sie die Rechnung per E-Mail.</li>
-        <li data-lang="gutschein-step4">Nach Zahlungseingang wird Ihr Gutschein vorbereitet.</li>
-      </ol>
+    <div class="gm-bild"><img src="/assets/img/gutschein-vorlage.jpg" alt="PAN Physio Gutschein"></div>
+    <div class="gm-text">
+      <div class="eyebrow"><span data-lang="gutschein-eyebrow">Für Sie oder jemanden, der Ihnen wichtig ist</span></div>
+      <h2 class="gm-titel" data-lang="gutschein-title">Gesundheit schenken</h2>
+      <p data-lang="gutschein-p1">Manche Geschenke bleiben länger in Erinnerung als Dinge. Mit einem PAN Physio Gutschein schenken Sie Aufmerksamkeit und einen Beitrag zu mehr Wohlbefinden.</p>
+      <p data-lang="gutschein-p2">Die Gutscheine sind individuell auf einen frei wählbaren Betrag ausstellbar und werden als hochwertige physische Gutscheinkarte erstellt.</p>
+      <details class="gm-how" open>
+        <summary data-lang="gutschein-how-title">So funktioniert's</summary>
+        <ol>
+          <li data-lang="gutschein-step1">Wählen Sie im Kontaktformular „Gutschein“ aus.</li>
+          <li data-lang="gutschein-step2">Wählen Sie den Betrag, Ihr Gutschein ist frei wählbar.</li>
+          <li data-lang="gutschein-step3">Anschließend erhalten Sie die Rechnung per E-Mail.</li>
+          <li data-lang="gutschein-step4">Nach Zahlungseingang wird Ihr Gutschein vorbereitet.</li>
+        </ol>
+      </details>
+      <p class="gm-fuss" data-lang="gutschein-footer">Bei Fragen unterstütze ich Sie gerne telefonisch oder in einer meiner Praxen.</p>
     </div>
-    <p style="color:rgba(201,168,76,0.6);font-size:12.5px;line-height:1.6;margin:0;" data-lang="gutschein-footer">Bei Fragen unterstütze ich Sie gerne telefonisch oder in einer meiner Praxen.</p>
   </div>
 </div>
 
