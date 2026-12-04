@@ -304,6 +304,9 @@ footer .btn:hover{color:#fff;border-color:var(--accent2);}
 }
 
 .gift .eyebrow::after{display:none;}
+.gift .eyebrow{color:#0F3F3B;font-weight:600;}
+.gift-text .h2{color:#0B0D11;}
+.gift-text p{color:#16181D;font-weight:500;}
 
 /* ══ Unterseiten ═══════════════════════════════════════════════════════ */
 .nav-links a.aktiv::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1.5px;background:var(--accent);}
