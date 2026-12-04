@@ -155,7 +155,7 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 .gift-bild{position:relative;min-height:280px;background:var(--paper2);overflow:hidden;}
 .gift-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);}
 .gift:hover .gift-bild img{transform:scale(1.05) rotate(-0.6deg);}
-@media(max-width:800px){.gift{grid-template-columns:1fr;}.gift-text{padding:32px 26px;}.gift-bild{min-height:220px;order:-1;}}
+@media(max-width:800px){.gift{grid-template-columns:1fr;}.gift-text{padding:32px 26px;}.gift-bild{min-height:0;aspect-ratio:6/5;max-height:400px;order:-1;}.gift-bild img{object-position:62% 38%;}}
 
 /* ── Praxen ────────────────────────────────────────────────────────── */
 #praxen{background:var(--paper2);}
