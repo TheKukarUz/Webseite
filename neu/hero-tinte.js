@@ -48,7 +48,7 @@ window.PANWirbel = {
 // Variante B (überarbeitet): Tinte aus tausenden scharfen Punkten, breit gestreut, vom Zeiger verwirbelt.
 (function(){
   const TAU = Math.PI * 2, TINTS = ['24,88,84', '60,150,126', '30,78,100'], ALPHA = [0.42, 0.64, 0.84, 1], COLS = 256;
-  let B = [], bandT = new Float32Array(COLS), sprT = new Float32Array(COLS);
+  let slow = 0, slowN = 0, B = [], bandT = new Float32Array(COLS), sprT = new Float32Array(COLS);
   function gauss(){ return Math.random() + Math.random() + Math.random() - 1.5; }
   function tables(S, t){
     for(let i = 0; i < COLS; i++){
@@ -60,16 +60,18 @@ window.PANWirbel = {
   function col(x, S){ const i = (x / S.W * (COLS - 1)) | 0; return i < 0 ? 0 : i > COLS - 1 ? COLS - 1 : i; }
   function place(p, S){ const c = col(p.hx, S); p.x = p.hx; p.y = bandT[c] + p.g * sprT[c]; p.vx = 0; p.vy = 0; }
   function build(S){
-    const n = S.mobile ? 4500 : 13500; B = []; tables(S, 0);
+    const n = S.mobile ? 12000 : 36000; B = []; tables(S, 0); slow = 0; slowN = 0;
     for(let c = 0; c < 3; c++){ B[c] = []; for(let a = 0; a < 4; a++) B[c][a] = []; }
     for(let i = 0; i < n; i++){
       const r = Math.random(), c = r < 0.46 ? 0 : r < 0.82 ? 1 : 2, ra = Math.random(), a = ra < 0.35 ? 0 : ra < 0.65 ? 1 : ra < 0.88 ? 2 : 3;
-      const p = {g:gauss() * (Math.random() < 0.3 ? 2.3 : 1), sz:(1.0 + Math.random() * 1.4) * (S.mobile ? 1.1 : 1), vx:0, vy:0, x:0, y:0, hx:S.W * (-0.04 + 1.10 * Math.random()), sp:10 + Math.random() * 12};
+      const p = {g:gauss() * (Math.random() < 0.3 ? 2.3 : 1), sz:(0.9 + Math.random() * 1.2) * (S.mobile ? 1.1 : 1), vx:0, vy:0, x:0, y:0, hx:S.W * (-0.04 + 1.10 * Math.random()), sp:10 + Math.random() * 12};
       place(p, S); B[c][a].push(p);
     }
   }
   function draw(ctx, S, t, dt){
     const m = S.m, R = 180, step = Math.min(dt, 0.05); tables(S, t);
+    // Schutz für schwächere Geräte: läuft es dauerhaft zu langsam, werden bis zu zweimal 40 % der Punkte entfernt
+    if(dt > 0 && slowN < 2){ slow = slow * 0.95 + dt * 0.05; if(t > 3 && slow > 0.022){ for(let c = 0; c < 3; c++) for(let a = 0; a < 4; a++){ const arr = B[c][a]; arr.length = Math.floor(arr.length * 0.6); } slowN++; slow = 0.016; } }
     for(let c = 0; c < 3; c++){
       ctx.fillStyle = 'rgb(' + TINTS[c] + ')';
       for(let a = 0; a < 4; a++){
