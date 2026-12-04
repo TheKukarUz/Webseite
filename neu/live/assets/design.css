@@ -193,6 +193,7 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 .t-rows{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;}
 .t-ort{font-weight:500;white-space:nowrap;}
 .t-zeit{font-size:15px;line-height:1.55;color:var(--ink2);}
+.t-bgf{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
 .t-lead{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink2);}
 .k-info{display:flex;flex-wrap:wrap;gap:20px 44px;}
 .ki{min-width:0;}

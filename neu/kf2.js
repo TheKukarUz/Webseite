@@ -128,7 +128,8 @@ const PRAXIS_INFO = {
     gift:'<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
     phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
     chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
-    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    firma:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>'
   };
 
   const T = {
@@ -140,6 +141,7 @@ const PRAXIS_INFO = {
       o_salz:'Physiotherapie in Salzburg', o_salz_s:'Alpenstraße 99 · jeden 2. Donnerstag',
       o_haus:'Hausbesuch', o_haus_s:'Bei Ihnen zuhause',
       o_gut:'Gutschein', o_gut_s:'Gesundheit schenken',
+      o_bgf:'Für Unternehmen', o_bgf_s:'Betriebliche Gesundheitsförderung',
       q2w:'Wann soll es losgehen?', q2ws:'Ein Wunsch genügt, den Rest klären wir.',
       w_asap:'So bald wie möglich', w_woche:'Diese Woche', w_datum:'Wunschdatum', w_flex:'Flexibel',
       datum_l:'Datum', zeit_l:'Uhrzeit oder Tageszeit (freiwillig)', zeit_ph:'z. B. abends oder nach 17 Uhr', absage:'Infos zur Terminabsage',
@@ -160,6 +162,13 @@ const PRAXIS_INFO = {
       e_leistung:'Bitte wählen Sie eine Möglichkeit.', e_datum:'Bitte wählen Sie ein Datum ab heute.', e_betrag:'Bitte wählen Sie einen Betrag oder geben Sie ihn an.',
       e_name:'Bitte geben Sie Ihren Namen an.', e_kanal:'Bitte wählen Sie, wie ich Sie erreichen soll.', e_tel:'Bitte prüfen Sie die Telefonnummer.', e_mail:'Bitte prüfen Sie die E-Mail-Adresse.',
       e_adr:'Bitte geben Sie Straße und Ort an.', e_ds:'Bitte stimmen Sie der Datenschutzerklärung zu.',
+      q_bgf:'Was wünschen Sie sich für Ihr Team?', q_bgfs:'Tippen Sie an, was passt. Mehrere Antworten sind möglich.',
+      th_vortrag:'Vortrag', th_workshop:'Workshop oder Bewegungspause', th_ergo:'Ergonomie am Arbeitsplatz', th_tag:'Gesundheitstag', th_sonst:'Sonstiges',
+      ma_l:'Anzahl der Mitarbeitenden (ungefähr)', ma_ph:'z. B. 25', zr_l:'Wunschzeitraum (freiwillig)', zr_ph:'z. B. Frühjahr 2027',
+      text_phb:'Worum geht es in Ihrem Unternehmen, was ist Ihnen wichtig?', name_lb:'Ihr Name (Ansprechperson)',
+      q_firma:'Ihr Unternehmen', q_firmas:'Name und Standort genügen.', firma_l:'Name des Unternehmens', firma_ph:'Firma', ort_l:'Standort (PLZ und Ort)',
+      dank_b:'Ich melde mich in Kürze, um alles Weitere gemeinsam zu besprechen.',
+      e_thema:'Bitte wählen Sie ein Thema oder beschreiben Sie Ihr Anliegen.', e_firma:'Bitte geben Sie den Namen Ihres Unternehmens an.',
       e_senden:'Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie direkt an benedikt@pan-physio.com.'
     },
     en: {
@@ -170,6 +179,7 @@ const PRAXIS_INFO = {
       o_salz:'Physiotherapy in Salzburg', o_salz_s:'Alpenstraße 99 · every second Thursday',
       o_haus:'Home visit', o_haus_s:'At your home',
       o_gut:'Gift voucher', o_gut_s:'Give the gift of health',
+      o_bgf:'For companies', o_bgf_s:'Workplace health promotion',
       q2w:'When would you like to start?', q2ws:'One wish is enough, I will take care of the rest.',
       w_asap:'As soon as possible', w_woche:'This week', w_datum:'Preferred date', w_flex:'Flexible',
       datum_l:'Date', zeit_l:'Time or time of day (optional)', zeit_ph:'e.g. evening or after 5 pm', absage:'Cancellation information',
@@ -190,6 +200,13 @@ const PRAXIS_INFO = {
       e_leistung:'Please choose one of the options.', e_datum:'Please choose a date from today.', e_betrag:'Please choose or enter an amount.',
       e_name:'Please enter your name.', e_kanal:'Please choose how I should reach you.', e_tel:'Please check the phone number.', e_mail:'Please check the e-mail address.',
       e_adr:'Please enter street and town.', e_ds:'Please agree to the privacy policy.',
+      q_bgf:'What would you like for your team?', q_bgfs:'Tap what applies. Several answers are possible.',
+      th_vortrag:'Talk', th_workshop:'Workshop or movement break', th_ergo:'Ergonomics at the workplace', th_tag:'Health day', th_sonst:'Other',
+      ma_l:'Number of employees (approximate)', ma_ph:'e.g. 25', zr_l:'Preferred period (optional)', zr_ph:'e.g. spring 2027',
+      text_phb:'What is your company about, and what matters to you?', name_lb:'Your name (contact person)',
+      q_firma:'Your company', q_firmas:'Name and location are enough.', firma_l:'Company name', firma_ph:'Company', ort_l:'Location (postcode and town)',
+      dank_b:'I will get back to you shortly to discuss everything else together.',
+      e_thema:'Please choose a topic or describe what you need.', e_firma:'Please enter the name of your company.',
       e_senden:'An error occurred. Please try again or write directly to benedikt@pan-physio.com.'
     }
   };
@@ -201,10 +218,12 @@ const PRAXIS_INFO = {
   const isoHeute = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const datumDE = iso => iso.split('-').reverse().join('.');
 
-  const leer = () => ({ i:0, leistung:'', wann:'', datum:'', zeit:'', betrag:'', frei:'', chips:[], text:'', fuer:'', name:'', kanal:'', tel:'', mail:'', strasse:'', plz:'', ds:false, fertig:false, sendet:false, dank:'' });
+  const leer = () => ({ i:0, leistung:'', wann:'', datum:'', zeit:'', betrag:'', frei:'', chips:[], text:'', fuer:'', name:'', kanal:'', tel:'', mail:'', strasse:'', plz:'', themen:[], ma:'', zr:'', firma:'', ds:false, fertig:false, sendet:false, dank:'' });
   const S = leer();
   const istGut = () => S.leistung === 'gutschein';
-  const folge = () => ['anliegen', istGut() ? 'betrag' : 'wann', 'beschwerden', 'kontakt', 'adresse'];
+  const istBgf = () => S.leistung === 'betrieb';
+  const THEMEN = [['vortrag','th_vortrag'], ['workshop','th_workshop'], ['ergo','th_ergo'], ['tag','th_tag'], ['sonst','th_sonst']];
+  const folge = () => istBgf() ? ['anliegen', 'bgf', 'kontakt', 'firma'] : ['anliegen', istGut() ? 'betrag' : 'wann', 'beschwerden', 'kontakt', 'adresse'];
   const aktuell = () => folge()[S.i];
   let timer = null;
 
@@ -227,7 +246,7 @@ const PRAXIS_INFO = {
 
   // ── Schritte ──
   function schrittAnliegen(){
-    const o = [['praxis-wels','o_wels','o_wels_s','pin'], ['praxis-salzburg','o_salz','o_salz_s','pin'], ['hausbesuch','o_haus','o_haus_s','home'], ['gutschein','o_gut','o_gut_s','gift']];
+    const o = [['praxis-wels','o_wels','o_wels_s','pin'], ['praxis-salzburg','o_salz','o_salz_s','pin'], ['hausbesuch','o_haus','o_haus_s','home'], ['gutschein','o_gut','o_gut_s','gift'], ['betrieb','o_bgf','o_bgf_s','firma']];
     return h3(tx('q1')) + sub(tx('q1s')) + '<div class="kf2-opts zwei" role="radiogroup" aria-labelledby="kf2-h">' +
       o.map(x => card('leistung', x[0], tx(x[1]), tx(x[2]), x[3], S.leistung === x[0])).join('') + '</div>' + fehlerBox + go(tx('weiter'), true);
   }
@@ -263,7 +282,7 @@ const PRAXIS_INFO = {
     return h3(tx('q4')) + sub(tx('q4s')) + '<div class="kf2-opts drei" role="radiogroup" aria-labelledby="kf2-h">' +
       k.map(x => card('kanal', x[0], tx(x[1]), '', x[2], S.kanal === x[0])).join('') + '</div>' +
       '<div class="kf2-extra" id="kf2-kbox"' + (S.kanal ? '' : ' hidden') + '>' +
-        feld('kf2-name', tx('name_l'), S.name, { ph:tx('name_ph'), auto:'name' }) +
+        feld('kf2-name', tx(istBgf() ? 'name_lb' : 'name_l'), S.name, { ph:tx('name_ph'), auto:'name' }) +
         feld('kf2-tel', tx('tel_l'), S.tel, { type:'tel', ph:tx('tel_ph'), auto:'tel', wrapId:'kf2-telwrap', hidden:!telSichtbar() }) +
         feld('kf2-mail', tx('mail_l'), S.mail, { type:'email', ph:tx('mail_ph'), auto:'email', wrapId:'kf2-mailwrap', hidden:!mailSichtbar() }) +
         '<p class="kf2-hinweis" id="kf2-mailhinweis"' + (istGut() ? '' : ' hidden') + '>' + esc(tx('mail_g')) + '</p></div>' +
@@ -279,16 +298,29 @@ const PRAXIS_INFO = {
       '<div class="kf2-gotcha" aria-hidden="true"><input type="text" id="kf2-gotcha" tabindex="-1" autocomplete="off"></div>' +
       fehlerBox + go(S.sendet ? tx('sendet') : tx('senden'), false);
   }
+  function schrittBgf(){
+    return h3(tx('q_bgf')) + sub(tx('q_bgfs')) + '<div class="kf2-chips" role="group" aria-labelledby="kf2-h">' +
+      THEMEN.map(x => '<button type="button" class="kf2-chip' + (S.themen.includes(x[0]) ? ' active' : '') + '" data-a="thema" data-k="' + x[0] + '" aria-pressed="' + S.themen.includes(x[0]) + '">' + esc(tx(x[1])) + '</button>').join('') + '</div>' +
+      feld('kf2-ma', tx('ma_l'), S.ma, { mode:'numeric', ph:tx('ma_ph') }) + feld('kf2-zr', tx('zr_l'), S.zr, { ph:tx('zr_ph') }) +
+      feld('kf2-text', tx('text_l'), S.text, { area:true, ph:tx('text_phb') }) + fehlerBox + go(tx('weiter'), false);
+  }
+  function schrittFirma(){
+    return h3(tx('q_firma')) + sub(tx('q_firmas')) +
+      feld('kf2-firma', tx('firma_l'), S.firma, { ph:tx('firma_ph'), auto:'organization' }) + feld('kf2-plz', tx('ort_l'), S.plz, { ph:tx('plz_ph'), auto:'address-level2' }) +
+      '<label class="kf2-ds"><input type="checkbox" id="kf2-ds"' + (S.ds ? ' checked' : '') + '><span>' + tx('ds') + '</span></label>' +
+      '<div class="kf2-gotcha" aria-hidden="true"><input type="text" id="kf2-gotcha" tabindex="-1" autocomplete="off"></div>' +
+      fehlerBox + go(S.sendet ? tx('sendet') : tx('senden'), false);
+  }
   function schrittFertig(){
     const vor = (S.name.trim().split(/\s+/)[0]) || '';
     return '<div class="kf2-done"><span class="kf2-haken" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>' +
-      '<h3 class="kf2-q" id="kf2-h" tabindex="-1">' + esc(tx('dank').replace('{name}', vor)) + '</h3><p class="kf2-sub">' + esc(tx(istGutGesendet() ? 'dank_g' : 'dank_t')) + '</p>' +
+      '<h3 class="kf2-q" id="kf2-h" tabindex="-1">' + esc(tx('dank').replace('{name}', vor)) + '</h3><p class="kf2-sub">' + esc(tx(istGutGesendet() ? 'dank_g' : (S.dank === 'betrieb' ? 'dank_b' : 'dank_t'))) + '</p>' +
       '<div id="f-checklist"><div class="checklist-box"><div class="checklist-title">' + esc((typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[lang()]['checklist-title']) || '') + '</div><ul id="checklist-items"></ul></div></div>' +
       '<button type="button" class="kf2-skip" data-a="neu">' + esc(tx('neu')) + '</button></div>';
   }
   const istGutGesendet = () => S.dank === 'gutschein';
 
-  const SCHRITT = { anliegen:schrittAnliegen, wann:schrittWann, betrag:schrittBetrag, beschwerden:schrittBeschwerden, kontakt:schrittKontakt, adresse:schrittAdresse };
+  const SCHRITT = { anliegen:schrittAnliegen, wann:schrittWann, betrag:schrittBetrag, beschwerden:schrittBeschwerden, kontakt:schrittKontakt, adresse:schrittAdresse, bgf:schrittBgf, firma:schrittFirma };
 
   function kopf(){
     const n = folge().length;
@@ -347,6 +379,13 @@ const PRAXIS_INFO = {
       if(mailSichtbar() && !/^\S+@\S+\.\S+$/.test(S.mail.trim())) return fehler('e_mail', 'kf2-mail');
       return true;
     }
+    if(st === 'bgf') return (S.themen.length || S.text.trim()) ? true : fehler('e_thema');
+    if(st === 'firma'){
+      if(S.firma.trim().length < 2) return fehler('e_firma', 'kf2-firma');
+      if(S.plz.trim().length < 2) return fehler('e_adr', 'kf2-plz');
+      if(!S.ds) return fehler('e_ds', 'kf2-ds');
+      return true;
+    }
     if(st === 'adresse'){
       if(S.strasse.trim().length < 3 || S.plz.trim().length < 2) return fehler('e_adr', S.strasse.trim().length < 3 ? 'kf2-strasse' : 'kf2-plz');
       if(!S.ds) return fehler('e_ds', 'kf2-ds');
@@ -366,7 +405,7 @@ const PRAXIS_INFO = {
     const hp = root.querySelector('#kf2-gotcha');
     if(hp && hp.value){ erfolg(); return; }   // Spam-Falle: still ignorieren
     const D = T.de, btn = root.querySelector('#kf2-go');
-    const leistungTxt = { 'praxis-wels':'Physiotherapie – Praxis Wels', 'praxis-salzburg':'Physiotherapie – Praxis Salzburg', 'hausbesuch':'Hausbesuch', 'gutschein':'Gutschein' }[S.leistung];
+    const leistungTxt = { 'praxis-wels':'Physiotherapie – Praxis Wels', 'praxis-salzburg':'Physiotherapie – Praxis Salzburg', 'hausbesuch':'Hausbesuch', 'gutschein':'Gutschein', 'betrieb':'Betriebliche Gesundheitsförderung' }[S.leistung];
     let wannTxt = '';
     if(!istGut()){
       wannTxt = { asap:D.w_asap, woche:D.w_woche, flex:D.w_flex }[S.wann] || '';
@@ -374,6 +413,16 @@ const PRAXIS_INFO = {
     }
     const betrag = istGut() ? betragText() : '';
     const tel = S.tel.trim(), mail = S.mail.trim();
+    if(istBgf()){
+      const th = THEMEN.filter(x => S.themen.includes(x[0])).map(x => T.de[x[1]]).join(', ');
+      const tel = S.tel.trim(), mail = S.mail.trim();
+      return sendeDaten(Object.assign(
+        { _subject: 'Anfrage: Betriebliche Gesundheitsförderung – ' + S.firma.trim(), Leistung: leistungTxt, Unternehmen: S.firma.trim(), Standort: S.plz.trim(), Themen: th || '—' },
+        S.ma.trim() ? { Mitarbeitende: S.ma.trim() } : {}, S.zr.trim() ? { Wunschzeitraum: S.zr.trim() } : {}, S.text.trim() ? { Nachricht: S.text.trim() } : {},
+        { Ansprechperson: S.name.trim(), Kontaktweg: { anruf:'Anruf', wa:'WhatsApp', mail:'E-Mail' }[S.kanal] },
+        telSichtbar() && tel ? { Telefon: tel } : {}, mailSichtbar() && mail ? { email: mail } : {}
+      ), btn);
+    }
     const daten = Object.assign(
       { _subject: istGut() ? 'Gutschein-Anfrage: ' + betrag : 'Anfrage: ' + leistungTxt + ' – ' + wannTxt, Leistung: leistungTxt },
       istGut() ? Object.assign({ Gutscheinwert: betrag }, S.fuer.trim() ? { Gutschein_fuer: S.fuer.trim() } : {}) : { Terminwunsch: wannTxt },
@@ -384,6 +433,9 @@ const PRAXIS_INFO = {
       mailSichtbar() && mail ? { email: mail } : {},
       { [S.leistung === 'hausbesuch' ? 'Hausbesuch_Adresse' : 'Adresse']: S.strasse.trim() + ', ' + S.plz.trim() }
     );
+    return sendeDaten(daten, btn);
+  }
+  async function sendeDaten(daten, btn){
     S.sendet = true; if(btn){ btn.textContent = tx('sendet'); btn.disabled = true; }
     try{
       const res = await fetch(ENDPUNKT, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify(daten) });
@@ -443,7 +495,7 @@ const PRAXIS_INFO = {
 
   root.addEventListener('input', e => {
     const id = e.target.id, v = e.target.value;
-    const karte = { 'kf2-datum':'datum', 'kf2-zeit':'zeit', 'kf2-frei':'frei', 'kf2-text':'text', 'kf2-fuer':'fuer', 'kf2-name':'name', 'kf2-tel':'tel', 'kf2-mail':'mail', 'kf2-strasse':'strasse', 'kf2-plz':'plz' }[id];
+    const karte = { 'kf2-datum':'datum', 'kf2-zeit':'zeit', 'kf2-frei':'frei', 'kf2-text':'text', 'kf2-fuer':'fuer', 'kf2-name':'name', 'kf2-tel':'tel', 'kf2-mail':'mail', 'kf2-strasse':'strasse', 'kf2-plz':'plz', 'kf2-ma':'ma', 'kf2-zr':'zr', 'kf2-firma':'firma' }[id];
     if(!karte) return;
     S[karte] = v;
     const err = root.querySelector('#kf2-err'); if(err) err.textContent = '';
@@ -458,6 +510,14 @@ const PRAXIS_INFO = {
     if(a === 'absage'){ if(typeof openAGB === 'function') openAGB(); return; }
     if(a === 'datenschutz'){ e.preventDefault(); if(typeof openDatenschutz === 'function') openDatenschutz(); return; }
     if(a === 'neu'){ clearTimeout(timer); Object.assign(S, leer()); render(false); return; }
+    if(a === 'thema'){
+      const k = b.dataset.k;
+      S.themen = S.themen.includes(k) ? S.themen.filter(x => x !== k) : S.themen.concat(k);
+      b.classList.toggle('active', S.themen.includes(k));
+      b.setAttribute('aria-pressed', S.themen.includes(k));
+      const err = root.querySelector('#kf2-err'); if(err) err.textContent = '';
+      return;
+    }
     if(a === 'chip'){
       const k = b.dataset.k;
       S.chips = S.chips.includes(k) ? S.chips.filter(x => x !== k) : S.chips.concat(k);
@@ -470,6 +530,8 @@ const PRAXIS_INFO = {
   // von der Seite benutzt: Sprachwechsel und Mitbring-Liste
   window.kf2Sprache = () => render(false);
   window.kf2Chips = () => S.chips.slice();
+  // von Verweisen auf der Seite benutzt: Anliegen vorwählen (z. B. 'betrieb') und zum Formular springen
+  window.kf2Waehle = (l) => { clearTimeout(timer); Object.assign(S, leer()); S.leistung = l; zeige(1); const k = document.getElementById('kontakt'); if(k) k.scrollIntoView({ behavior:'smooth' }); };
 
   render(false);
 })();
