@@ -1,4 +1,4 @@
-// ══ Startbereich-Animation: Winkelfächer (aktiv) ══════════════════════════
+// ══ Startbereich-Animation: Winkelfächer (Alternative, nicht eingebunden) ══════════════════════════
 // Punkte auf Kreisbögen um einen Drehpunkt wie ein Winkelmesser; ein Zeiger folgt der Maus, Klick = Welle.
 // Die frühere Animation (Partikelband) steckt weiter in site.js und wird mit  window.PAN_HERO='band'  wieder aktiv
 // (siehe neu/alternativen/LIESMICH-Startbereich.md). Auf Unterseiten läuft weiterhin das Partikelband im Seitenkopf.
