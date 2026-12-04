@@ -4,8 +4,112 @@
     {
       "name": "static-site",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "serve", ".", "-l", "5173"],
+      "runtimeArgs": [
+        "--yes",
+        "serve",
+        ".",
+        "-l",
+        "5173"
+      ],
       "port": 5173
+    },
+    {
+      "name": "wissen-launch-video",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "../../../Claude/Projekte/Wissen-Launch-Video/server.py"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "markenfilm",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "../../../Claude/Projekte/Markenfilm/server.py"
+      ],
+      "port": 5181
+    },
+    {
+      "name": "reel-webseite",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "../../../Claude/Projekte/Reel-Webseite/server.py"
+      ],
+      "port": 5182
+    },
+    {
+      "name": "party-einladung",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5183",
+        "-d",
+        "../../../../Party-Einladung"
+      ],
+      "port": 5183
+    },
+    {
+      "name": "geburtstag-25",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5184",
+        "-d",
+        "../../../../Geburtstag-25"
+      ],
+      "port": 5184
+    },
+    {
+      "name": "reel-fakt-01",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "../../../Claude/Projekte/Social-Media/reel-fakt-01/server.py"
+      ],
+      "port": 5185
+    },
+    {
+      "name": "reel-fakt-02",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "../../../Claude/Projekte/Social-Media/reel-fakt-02/server.py"
+      ],
+      "port": 5186
+    },
+    {
+      "name": "reel-muskel",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "../../../Claude/Projekte/Social-Media/reel-muskel/server.py"
+      ],
+      "port": 5187
+    },
+    {
+      "name": "neu-vorschau",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5174",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "live-test",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5175",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/bened/AppData/Local/Temp/claude/e5b43e3db9a86e7f/5b0cd9b6-df89-48cb-93f3-461006a423e4/scratchpad/livetest"
+      ],
+      "port": 5175
     }
   ]
 }

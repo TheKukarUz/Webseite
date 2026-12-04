@@ -181,7 +181,7 @@ neu('D · Echo', 'Parallele Linien mit weichen Ecken und geschlossenem O; in Ruh
     draw(o, dt){
       const c = o.ctx, m = o.m, K = 15, gp = L.s * .0145, ziel = m.on ? 1 : 0;
       act = glatt(act, ziel, 1 - Math.exp(-dt * (m.on ? 9 : 2.4))); if(Math.abs(act - ziel) < .004) act = ziel;
-      tt += dt; ph += dt * (1 + act * 3); wellen = wellen.filter(w => tt - w.t0 < 2.6);
+      tt += dt; ph += dt * (.4 + act * 1.1); wellen = wellen.filter(w => tt - w.t0 < 3.6);
       c.clearRect(0, 0, o.W, o.H); c.lineWidth = 1; c.lineJoin = 'round'; c.lineCap = 'round';
       const ruhig = act === 0 && !wellen.length;
       for(let k = 0; k < K; k++){
@@ -195,7 +195,7 @@ neu('D · Echo', 'Parallele Linien mit weichen Ecken und geschlossenem O; in Ruh
             if(!ruhig){
               const phase = (perio ? TAU * cyc * q[4] / pts.laenge : q[4] * .05) + k * .55;
               if(act > 0){ const d = Math.hypot(q[0] - m.x, q[1] - m.y), e = Math.pow(Math.max(0, 1 - d / 150), 2); w += Math.sin(ph * 2 + phase) * 8 * e * act; }
-              wellen.forEach(wl => { const age = tt - wl.t0, d = Math.hypot(q[0] - wl.x, q[1] - wl.y), r = age * 340, e = Math.exp(-Math.pow((d - r) / 46, 2)) * Math.exp(-age * 1.35); w += Math.sin(phase * .6 + d * .09 - age * 9) * 9 * e; });
+              wellen.forEach(wl => { const age = tt - wl.t0, d = Math.hypot(q[0] - wl.x, q[1] - wl.y), r = age * 230, e = Math.exp(-Math.pow((d - r) / 46, 2)) * Math.exp(-age * .95); w += Math.sin(phase * .6 + d * .09 - age * 5) * 9 * e; });
             }
             const x = q[0] + q[2] * (off + w), y = q[1] + q[3] * (off + w); i ? c.lineTo(x, y) : c.moveTo(x, y);
           });
