@@ -1,6 +1,6 @@
 # Reise durch die Werte – Textentwurf (Sie-Form)
 
-Stand 04.12.2026 · nur Entwurf, nichts eingebaut. Entscheidungen vom 04.12.: Reise **versteckt**, durchgehend **Sie**, **mehr Werte**, neue Texte.
+Stand 04.12.2026 · nur Entwurf, nichts eingebaut. Entscheidungen vom 04.12.: Reise **versteckt**, durchgehend **Sie**, **mehr Werte**, neue Texte, Schluss als **Brief ohne Termin-Knopf**.
 
 Aufbau je Station: Kennzeichnung (erscheint klein über dem Titel) · Titel · Text (je 60–90 Wörter). Nach jeder Station ein Satz, der zur nächsten lockt.
 Alles, was eine Aussage über Ihre Arbeitsweise macht, ist mit ⚠ markiert: bitte prüfen, ob es so stimmt.
@@ -89,21 +89,13 @@ Sie stehen dabei im Mittelpunkt, und ich gehe den Weg mit Ihnen.
 
 ---
 
-## Schluss (Variante 1: Brief mit Termin-Knopf)
+## Schluss (entschieden 04.12.2026: Brief, ohne Termin-Knopf)
 
 **Titel:** Sechs Werte, eine Haltung.
 
 Aufmerksamkeit, Neugier, Zusammenhänge, Präzision, Ehrlichkeit und Begleitung: So arbeite ich, und so möchte ich mit Ihnen arbeiten. Danke, dass Sie sich die Zeit genommen haben, genauer hinzusehen.
 
 Bis bald,
-Benedikt Panić, BSc
-
-[ Termin buchen → ]
-
-## Schluss (Variante 2: nur Zitat, kein Knopf)
-
-> Die größten Veränderungen entstehen oft aus scheinbar kleinen Details.
-
 Benedikt Panić, BSc
 
 ---
@@ -129,5 +121,4 @@ Die Orte können wir später ändern; wichtig ist zuerst, dass die Texte stimmen
 
 - Passen die Werte und ihre Reihenfolge? Sechs sind ein Vorschlag. Mehr geht, aber ab etwa acht wird es zu viel.
 - Gefallen die Titel („Gut gesehen.“, „Eine Frage mehr.“ …)?
-- Variante 1 oder 2 für den Schluss?
 - Englische Fassung schreibe ich erst, wenn die deutschen Texte freigegeben sind.
