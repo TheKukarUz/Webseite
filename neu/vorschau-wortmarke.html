@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vorschau Wortmarke im Fuß</title><meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik+Mono+One&family=Dela+Gothic+One&family=Syne:wght@800&family=Tourney:wght@900&family=Big+Shoulders+Display:wght@900&family=Monoton&family=Gasoek+One&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+body{background:#16181D;color:#F6F2EA;font-family:var(--ui);padding:28px 0 80px}
+body::after{display:none}
+h1{font:400 26px var(--head);text-align:center;margin:0 0 6px}
+.sub{text-align:center;color:rgba(246,242,234,.6);font-size:14px;margin-bottom:34px}
+.probe{padding:26px 0 8px;border-top:1px solid rgba(246,242,234,.12);overflow:hidden}
+.probe .nr{display:flex;gap:14px;align-items:baseline;padding:0 5vw;margin-bottom:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,242,234,.7)}
+.probe .nr b{color:#8FC3B5;font-weight:600}.probe .nr span{letter-spacing:0;text-transform:none;opacity:.7}
+.probe .f-mark{margin:0;padding:0 .06em .22em;line-height:1.04;font-size:100px;display:block;width:fit-content;margin-inline:auto}
+.probe .f-mark em{font-style:normal}
+</style></head><body>
+<h1>Wortmarke im Fuß — Schriftvorschläge</h1>
+<p class="sub">Maus über die Schrift bewegen: der Lichtschein läuft mit. Nur eine Vorschau, die Seite bleibt unverändert.</p>
+<div id="liste"></div>
+<script>
+const F=[
+ ['0 · Aktuell (zum Vergleich)','Playfair Display','400','PAN <em>Physio</em>','Elegante Serife, kursiv'],
+ ['1 · Bungee','Bungee','400','PAN Physio','Eckige, dicke Schilderschrift, kräftig und klar'],
+ ['2 · Rubik Mono One','Rubik Mono One','400','PAN Physio','Quadratisch, schwer, sehr modern'],
+ ['3 · Dela Gothic One','Dela Gothic One','400','PAN Physio','Wuchtig mit eigenwilligen Formen, fast künstlerisch'],
+ ['4 · Syne ExtraBold','Syne','800','PAN Physio','Breit, kantig-verspielt, Galerie-Look'],
+ ['5 · Tourney','Tourney','900','PAN Physio','Eckig mit Schnitten, abstrakt, wie ein Sportemblem'],
+ ['6 · Big Shoulders Black','Big Shoulders Display','900','PAN Physio','Schmal, hoch, industriell'],
+ ['7 · Monoton','Monoton','400','PAN Physio','Streifenlinien, abstrakt, Neon-Optik'],
+ ['8 · Gasoek One','Gasoek One','400','PAN Physio','Extrem dick, pinselartig-eckig, auffällig']
+];
+const box=document.getElementById('liste');
+F.forEach(f=>{const d=document.createElement('div');d.className='probe';d.innerHTML='<div class="nr"><b>'+f[0]+'</b><span>'+f[4]+'</span></div><div class="f-mark spot-f" style="font-family:\''+f[1]+'\';font-weight:'+f[2]+'">'+f[3]+'</div>';box.appendChild(d);});
+function fit(){document.querySelectorAll('.probe .f-mark').forEach(m=>{m.style.fontSize='100px';const w=m.scrollWidth,ziel=Math.min(innerWidth*0.94,1500);m.style.fontSize=Math.max(24,Math.min(180,100*ziel/w))+'px';});}
+document.fonts.ready.then(fit);addEventListener('resize',fit);
+document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('.f-mark');if(el){const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');}},{passive:true});
+</script></body></html>
