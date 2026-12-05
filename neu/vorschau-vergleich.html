@@ -16,6 +16,8 @@ body{background:#16181D;color:#F6F2EA;font:14px/1.4 'DM Sans',system-ui,sans-ser
 button{font:500 13px 'DM Sans',sans-serif;color:#F6F2EA;background:rgba(246,242,234,.08);border:1px solid rgba(246,242,234,.16);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .2s,border-color .2s}
 button:hover{background:rgba(246,242,234,.16)}
 button.on{background:#2B7A74;border-color:#2B7A74;color:#fff}
+button.seite{border-color:rgba(232,201,122,.5)}
+button.seite.on{background:#E8C97A;border-color:#E8C97A;color:#16181D}
 button.play{background:#F6F2EA;color:#16181D;border-color:#F6F2EA;font-weight:600}
 button.play.on{background:#E8C97A;border-color:#E8C97A;color:#16181D}
 select{font:500 13px 'DM Sans',sans-serif;color:#F6F2EA;background:#16181D;border:1px solid rgba(246,242,234,.2);border-radius:8px;padding:5px 8px}
@@ -32,105 +34,133 @@ iframe{border:0;background:#fff;transform-origin:0 0;position:absolute;left:0;to
 </style></head><body>
 <div class="bar">
   <h1>Alt gegen Neu</h1>
-  <div class="gr" id="abschnitte"><span class="l">Abschnitt</span></div>
+  <div class="gr" id="g-start"><span class="l">Startseite</span></div>
+  <div class="gr" id="g-sub"><span class="l">Unterseiten</span></div>
   <div class="gr"><button class="play" id="play">▶ Automatisch durchlaufen</button>
     <select id="tempo" aria-label="Tempo des Durchlaufs"><option value="3500">schnell</option><option value="6000" selected>normal</option><option value="10000">langsam</option></select></div>
   <div class="gr"><span class="l">Ansicht</span><button id="v-desk" class="on">Computer</button><button id="v-handy">Handy</button></div>
   <label class="chk"><input type="checkbox" id="sync" checked> beim Scrollen mitlaufen</label>
 </div>
 <div class="panes" id="panes">
-  <div class="pane"><div class="tag alt"><span><b>Alt</b> · aktuelle Seite</span><span id="pos-alt"></span></div><div class="view" id="view-alt"><iframe id="f-alt" src="../index.html" title="Alte Webseite"></iframe></div></div>
-  <div class="pane"><div class="tag"><span><b>Neu</b> · neu/</span><span id="pos-neu"></span></div><div class="view" id="view-neu"><iframe id="f-neu" src="index.html" title="Neue Webseite"></iframe></div></div>
+  <div class="pane"><div class="tag alt"><span><b>Alt</b> · aktuelle Seite</span><span id="pos-alt"></span></div><div class="view" id="view-alt"><iframe id="f-alt" title="Alte Webseite"></iframe></div></div>
+  <div class="pane"><div class="tag"><span><b>Neu</b> · neu/</span><span id="pos-neu"></span></div><div class="view" id="view-neu"><iframe id="f-neu" title="Neue Webseite"></iframe></div></div>
 </div>
-<div class="hint" id="hint">Pfeiltasten ← → springen durch die Abschnitte · Mausrad in einer Seite: die andere läuft mit</div>
+<div class="hint" id="hint">Pfeiltasten ← → springen durch die Schritte · Mausrad in einer Seite: die andere läuft mit</div>
 <script>
-// [Beschriftung, Selektor Neu, Selektor Alt]. Reihenfolge = Reihenfolge der neuen Seite.
-const SEKT = [
-  ['Start', '#hero', '#hero'],
-  ['Slogan', '#termin-slogan', '#termin-slogan'],
-  ['Leistungen', '#leistungen', '#leistungen'],
-  ['Über mich', '#ueber-teaser', '#ueber'],
-  ['Praxen', '#praxen', '#praxen'],
-  ['Kontakt', '#kontakt', '#kontakt'],
-  ['Rezensionen', '#rezensionen', '#testimonials'],
-  ['Preise', '#preise', '#preise'],
-  ['Fuß', 'footer', 'footer']
-];
-const OFFSET = 76, fr = {alt:document.getElementById('f-alt'), neu:document.getElementById('f-neu')};
-const sel = {alt:2, neu:1};
-let modus = 'desk', aktuell = 0, leader = null, tween = 0, bewegt = false, auto = 0, laeuft = false;
+// ── Seiten: Startseite mit Abschnitten, Unterseiten werden nach Anteil der Scrollhöhe verglichen ──
+const OFFSET = 76;
+const SEITEN = {
+  start:   {name:'Startseite',      alt:'../index.html', neu:'index.html',
+            sekt:[['Start', '#hero', '#hero'], ['Slogan', '#termin-slogan', '#termin-slogan'], ['Leistungen', '#leistungen', '#leistungen'], ['Praxen', '#praxen', '#praxen'],
+                  ['Kontakt', '#kontakt', '#kontakt'], ['Rezensionen', '#rezensionen', '#testimonials'], ['Fuß', 'footer', 'footer']]},
+  ueber:   {name:'Über mich',       alt:'../pan-physio_25/ueber_mich.html',       neu:'ueber-mich.html',       stufen:5},
+  preise:  {name:'Preise',          alt:'../pan-physio_25/preise.html',           neu:'preise.html',           stufen:3},
+  musik:   {name:'Musikergesundheit', alt:'../pan-physio_25/musikergesundheit.html', neu:'musikergesundheit.html', stufen:4}
+};
+// Alle Schritte in der Reihenfolge des automatischen Durchlaufs
+const SCHRITTE = [];
+SEITEN.start.sekt.forEach((s, i) => SCHRITTE.push({seite:'start', i:i, text:s[0]}));
+['ueber', 'preise', 'musik'].forEach(k => { const n = SEITEN[k].stufen; for(let j = 0; j < n; j++) SCHRITTE.push({seite:k, i:j, text:SEITEN[k].name + (n > 1 ? ' · ' + (j === 0 ? 'Anfang' : j === n - 1 ? 'Ende' : Math.round(100 * j / (n - 1)) + ' %') : '')}); });
 
-// ── Hilfen ──
+const fr = {alt:document.getElementById('f-alt'), neu:document.getElementById('f-neu')}, sel = {alt:2, neu:1};
+let modus = 'desk', seite = null, aktuell = 0, leader = null, tween = 0, bewegt = false, auto = 0, laeuft = false, bereit = false;
+
 const win = k => fr[k].contentWindow, doc = k => fr[k].contentDocument;
-function sektion(k, i){ try{ return doc(k).querySelector(SEKT[i][sel[k]]); }catch(e){ return null; } }
-// Abschnitte, die es auf der Seite nicht (sichtbar) gibt, zählen als fehlend, z. B. Über mich und Preise auf der alten Startseite
+const maxScroll = k => { try{ return Math.max(0, doc(k).documentElement.scrollHeight - win(k).innerHeight); }catch(e){ return 0; } };
+function sektion(k, i){ try{ return doc(k).querySelector(SEITEN.start.sekt[i][sel[k]]); }catch(e){ return null; } }
 function oben(k, i){ const e = sektion(k, i); if(!e) return null; const r = e.getBoundingClientRect(); return r.height < 2 ? null : r.top + win(k).scrollY; }
-function maxScroll(k){ const d = doc(k); return Math.max(0, d.documentElement.scrollHeight - win(k).innerHeight); }
+function zielY(k, s){   // Zielposition (scrollY) eines Schritts in einer der beiden Seiten
+  if(s.seite === 'start'){ const t = oben(k, s.i); return t == null ? null : Math.max(0, Math.min(maxScroll(k), t - OFFSET)); }
+  return maxScroll(k) * s.i / (SEITEN[s.seite].stufen - 1);
+}
 
-// ── Größe: Desktop = 1280 px breit, verkleinert in die Hälfte; Handy = 390 px echt ──
-function layout(){   // Computer: wie ein echtes Fenster, 1280 breit und höchstens 1000 hoch
+// ── Größe: Computer = 1280 px breit (wie ein echtes Fenster), verkleinert in die Hälfte; Handy = 390 px echt ──
+function layout(){   // Computer: höchstens 1000 hoch
   ['alt', 'neu'].forEach(k => {
     const v = document.getElementById('view-' + k), f = fr[k], w = v.clientWidth, h = v.clientHeight;
     if(modus === 'desk'){ const s = w / 1280; f.style.width = '1280px'; f.style.height = Math.min(h / s, 1000) + 'px'; f.style.transform = 'scale(' + s + ')'; f.style.left = '0'; }
     else { f.style.width = '390px'; f.style.height = Math.min(h, 844) + 'px'; f.style.transform = 'none'; f.style.left = Math.max(0, (w - 390) / 2) + 'px'; }
   });
 }
-function setModus(m){ modus = m; document.getElementById('v-desk').classList.toggle('on', m === 'desk'); document.getElementById('v-handy').classList.toggle('on', m === 'handy'); layout(); gehZu(aktuell, true); }
+function setModus(m){ modus = m; document.getElementById('v-desk').classList.toggle('on', m === 'desk'); document.getElementById('v-handy').classList.toggle('on', m === 'handy'); layout(); if(bereit) gehZu(aktuell, true); }
 document.getElementById('v-desk').onclick = () => setModus('desk'); document.getElementById('v-handy').onclick = () => setModus('handy');
-addEventListener('resize', () => { layout(); });
+addEventListener('resize', layout);
 
-// ── Springen mit sanftem Lauf in beiden Seiten gleichzeitig ──
-function gehZu(i, sofort){
-  i = Math.max(0, Math.min(SEKT.length - 1, i)); aktuell = i; markiere();
-  cancelAnimationFrame(tween);
-  const ziel = {}, start = {};
-  ['alt', 'neu'].forEach(k => { const t = oben(k, i); const n = document.getElementById('pos-' + k); n.textContent = t == null ? 'hier nicht vorhanden' : SEKT[i][0]; if(t == null) return; ziel[k] = Math.max(0, Math.min(maxScroll(k), t - OFFSET)); start[k] = win(k).scrollY; });
-  leader = null; bewegt = true;
-  if(sofort){ Object.keys(ziel).forEach(k => win(k).scrollTo({top:ziel[k], behavior:'instant'})); setTimeout(() => { bewegt = false; }, 120); return; }
-  const t0 = performance.now(), dauer = 1100;
-  (function step(now){
-    const p = Math.min(1, (now - t0) / dauer), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-    Object.keys(ziel).forEach(k => win(k).scrollTo({top:start[k] + (ziel[k] - start[k]) * e, behavior:'instant'}));
-    if(p < 1) tween = requestAnimationFrame(step); else setTimeout(() => { bewegt = false; }, 120);
-  })(t0);
+// ── Seite laden (beide Rahmen), danach Rückruf ──
+function ladeSeite(key, cb){
+  if(seite === key){ cb(); return; }
+  seite = key; bereit = false; leader = null; let n = 0;
+  ['alt', 'neu'].forEach(k => {
+    fr[k].addEventListener('load', function einmal(){
+      fr[k].removeEventListener('load', einmal); binde(k);
+      if(++n === 2){ layout(); setTimeout(() => { bereit = true; cb(); }, 450); }
+    });
+    fr[k].src = SEITEN[key][k];
+  });
+  document.getElementById('pos-alt').textContent = ''; document.getElementById('pos-neu').textContent = '';
 }
-function markiere(){ [...document.querySelectorAll('#abschnitte button')].forEach((b, n) => b.classList.toggle('on', n === aktuell)); }
 
-// ── Mitscrollen: die zuletzt bediente Seite führt, die andere folgt nach Abschnitt und Anteil ──
+// ── Springen: beide Seiten gleichzeitig mit sanftem Lauf ──
+function gehZu(n, sofort){
+  n = (n + SCHRITTE.length) % SCHRITTE.length; const s = SCHRITTE[n];
+  ladeSeite(s.seite, () => {
+    aktuell = n; markiere(); cancelAnimationFrame(tween);
+    const ziel = {}, start = {};
+    ['alt', 'neu'].forEach(k => { const y = zielY(k, s), lab = document.getElementById('pos-' + k); lab.textContent = y == null ? 'hier nicht vorhanden' : s.text; if(y == null) return; ziel[k] = y; start[k] = win(k).scrollY; });
+    leader = null; bewegt = true;
+    const fertig = () => setTimeout(() => { bewegt = false; }, 150);
+    if(sofort){ Object.keys(ziel).forEach(k => win(k).scrollTo({top:ziel[k], behavior:'instant'})); fertig(); return; }
+    const t0 = performance.now(), dauer = 1100;
+    (function schritt(now){
+      const p = Math.min(1, (now - t0) / dauer), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      Object.keys(ziel).forEach(k => win(k).scrollTo({top:start[k] + (ziel[k] - start[k]) * e, behavior:'instant'}));
+      if(p < 1) tween = requestAnimationFrame(schritt); else fertig();
+    })(t0);
+  });
+}
+function markiere(){ document.querySelectorAll('#g-start button, #g-sub button').forEach(b => { const s = SCHRITTE[aktuell], mine = SCHRITTE[+b.dataset.n]; b.classList.toggle('on', s.seite === 'start' ? +b.dataset.n === aktuell : mine.seite === s.seite); }); }
+
+// ── Mitscrollen: die zuletzt bediente Seite führt, die andere folgt (Startseite: nach Abschnitt, Unterseiten: nach Anteil) ──
 function folge(von){
-  if(!document.getElementById('sync').checked || leader !== von || bewegt) return;
-  const an = von === 'alt' ? 'neu' : 'alt', y = win(von).scrollY + OFFSET;
-  let best = -1, bt = -1;
-  for(let i = 0; i < SEKT.length; i++){ const t = oben(von, i); if(t != null && t <= y + 1 && t > bt){ bt = t; best = i; } }
+  if(!bereit || !document.getElementById('sync').checked || leader !== von || bewegt) return;
+  const an = von === 'alt' ? 'neu' : 'alt', lab = document.getElementById('pos-' + von);
+  if(seite !== 'start'){
+    const f = win(von).scrollY / (maxScroll(von) || 1); win(an).scrollTo({top:f * maxScroll(an), behavior:'instant'});
+    lab.textContent = SEITEN[seite].name + ' · ' + Math.round(f * 100) + ' %'; document.getElementById('pos-' + an).textContent = lab.textContent; return;
+  }
+  const L = SEITEN.start.sekt, y = win(von).scrollY + OFFSET; let best = -1, bt = -1;
+  for(let i = 0; i < L.length; i++){ const t = oben(von, i); if(t != null && t <= y + 1 && t > bt){ bt = t; best = i; } }
   if(best < 0) return;
-  const ev = sektion(von, best), ea = sektion(an, best); if(!ev || !ea || oben(an, best) == null) { document.getElementById('pos-' + an).textContent = 'hier nicht vorhanden'; return; }
+  const ev = sektion(von, best), ea = sektion(an, best), ta = oben(an, best);
+  lab.textContent = L[best][0];
+  if(!ev || !ea || ta == null){ document.getElementById('pos-' + an).textContent = 'hier nicht vorhanden'; return; }
   const hv = ev.getBoundingClientRect().height || 1, ha = ea.getBoundingClientRect().height, anteil = Math.min(1, Math.max(0, (y - bt) / hv));
-  const ziel = oben(an, best) + anteil * ha - OFFSET;
-  win(an).scrollTo({top:Math.max(0, Math.min(maxScroll(an), ziel)), behavior:'instant'});
-  if(best !== aktuell){ aktuell = best; markiere(); }
-  document.getElementById('pos-' + von).textContent = SEKT[best][0];
+  win(an).scrollTo({top:Math.max(0, Math.min(maxScroll(an), ta + anteil * ha - OFFSET)), behavior:'instant'});
+  document.getElementById('pos-' + an).textContent = L[best][0];
+  const n = SCHRITTE.findIndex(s => s.seite === 'start' && s.i === best); if(n >= 0 && n !== aktuell){ aktuell = n; markiere(); }
 }
 function binde(k){
   const w = win(k), d = doc(k);
   ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(ev => d.addEventListener(ev, () => { leader = k; if(laeuft) stoppe(); }, {passive:true}));
   w.addEventListener('scroll', () => folge(k), {passive:true});
-  // Popup und Vorhang würden den Vergleich stören
-  const st = d.createElement('style'); st.textContent = '#gratis-popup{display:none!important}'; d.head.appendChild(st);
+  const st = d.createElement('style'); st.textContent = '#gratis-popup{display:none!important}'; d.head.appendChild(st);   // Popup stört den Vergleich
 }
-let geladen = 0;
-['alt', 'neu'].forEach(k => fr[k].addEventListener('load', () => { binde(k); if(++geladen === 2){ layout(); setTimeout(() => gehZu(0, true), 400); } }));
 
 // ── Knöpfe ──
-const box = document.getElementById('abschnitte');
-SEKT.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s[0]; b.onclick = () => { stoppe(); gehZu(i); }; box.appendChild(b); });
+SCHRITTE.forEach((s, n) => {
+  if(s.seite === 'start' || s.i === 0){
+    const b = document.createElement('button'); b.dataset.n = n; b.textContent = s.seite === 'start' ? s.text : SEITEN[s.seite].name; if(s.seite !== 'start') b.className = 'seite';
+    b.onclick = () => { stoppe(); gehZu(n); };
+    document.getElementById(s.seite === 'start' ? 'g-start' : 'g-sub').appendChild(b);
+  }
+});
 function stoppe(){ laeuft = false; clearTimeout(auto); const p = document.getElementById('play'); p.classList.remove('on'); p.textContent = '▶ Automatisch durchlaufen'; }
-function tick(){ if(!laeuft) return; gehZu((aktuell + 1) % SEKT.length); auto = setTimeout(tick, +document.getElementById('tempo').value); }
+function tick(){ if(!laeuft) return; gehZu(aktuell + 1); auto = setTimeout(tick, +document.getElementById('tempo').value); }
 document.getElementById('play').onclick = () => {
   if(laeuft){ stoppe(); return; }
-  laeuft = true; const p = document.getElementById('play'); p.classList.add('on'); p.textContent = '❚❚ Anhalten';
-  auto = setTimeout(tick, 600);
+  laeuft = true; const p = document.getElementById('play'); p.classList.add('on'); p.textContent = '❚❚ Anhalten'; auto = setTimeout(tick, 500);
 };
-addEventListener('keydown', e => { if(e.key === 'ArrowRight' || e.key === 'ArrowDown' && e.altKey){ stoppe(); gehZu(aktuell + 1); } else if(e.key === 'ArrowLeft'){ stoppe(); gehZu(aktuell - 1); } });
+addEventListener('keydown', e => { if(e.key === 'ArrowRight'){ stoppe(); gehZu(aktuell + 1); } else if(e.key === 'ArrowLeft'){ stoppe(); gehZu(aktuell - 1); } });
 setTimeout(() => { document.getElementById('hint').style.opacity = '0'; }, 9000);
-layout();
+layout(); gehZu(0, true);
 </script></body></html>
