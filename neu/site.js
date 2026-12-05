@@ -175,25 +175,36 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
   const ctx = cv.getContext('2d'); if(!ctx) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
   const RIBBONS = [
-    {cy:0.62, amp:0.10, k:1.15, s:0.045,  tw:2.0, ts:0.060,  R:0.24, n:7000, rgb:'24,88,84'},
-    {cy:0.66, amp:0.07, k:1.70, s:-0.060, tw:2.9, ts:-0.050, R:0.15, n:4200, rgb:'60,150,126'},
-    {cy:0.64, amp:0.08, k:2.30, s:0.050,  tw:3.6, ts:0.070,  R:0.12, n:4800, rgb:'40,120,104'}
+    {cy:0.62, amp:0.10, k:1.15, s:0.045,  tw:2.0, ts:0.060,  R:0.24, n:17500, rgb:'24,88,84'},
+    {cy:0.66, amp:0.07, k:1.70, s:-0.060, tw:2.9, ts:-0.050, R:0.15, n:10500, rgb:'60,150,126'},
+    {cy:0.64, amp:0.08, k:2.30, s:0.050,  tw:3.6, ts:0.070,  R:0.12, n:12000, rgb:'40,120,104'}
   ];
-  const scale = window.innerWidth < 700 ? 0.45 : 1, parts = [];
+  const scale = window.innerWidth < 700 ? 0.4 : 1; let parts = [], slow = 0, slowN = 0;
   RIBBONS.forEach((r, ri) => { const c = Math.round(r.n * scale); for(let i = 0; i < c; i++) parts.push({r:ri, u:Math.random(), th:Math.random() * TAU, jx:(Math.random() + Math.random() + Math.random() - 1.5) * 0.012, jy:(Math.random() + Math.random() + Math.random() - 1.5) * 0.03, sz:0.6 + Math.random() * 1.1, fl:Math.random() * TAU, ox:0, oy:0}); });
 
   let W = 0, H = 0, dpr = 1, raf = 0, inView = true, last = performance.now(), tAcc = 0;
   const m = {x:-9999, y:-9999, on:false};
   function size(){ const r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = Math.max(1, r.width | 0); H = Math.max(1, r.height | 0); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  function draw(t){
+  const COLS = 512, tabC = RIBBONS.map(() => new Float32Array(COLS)), tabR = RIBBONS.map(() => new Float32Array(COLS)), tabE = new Float32Array(COLS);
+  function tabellen(t){   // Mittellinie und Radius je Spalte einmal pro Bild statt für jeden Punkt
+    for(let ri = 0; ri < RIBBONS.length; ri++){
+      const r = RIBBONS[ri];
+      for(let j = 0; j < COLS; j++){
+        const u = j / (COLS - 1), env = Math.min(1, 5 * u * (1 - u) * 1.6);
+        if(ri === 0) tabE[j] = env;
+        tabC[ri][j] = H * r.cy + H * r.amp * (Math.sin(TAU * (r.k * u - r.s * t)) + 0.5 * Math.sin(TAU * (r.k * 2.3 * u - r.s * 1.7 * t) + 1.3));
+        tabR[ri][j] = H * r.R * (0.7 + 0.3 * Math.sin(TAU * (0.9 * u - r.s * t) + ri)) * env;
+      }
+    }
+  }
+  function draw(t, dt){
     ctx.clearRect(0, 0, W, H);
-    const R2 = 130 * 130;
+    const R2 = 130 * 130; tabellen(t);
+    // Schutz für schwächere Geräte: läuft es dauerhaft zu langsam, werden bis zu zweimal 40 % der Punkte entfernt
+    if(dt > 0 && slowN < 2){ slow = slow * 0.95 + dt * 0.05; if(t > 3 && slow > 0.022){ parts = parts.filter((p, i) => i % 5 < 3); slowN++; slow = 0.016; } }
     for(let i = 0; i < parts.length; i++){
-      const p = parts[i], r = RIBBONS[p.r], u = p.u;
-      const c = H * r.cy + H * r.amp * (Math.sin(TAU * (r.k * u - r.s * t)) + 0.5 * Math.sin(TAU * (r.k * 2.3 * u - r.s * 1.7 * t) + 1.3));
-      const a = p.th + TAU * (r.tw * u - r.ts * t);
-      const env = Math.min(1, 5 * u * (1 - u) * 1.6);
-      const rad = H * r.R * (0.7 + 0.3 * Math.sin(TAU * (0.9 * u - r.s * t) + p.r)) * env;
+      const p = parts[i], r = RIBBONS[p.r], u = p.u, j = (u * (COLS - 1)) | 0;
+      const c = tabC[p.r][j], env = tabE[j], a = p.th + TAU * (r.tw * u - r.ts * t), rad = tabR[p.r][j];
       let x = (u + p.jx) * W, y = c + rad * Math.cos(a) + p.jy * H * 0.5;
       // Mauszeiger: Punkte weichen sanft aus und kehren zurück
       let tx = 0, ty = 0;
@@ -207,11 +218,11 @@ document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) docu
     }
     ctx.globalAlpha = 1;
   }
-  function frame(now){ raf = 0; if(document.hidden || !inView) return; tAcc += (now - last) / 1000; last = now; draw(tAcc); raf = requestAnimationFrame(frame); }
+  function frame(now){ raf = 0; if(document.hidden || !inView) return; const dtF = Math.min(0.05, (now - last) / 1000); tAcc += (now - last) / 1000; last = now; draw(tAcc, dtF); raf = requestAnimationFrame(frame); }
   function start(){ if(reduce || raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
-  size(); if(reduce) draw(4); else start();
+  size(); if(reduce) draw(4, 0); else start();
   const host = cv.parentNode;
-  if(window.ResizeObserver) new ResizeObserver(() => { size(); if(reduce) draw(4); }).observe(host); else window.addEventListener('resize', size);
+  if(window.ResizeObserver) new ResizeObserver(() => { size(); if(reduce) draw(4, 0); }).observe(host); else window.addEventListener('resize', size);
   if(window.IntersectionObserver) new IntersectionObserver(es => { inView = es[0].isIntersecting; if(inView) start(); }).observe(host);
   document.addEventListener('visibilitychange', () => { if(!document.hidden) start(); });
   host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; m.on = true; }, {passive:true});
