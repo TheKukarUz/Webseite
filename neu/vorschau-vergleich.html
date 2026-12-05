@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vergleich: alte und neue Webseite</title><meta name="robots" content="noindex, nofollow">
+<script>
+// Das Gratis-Physio-Popup würde in beiden Seiten die Sicht verdecken: wie bei einem Besucher, der es schon gesehen hat, nur für diesen Tab.
+try{ sessionStorage.setItem('pan-gratis-popup-gesehen', '1'); }catch(e){}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#16181D;color:#F6F2EA;font:14px/1.4 'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 16px;background:#0E1013;border-bottom:1px solid rgba(246,242,234,.12)}
+.bar h1{font:600 12px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7fd1bd;margin-right:4px}
+.gr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gr .l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,242,234,.5);margin-right:2px}
+button{font:500 13px 'DM Sans',sans-serif;color:#F6F2EA;background:rgba(246,242,234,.08);border:1px solid rgba(246,242,234,.16);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{background:rgba(246,242,234,.16)}
+button.on{background:#2B7A74;border-color:#2B7A74;color:#fff}
+button.play{background:#F6F2EA;color:#16181D;border-color:#F6F2EA;font-weight:600}
+button.play.on{background:#E8C97A;border-color:#E8C97A;color:#16181D}
+select{font:500 13px 'DM Sans',sans-serif;color:#F6F2EA;background:#16181D;border:1px solid rgba(246,242,234,.2);border-radius:8px;padding:5px 8px}
+label.chk{display:flex;align-items:center;gap:6px;cursor:pointer;color:rgba(246,242,234,.85)}
+.panes{flex:1;display:flex;min-height:0}
+.pane{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;border-right:1px solid rgba(246,242,234,.12)}
+.pane:last-child{border-right:0}
+.tag{padding:6px 14px;font:600 11px 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;background:#0E1013;color:rgba(246,242,234,.6);display:flex;justify-content:space-between}
+.tag b{color:#7fd1bd}
+.tag.alt b{color:#E8C97A}
+.view{flex:1;position:relative;overflow:hidden;background:#fff;display:flex;justify-content:center}
+iframe{border:0;background:#fff;transform-origin:0 0;position:absolute;left:0;top:0}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(14,16,19,.9);padding:6px 14px;border-radius:999px;font-size:12px;color:rgba(246,242,234,.75);z-index:5;pointer-events:none;transition:opacity .6s}
+</style></head><body>
+<div class="bar">
+  <h1>Alt gegen Neu</h1>
+  <div class="gr" id="abschnitte"><span class="l">Abschnitt</span></div>
+  <div class="gr"><button class="play" id="play">▶ Automatisch durchlaufen</button>
+    <select id="tempo" aria-label="Tempo des Durchlaufs"><option value="3500">schnell</option><option value="6000" selected>normal</option><option value="10000">langsam</option></select></div>
+  <div class="gr"><span class="l">Ansicht</span><button id="v-desk" class="on">Computer</button><button id="v-handy">Handy</button></div>
+  <label class="chk"><input type="checkbox" id="sync" checked> beim Scrollen mitlaufen</label>
+</div>
+<div class="panes" id="panes">
+  <div class="pane"><div class="tag alt"><span><b>Alt</b> · aktuelle Seite</span><span id="pos-alt"></span></div><div class="view" id="view-alt"><iframe id="f-alt" src="../index.html" title="Alte Webseite"></iframe></div></div>
+  <div class="pane"><div class="tag"><span><b>Neu</b> · neu/</span><span id="pos-neu"></span></div><div class="view" id="view-neu"><iframe id="f-neu" src="index.html" title="Neue Webseite"></iframe></div></div>
+</div>
+<div class="hint" id="hint">Pfeiltasten ← → springen durch die Abschnitte · Mausrad in einer Seite: die andere läuft mit</div>
+<script>
+// [Beschriftung, Selektor Neu, Selektor Alt]. Reihenfolge = Reihenfolge der neuen Seite.
+const SEKT = [
+  ['Start', '#hero', '#hero'],
+  ['Slogan', '#termin-slogan', '#termin-slogan'],
+  ['Leistungen', '#leistungen', '#leistungen'],
+  ['Über mich', '#ueber-teaser', '#ueber'],
+  ['Praxen', '#praxen', '#praxen'],
+  ['Kontakt', '#kontakt', '#kontakt'],
+  ['Rezensionen', '#rezensionen', '#testimonials'],
+  ['Preise', '#preise', '#preise'],
+  ['Fuß', 'footer', 'footer']
+];
+const OFFSET = 76, fr = {alt:document.getElementById('f-alt'), neu:document.getElementById('f-neu')};
+const sel = {alt:2, neu:1};
+let modus = 'desk', aktuell = 0, leader = null, tween = 0, bewegt = false, auto = 0, laeuft = false;
+
+// ── Hilfen ──
+const win = k => fr[k].contentWindow, doc = k => fr[k].contentDocument;
+function sektion(k, i){ try{ return doc(k).querySelector(SEKT[i][sel[k]]); }catch(e){ return null; } }
+// Abschnitte, die es auf der Seite nicht (sichtbar) gibt, zählen als fehlend, z. B. Über mich und Preise auf der alten Startseite
+function oben(k, i){ const e = sektion(k, i); if(!e) return null; const r = e.getBoundingClientRect(); return r.height < 2 ? null : r.top + win(k).scrollY; }
+function maxScroll(k){ const d = doc(k); return Math.max(0, d.documentElement.scrollHeight - win(k).innerHeight); }
+
+// ── Größe: Desktop = 1280 px breit, verkleinert in die Hälfte; Handy = 390 px echt ──
+function layout(){   // Computer: wie ein echtes Fenster, 1280 breit und höchstens 1000 hoch
+  ['alt', 'neu'].forEach(k => {
+    const v = document.getElementById('view-' + k), f = fr[k], w = v.clientWidth, h = v.clientHeight;
+    if(modus === 'desk'){ const s = w / 1280; f.style.width = '1280px'; f.style.height = Math.min(h / s, 1000) + 'px'; f.style.transform = 'scale(' + s + ')'; f.style.left = '0'; }
+    else { f.style.width = '390px'; f.style.height = Math.min(h, 844) + 'px'; f.style.transform = 'none'; f.style.left = Math.max(0, (w - 390) / 2) + 'px'; }
+  });
+}
+function setModus(m){ modus = m; document.getElementById('v-desk').classList.toggle('on', m === 'desk'); document.getElementById('v-handy').classList.toggle('on', m === 'handy'); layout(); gehZu(aktuell, true); }
+document.getElementById('v-desk').onclick = () => setModus('desk'); document.getElementById('v-handy').onclick = () => setModus('handy');
+addEventListener('resize', () => { layout(); });
+
+// ── Springen mit sanftem Lauf in beiden Seiten gleichzeitig ──
+function gehZu(i, sofort){
+  i = Math.max(0, Math.min(SEKT.length - 1, i)); aktuell = i; markiere();
+  cancelAnimationFrame(tween);
+  const ziel = {}, start = {};
+  ['alt', 'neu'].forEach(k => { const t = oben(k, i); const n = document.getElementById('pos-' + k); n.textContent = t == null ? 'hier nicht vorhanden' : SEKT[i][0]; if(t == null) return; ziel[k] = Math.max(0, Math.min(maxScroll(k), t - OFFSET)); start[k] = win(k).scrollY; });
+  leader = null; bewegt = true;
+  if(sofort){ Object.keys(ziel).forEach(k => win(k).scrollTo({top:ziel[k], behavior:'instant'})); setTimeout(() => { bewegt = false; }, 120); return; }
+  const t0 = performance.now(), dauer = 1100;
+  (function step(now){
+    const p = Math.min(1, (now - t0) / dauer), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    Object.keys(ziel).forEach(k => win(k).scrollTo({top:start[k] + (ziel[k] - start[k]) * e, behavior:'instant'}));
+    if(p < 1) tween = requestAnimationFrame(step); else setTimeout(() => { bewegt = false; }, 120);
+  })(t0);
+}
+function markiere(){ [...document.querySelectorAll('#abschnitte button')].forEach((b, n) => b.classList.toggle('on', n === aktuell)); }
+
+// ── Mitscrollen: die zuletzt bediente Seite führt, die andere folgt nach Abschnitt und Anteil ──
+function folge(von){
+  if(!document.getElementById('sync').checked || leader !== von || bewegt) return;
+  const an = von === 'alt' ? 'neu' : 'alt', y = win(von).scrollY + OFFSET;
+  let best = -1, bt = -1;
+  for(let i = 0; i < SEKT.length; i++){ const t = oben(von, i); if(t != null && t <= y + 1 && t > bt){ bt = t; best = i; } }
+  if(best < 0) return;
+  const ev = sektion(von, best), ea = sektion(an, best); if(!ev || !ea || oben(an, best) == null) { document.getElementById('pos-' + an).textContent = 'hier nicht vorhanden'; return; }
+  const hv = ev.getBoundingClientRect().height || 1, ha = ea.getBoundingClientRect().height, anteil = Math.min(1, Math.max(0, (y - bt) / hv));
+  const ziel = oben(an, best) + anteil * ha - OFFSET;
+  win(an).scrollTo({top:Math.max(0, Math.min(maxScroll(an), ziel)), behavior:'instant'});
+  if(best !== aktuell){ aktuell = best; markiere(); }
+  document.getElementById('pos-' + von).textContent = SEKT[best][0];
+}
+function binde(k){
+  const w = win(k), d = doc(k);
+  ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(ev => d.addEventListener(ev, () => { leader = k; if(laeuft) stoppe(); }, {passive:true}));
+  w.addEventListener('scroll', () => folge(k), {passive:true});
+  // Popup und Vorhang würden den Vergleich stören
+  const st = d.createElement('style'); st.textContent = '#gratis-popup{display:none!important}'; d.head.appendChild(st);
+}
+let geladen = 0;
+['alt', 'neu'].forEach(k => fr[k].addEventListener('load', () => { binde(k); if(++geladen === 2){ layout(); setTimeout(() => gehZu(0, true), 400); } }));
+
+// ── Knöpfe ──
+const box = document.getElementById('abschnitte');
+SEKT.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s[0]; b.onclick = () => { stoppe(); gehZu(i); }; box.appendChild(b); });
+function stoppe(){ laeuft = false; clearTimeout(auto); const p = document.getElementById('play'); p.classList.remove('on'); p.textContent = '▶ Automatisch durchlaufen'; }
+function tick(){ if(!laeuft) return; gehZu((aktuell + 1) % SEKT.length); auto = setTimeout(tick, +document.getElementById('tempo').value); }
+document.getElementById('play').onclick = () => {
+  if(laeuft){ stoppe(); return; }
+  laeuft = true; const p = document.getElementById('play'); p.classList.add('on'); p.textContent = '❚❚ Anhalten';
+  auto = setTimeout(tick, 600);
+};
+addEventListener('keydown', e => { if(e.key === 'ArrowRight' || e.key === 'ArrowDown' && e.altKey){ stoppe(); gehZu(aktuell + 1); } else if(e.key === 'ArrowLeft'){ stoppe(); gehZu(aktuell - 1); } });
+setTimeout(() => { document.getElementById('hint').style.opacity = '0'; }, 9000);
+layout();
+</script></body></html>
