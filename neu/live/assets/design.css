@@ -342,7 +342,7 @@ footer .btn:hover{color:#fff;border-color:var(--accent2);}
 /* ══ Unterseiten ═══════════════════════════════════════════════════════ */
 .nav-links a.aktiv::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1.5px;background:var(--accent);}
 .page-head{position:relative;overflow:hidden;padding:92px 0 56px;}
-.page-head .ribbon{opacity:.85;-webkit-mask-image:linear-gradient(to right,transparent 30%,#000 90%);mask-image:linear-gradient(to right,transparent 30%,#000 90%);}
+.page-head .ribbon{opacity:.85;-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.55) 45%,#000 90%);mask-image:linear-gradient(to right,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.55) 45%,#000 90%);}
 .page-head .wrap{position:relative;z-index:1;}
 .ph-title{font-family:var(--head);font-weight:400;font-size:clamp(46px,7.4vw,104px);line-height:1;letter-spacing:-0.02em;}
 .ph-title em{font-style:italic;color:var(--accent);}
