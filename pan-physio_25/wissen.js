@@ -293,7 +293,9 @@
   // Themenfilter: erscheint automatisch, sobald es mindestens zwei Themen gibt
   if(box && tags.length >= 2){
     box.hidden = false;
-    ['Alle'].concat(tags).forEach(function(label, i){
+    // Themen, die keinen eigenen Filterknopf bekommen sollen (die Artikel bleiben in der Liste sichtbar)
+    var OHNE_FILTERKNOPF = ['Künstliche Intelligenz'];
+    ['Alle'].concat(tags.filter(function(t){ return OHNE_FILTERKNOPF.indexOf(t) === -1; })).forEach(function(label, i){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'w-chip' + (i === 0 ? ' active' : '');
