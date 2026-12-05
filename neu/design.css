@@ -537,3 +537,16 @@ footer .wrap{position:relative;}
 .mg-band-bild img{top:-6%;height:112%;will-change:transform;}
 @media(max-width:860px){.mg-h{position:static;}.mcs{grid-template-columns:1fr;}.mg-zitat{padding:40px 26px 32px;}.mab{margin-top:56px;}.page-head.musik::before{bottom:14px;}}
 @media(prefers-reduced-motion:reduce){.uhr{--p:1;transition:none;}}
+
+/* ── Gutschein-Bereich dunkel (wie die Hausbesuch-Karte): Text links auf Marine mit Lichtfleck, Bild rechts ── */
+.gift{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.gift::before{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;z-index:1;pointer-events:none;opacity:.6;background:radial-gradient(480px circle at var(--mx,28%) var(--my,50%),rgba(43,122,116,0.5),transparent 66%);transition:opacity .4s;}
+.gift:hover::before{opacity:1;}
+.gift-bild{left:46%;}
+.gift-bild img{object-position:82% 50%;}
+.gift .eyebrow,.gift .eyebrow{color:#8FC3B5;font-weight:500;}
+.gift-text .h2{color:var(--paper);}
+.gift-text p{color:rgba(246,242,234,0.78);font-weight:400;}
+.gift .btn{--bf:var(--accent2);border-color:var(--paper);background:var(--paper);color:var(--ink);}
+.gift .btn:hover{color:#fff;border-color:var(--accent2);}
+@media(max-width:800px){.gift::before{width:100%;bottom:auto;height:70%;}.gift-bild{left:auto;margin-top:0;height:min(112vw,500px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%);}.gift-bild img{object-position:50% 20%;}}
