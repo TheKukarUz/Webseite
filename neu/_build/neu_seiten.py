@@ -77,6 +77,7 @@ def mab():
     return ('<div class="mab reveal"><div class="eyebrow"><span data-lang="mab-eyebrow">Ablauf der Therapie</span></div><ol class="schritte">' +
             "".join('<li class="schritt"><span class="s-nr">0%s</span><h3 data-lang="mab-t%s">%s</h3><p data-lang="mab-d%s">%s</p></li>' % (n, n, t, n, d) for n, t, d in st) + '</ol></div>\n')
 mg = kopfbereich("eyebrow-musiker", de["eyebrow-musiker"], "title-musiker", de["title-musiker"], "musiker-hero-sub", de["musiker-hero-sub"], klasse="musik")
+mg = mg.replace("</section>", '<div class="wrap noten-wrap"><div class="noten" aria-hidden="true"></div></div>\n</section>', 1)
 mg += '<section class="sec" style="padding-top:36px;padding-bottom:0"><div class="wrap">\n'
 mg += row("", "musiker-p1", True) + row("musiker-h-beschwerden", "musiker-p2", nr="01", extra=mcards()) + row("musiker-h-instrument", "musiker-p3", nr="02")
 mg += '  <div class="mg-zitat reveal"><div class="eyebrow"><span data-lang="musiker-eyebrow-personal">%s</span></div><p data-lang="musiker-p4">%s</p><div class="mz-wer"><img src="img/musiker-rund.jpg" width="56" height="56" alt="" loading="lazy"><span>Benedikt Panić, BSc</span></div></div>\n' % (de["musiker-eyebrow-personal"], de["musiker-p4"])
@@ -87,7 +88,7 @@ mg += ('<section class="mg-band"><div class="mg-band-bild"><img src="img/musiker
        '    <h2 data-lang="musiker-h-therapie">%s</h2>\n    <p data-lang="musiker-p5">%s</p>\n    <p data-lang="musiker-p6">%s</p>\n'
        '  </div>\n</section>\n') % (de["musiker-h-therapie"], de["musiker-p5"], de["musiker-p6"])
 mg += cta("musiker-cta", de["musiker-cta"], klein=True)
-page("musikergesundheit.html", "Musikergesundheit — PAN Physio Wels &amp; Salzburg", "Physiotherapie für Musikerinnen und Musiker: Körper, Instrument und musikalischer Alltag gemeinsam gedacht. PAN Physio, Wels &amp; Salzburg.", "musikergesundheit.html", mg, extra_t='<script src="t-musik.js"></script>\n')
+page("musikergesundheit.html", "Musikergesundheit — PAN Physio Wels &amp; Salzburg", "Physiotherapie für Musikerinnen und Musiker: Körper, Instrument und musikalischer Alltag gemeinsam gedacht. PAN Physio, Wels &amp; Salzburg.", "musikergesundheit.html", mg, extra_t='<script src="t-musik.js"></script>\n', extra_js='<script src="noten.js"></script>\n')
 
 # ═══ Über mich ═══
 bilder = ["DSC09969","DSC09985","DSC09872","DSC09835","DSC09802","DSC09798","DSC09918","DSC00100","DSC09792","DSC09769","DSC00168","DSC00068"]
