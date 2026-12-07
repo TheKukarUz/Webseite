@@ -10,7 +10,10 @@ Dafür müsste in der Caddyfile im Block für www.pan-physio.com dieser Abschnit
 handle /api/kontakt {
     @keinPost not method POST
     respond @keinPost 405
-    @fremd not header Origin https://www.pan-physio.com
+    @fremd {
+        not header Origin https://www.pan-physio.com
+        not header Origin https://pan-physio.com
+    }
     respond @fremd 403
     request_body {
         max_size 20KB

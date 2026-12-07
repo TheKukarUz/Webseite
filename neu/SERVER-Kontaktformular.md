@@ -24,7 +24,10 @@ handle /api/kontakt {
     # nur POST von der eigenen Seite, nur kleine Anfragen
     @keinPost not method POST
     respond @keinPost 405
-    @fremd not header Origin https://www.pan-physio.com
+    @fremd {
+        not header Origin https://www.pan-physio.com
+        not header Origin https://pan-physio.com
+    }
     respond @fremd 403
     request_body {
         max_size 20KB
