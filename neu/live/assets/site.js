@@ -295,3 +295,16 @@ splitTitel(); markiereHeute();
   }), {threshold:0.6});
   preise.forEach(e => io.observe(e));
 })();
+
+// ══ Zurück nach oben ═════════════════════════════════════════════════
+(function(){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'nach-oben'; b.setAttribute('aria-label', 'Zurück nach oben'); b.setAttribute('title', 'Nach oben');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(b);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let an = false;
+  function pruefen(){ const x = window.scrollY > Math.max(700, window.innerHeight * 0.9); if(x !== an){ an = x; b.classList.toggle('zeigen', x); } }
+  window.addEventListener('scroll', pruefen, {passive:true}); pruefen();
+  b.addEventListener('click', () => { window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); b.blur(); });
+})();
