@@ -73,7 +73,7 @@ def mcards():
 def mab():
     st = [("1", "Untersuchung", "Das gesamte Bewegungsmuster beim Musizieren – wenn möglich am eigenen Instrument."),
           ("2", "Behandlungsplan", "Individuell abgestimmt, für den Weg zurück zum Instrument."),
-          ("3", "Aufwärmen & Vorbeugen", "Aufwärmen, Regenerieren, Vorbeugen – alltagstauglich.")]
+          ("3", "Therapieren, Adjustieren & Vorbeugen", "Aufwärmen, Regenerieren, Vorbeugen – alltagstauglich.")]
     return ('<div class="mab reveal"><div class="eyebrow"><span data-lang="mab-eyebrow">Ablauf der Therapie</span></div><ol class="schritte">' +
             "".join('<li class="schritt"><span class="s-nr">0%s</span><h3 data-lang="mab-t%s">%s</h3><p data-lang="mab-d%s">%s</p></li>' % (n, n, t, n, d) for n, t, d in st) + '</ol></div>\n')
 mg = kopfbereich("eyebrow-musiker", de["eyebrow-musiker"], "title-musiker", de["title-musiker"], "musiker-hero-sub", de["musiker-hero-sub"], klasse="musik")
