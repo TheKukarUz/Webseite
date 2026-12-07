@@ -19,7 +19,7 @@ Die neue Seite sendet an `/api/kontakt`. Ohne die Server-Einstellung (und eine n
 
 ## Neu bauen nach Änderungen
 Die Seiten werden aus `neu/_build/` gebaut: `neu_extract.py` (einmalig, zieht Inhalte aus der alten Seite), `neu_bauen.py` (Startseite),
-`neu_seiten.py` (Unterseiten), `neu_live.py` (Fassung für die echten Adressen). Vorlage: `neu_vorlage.html`. Reihenfolge: seiten, bauen, live.
+`neu_seiten.py` (Unterseiten), `neu_live.py` (Fassung für die echten Adressen). Vorlage: `neu_vorlage.html`. Reihenfolge: seiten, bauen, live, wissen. `neu_wissen.py` setzt die neue Kopfzeile auf die Wissensplattform (wissen*.html); **direkt vor dem Umschalten noch einmal ausführen**, damit zwischenzeitlich geänderte oder neue Artikel (nur in Git erfasste) übernommen werden.
 Formulartexte/Übersetzungen: `translations.js`, `t-ueber.js`, `t-musik.js`. Design: `design.css` (Farben/Schriften ganz oben).
 
 ## Noch nicht übernommen / später

@@ -35,7 +35,8 @@ def brotkrumen(name, url):
 
 TARGET = {"index": "/", "preise": "/pan-physio_25/preise.html", "ueber-mich": "/pan-physio_25/ueber_mich.html", "musikergesundheit": "/pan-physio_25/musikergesundheit.html"}
 LINKS = [("index.html#", "/#"), ('href="index.html"', 'href="/"'), ('href="preise.html"', 'href="/pan-physio_25/preise.html"'),
-         ('href="ueber-mich.html"', 'href="/pan-physio_25/ueber_mich.html"'), ('href="musikergesundheit.html"', 'href="/pan-physio_25/musikergesundheit.html"')]
+         ('href="ueber-mich.html"', 'href="/pan-physio_25/ueber_mich.html"'), ('href="musikergesundheit.html"', 'href="/pan-physio_25/musikergesundheit.html"'),
+         ('href="wissen.html"', 'href="/pan-physio_25/wissen.html"')]
 
 def umbauen(name):
     s = (N / (name + ".html")).read_text(encoding="utf-8")
