@@ -4,8 +4,9 @@ Stand: 03.12.2026. Die neue Webseite liegt fertig in diesem Ordner (`neu/`). Die
 Die Fassung für die echten Adressen liegt in `neu/live/` (alte Adressen bleiben gültig: `/`, `/pan-physio_25/preise.html`,
 `/pan-physio_25/ueber_mich.html`, `/pan-physio_25/musikergesundheit.html`; Stile, Skripte und Bilder liegen dann in `/assets/`).
 
-## VOR dem Umschalten: Kontaktformular auf dem Server einrichten
-Die neue Seite sendet an `/api/kontakt`. Ohne die Server-Einstellung (und eine neue Formspree-ID) geht keine Anfrage durch. Anleitung: `neu/SERVER-Kontaktformular.md`.
+## Kontaktformular: aktuell direkt an Formspree (alte ID), spaeter ueber den eigenen Server
+Stand 07.12.2026: `neu/kf2.js` sendet vorübergehend direkt an Formspree mit der alten ID (wie die alte Seite), damit die Seite ohne Server-Einstellung online gehen kann.
+Später umstellen: Caddy-Einstellung + neue Formspree-ID laut `neu/SERVER-Kontaktformular.md` (Nachricht an den Server-Betreiber: `neu/NACHRICHT-an-Server-Freund.md`), dann in `kf2.js` `ENDPUNKT` auf `/api/kontakt` setzen, neu bauen. Im Datenschutz-Abschnitt 4 den Satz „Die Anfrage läuft zunächst über den Server dieser Website …" wieder ergänzen.
 
 ## Umschalten (nur mit OK vom Inhaber)
 1. Sicherung der alten Seite: `git tag alte-webseite-vor-umbau`

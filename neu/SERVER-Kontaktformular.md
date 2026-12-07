@@ -1,6 +1,6 @@
 # Kontaktformular: Schlüssel verstecken und Spam abwehren
 
-Stand: 07.12.2026. **Muss erledigt sein, bevor die neue Seite umgeschaltet wird**, sonst sendet das Formular nicht.
+Stand: 07.12.2026. **Aktuell sendet die neue Seite vorübergehend direkt an Formspree mit der alten ID** (damit sie auch ohne diese Server-Einstellung online gehen kann). Diese Anleitung beschreibt die spätere, sicherere Variante. Danach in `kf2.js` `ENDPUNKT` auf `/api/kontakt` setzen und den Satz im Datenschutz (Abschnitt 4) wieder ergänzen.
 
 ## Was die neue Seite jetzt tut
 - Das Formular sendet an `/api/kontakt` (eigene Adresse), nicht mehr direkt an Formspree. Die Formspree-ID steht nicht mehr im Quelltext der neuen Seite.

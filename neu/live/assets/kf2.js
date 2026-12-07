@@ -118,8 +118,9 @@ const PRAXIS_INFO = {
   const root = document.getElementById('kf2');
   if(!root) return;
 
-  // Die Formspree-Adresse steht NICHT mehr im Quelltext: Der eigene Server (Caddy) leitet /api/kontakt weiter (siehe neu/SERVER-Kontaktformular.md).
-  const ENDPUNKT = '/api/kontakt';
+  // VORUEBERGEHEND: direkt an Formspree (alte ID, wie die alte Seite). Sobald der eigene Server /api/kontakt weiterleitet
+  // (siehe neu/SERVER-Kontaktformular.md), hier auf '/api/kontakt' umstellen, neu bauen und die Formspree-Adresse wieder aus dem Quelltext nehmen.
+  const ENDPUNKT = 'https://formspree.io/f/xlgvjelb';
   const LOKAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';   // beim Ausprobieren am eigenen Rechner wird nichts verschickt
   const BETRAEGE = [55, 75, 95];   // Gutschein-Vorschläge in Euro (= Praxispreise für 30/45/60 Minuten)
   const BESCHWERDEN = ['ruecken','nacken','schulter','knie','huefte','fuss','neuro','postop','sonstiges'];
