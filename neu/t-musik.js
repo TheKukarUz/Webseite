@@ -71,7 +71,7 @@ Object.assign(TRANSLATIONS.de, {
   'mab-eyebrow':'Ablauf der Therapie',
   'mab-t1':'Untersuchung','mab-d1':'Das gesamte Bewegungsmuster beim Musizieren – wenn möglich am eigenen Instrument.',
   'mab-t2':'Behandlungsplan','mab-d2':'Individuell abgestimmt, für den Weg zurück zum Instrument.',
-  'mab-t3':'Therapieren, Adjustieren & Vorbeugen','mab-d3':'Aufwärmen, Regenerieren, Vorbeugen – alltagstauglich.'
+  'mab-t3':'Therapieren, Adjustieren & Vorbeugen','mab-d3':'Behandlung, Anpassungen am Instrument und Vorbeugung – alltagstauglich.'
 });
 Object.assign(TRANSLATIONS.en, {
   'mc1-t':'Overuse','mc1-d':'Tendon irritation in the hand, forearm and shoulder',
@@ -81,5 +81,5 @@ Object.assign(TRANSLATIONS.en, {
   'mab-eyebrow':'How therapy works',
   'mab-t1':'Examination','mab-d1':'The whole movement pattern while playing – where possible with your own instrument.',
   'mab-t2':'Treatment plan','mab-d2':'Tailored to you, for the way back to your instrument.',
-  'mab-t3':'Treatment, adjustment & prevention','mab-d3':'Warming up, recovering, preventing – made for everyday life.'
+  'mab-t3':'Treatment, adjustment & prevention','mab-d3':'Treatment, adjustments at the instrument and prevention – made for everyday life.'
 });

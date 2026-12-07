@@ -581,3 +581,13 @@ footer .wrap{position:relative;}
 .nach-oben:hover svg{transform:translateY(-2px);}
 .nach-oben:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 @media(max-width:700px){.nach-oben{right:16px;bottom:16px;width:44px;height:44px;}}
+
+/* Blocksatz für Fließtexte (mit automatischer Silbentrennung, damit keine großen Lücken entstehen) */
+main p,main li,.rz-text,.imp-box p,.imp-box li,.lz-body,.praxis-text{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;}
+/* zentrierte Bereiche, Formular, Hinweis-Fenster und kurze Kennzeilen bleiben, wie sie sind */
+#termin-slogan p,.cta-band p,.kf2 p,.kf2 li,.gp p,.gp li,#hero p,.page-head p,.eyebrow,.pb-sub,.praxis-ort,.oz li,.ts-info-tip,.kf2-done p{text-align:inherit;hyphens:manual;-webkit-hyphens:manual;}
+#hero p,.page-head p,.pb-sub,.kf2 p,.kf2 li{text-align:left;}
+#termin-slogan p,.cta-band p,.kf2-done p{text-align:center;}
+
+/* große Zitate und Kurzzeilen bleiben linksbündig (sonst entstehen große Wortlücken) */
+[class*="zitat"],[class*="zitat"] p,.teaser-name,.ki-hint{text-align:left;hyphens:manual;-webkit-hyphens:manual;}
