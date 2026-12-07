@@ -416,7 +416,7 @@ main:focus{outline:none;}
 
 /* Überschriften: Wort für Wort aus der Maske */
 .split.reveal{opacity:1;transform:none;}
-.split .wo{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .09em .16em 0;margin:0 -.09em -.16em 0;}
+.split .wo{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .09em .16em .14em;margin:0 -.09em -.16em -.14em;}
 .split .wi{display:inline-block;transform:translateY(112%);transition:transform .95s var(--ease);transition-delay:calc(var(--i,0) * 70ms + var(--d,0s));will-change:transform;}
 .split.visible .wi,.visible .split .wi{transform:none;}
 .hero-title em .wo{padding-right:.14em;}
