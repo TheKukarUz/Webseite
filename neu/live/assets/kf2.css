@@ -100,3 +100,5 @@
 .kf2-go{padding:17px 24px;margin-top:14px;}
 @media(max-width:600px){.kf2{padding:24px 18px 26px;border-radius:22px;}.kf2-dot{width:26px;height:26px;font-size:11px;}.kf2-seg{margin:0 5px;}.kf2-card{padding:13px 14px;}}
 @media(prefers-reduced-motion:reduce){.kf2-st.aktiv .kf2-dot::after,.kf2-seg i.neu{animation:none;}}
+.kf2-nl{margin:14px 0 4px;}
+#kf2-nlwrap{margin-top:8px;}

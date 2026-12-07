@@ -118,7 +118,9 @@ const PRAXIS_INFO = {
   const root = document.getElementById('kf2');
   if(!root) return;
 
-  const ENDPUNKT = 'https://formspree.io/f/xlgvjelb';
+  // Die Formspree-Adresse steht NICHT mehr im Quelltext: Der eigene Server (Caddy) leitet /api/kontakt weiter (siehe neu/SERVER-Kontaktformular.md).
+  const ENDPUNKT = '/api/kontakt';
+  const LOKAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';   // beim Ausprobieren am eigenen Rechner wird nichts verschickt
   const BETRAEGE = [55, 75, 95];   // Gutschein-Vorschläge in Euro (= Praxispreise für 30/45/60 Minuten)
   const BESCHWERDEN = ['ruecken','nacken','schulter','knie','huefte','fuss','neuro','postop','sonstiges'];
 
@@ -162,6 +164,8 @@ const PRAXIS_INFO = {
       e_leistung:'Bitte wählen Sie eine Möglichkeit.', e_datum:'Bitte wählen Sie ein Datum ab heute.', e_betrag:'Bitte wählen Sie einen Betrag oder geben Sie ihn an.',
       e_name:'Bitte geben Sie Ihren Namen an.', e_kanal:'Bitte wählen Sie, wie ich Sie erreichen soll.', e_tel:'Bitte prüfen Sie die Telefonnummer.', e_mail:'Bitte prüfen Sie die E-Mail-Adresse.',
       e_adr:'Bitte geben Sie Straße und Ort an.', e_ds:'Bitte stimmen Sie der Datenschutzerklärung zu.',
+      nl:'Ich möchte gelegentlich per E-Mail Neuigkeiten, Tipps und Hinweise zu den Standorten von PAN Physio erhalten (freiwillig). Ich kann das jederzeit widerrufen, einfach per E-Mail an benedikt@pan-physio.com. Mehr dazu in der <a href="#" data-a="datenschutz">Datenschutzerklärung</a>.',
+      nl_mail_l:'E-Mail-Adresse für Neuigkeiten', e_nlmail:'Bitte prüfen Sie die E-Mail-Adresse für die Neuigkeiten.',
       q_bgf:'Was wünschen Sie sich für Ihr Team?', q_bgfs:'Tippen Sie an, was passt. Mehrere Antworten sind möglich.',
       th_vortrag:'Vortrag', th_workshop:'Workshop oder Bewegungspause', th_ergo:'Ergonomie am Arbeitsplatz', th_tag:'Gesundheitstag', th_sonst:'Sonstiges',
       ma_l:'Anzahl der Mitarbeitenden (ungefähr)', ma_ph:'z. B. 25', zr_l:'Wunschzeitraum (freiwillig)', zr_ph:'z. B. Frühjahr 2027',
@@ -200,6 +204,8 @@ const PRAXIS_INFO = {
       e_leistung:'Please choose one of the options.', e_datum:'Please choose a date from today.', e_betrag:'Please choose or enter an amount.',
       e_name:'Please enter your name.', e_kanal:'Please choose how I should reach you.', e_tel:'Please check the phone number.', e_mail:'Please check the e-mail address.',
       e_adr:'Please enter street and town.', e_ds:'Please agree to the privacy policy.',
+      nl:'I would like to receive news, tips and information about the locations of PAN Physio by e-mail from time to time (optional). I can withdraw this at any time by e-mail to benedikt@pan-physio.com. More in the <a href="#" data-a="datenschutz">privacy policy</a>.',
+      nl_mail_l:'E-mail address for news', e_nlmail:'Please check the e-mail address for the news.',
       q_bgf:'What would you like for your team?', q_bgfs:'Tap what applies. Several answers are possible.',
       th_vortrag:'Talk', th_workshop:'Workshop or movement break', th_ergo:'Ergonomics at the workplace', th_tag:'Health day', th_sonst:'Other',
       ma_l:'Number of employees (approximate)', ma_ph:'e.g. 25', zr_l:'Preferred period (optional)', zr_ph:'e.g. spring 2027',
@@ -218,7 +224,7 @@ const PRAXIS_INFO = {
   const isoHeute = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const datumDE = iso => iso.split('-').reverse().join('.');
 
-  const leer = () => ({ i:0, leistung:'', wann:'', datum:'', zeit:'', betrag:'', frei:'', chips:[], text:'', fuer:'', name:'', kanal:'', tel:'', mail:'', strasse:'', plz:'', themen:[], ma:'', zr:'', firma:'', ds:false, fertig:false, sendet:false, dank:'' });
+  const leer = () => ({ i:0, leistung:'', wann:'', datum:'', zeit:'', betrag:'', frei:'', chips:[], text:'', fuer:'', name:'', kanal:'', tel:'', mail:'', strasse:'', plz:'', themen:[], ma:'', zr:'', firma:'', ds:false, nl:false, nlmail:'', t0:Date.now(), fertig:false, sendet:false, dank:'' });
   const S = leer();
   const istGut = () => S.leistung === 'gutschein';
   const istBgf = () => S.leistung === 'betrieb';
@@ -290,11 +296,16 @@ const PRAXIS_INFO = {
   }
   const telSichtbar = () => S.kanal === 'anruf' || S.kanal === 'wa';
   const mailSichtbar = () => S.kanal === 'mail' || (istGut() && !!S.kanal);
+  const nlMailNoetig = () => S.nl && !(mailSichtbar() && /^\S+@\S+\.\S+$/.test(S.mail.trim()));
+  function newsletterBlock(){
+    return '<label class="kf2-ds kf2-nl"><input type="checkbox" id="kf2-nl"' + (S.nl ? ' checked' : '') + '><span>' + tx('nl') + '</span></label>' +
+      feld('kf2-nlmail', tx('nl_mail_l'), S.nlmail, { type:'email', ph:tx('mail_ph'), auto:'email', wrapId:'kf2-nlwrap', hidden:!nlMailNoetig() });
+  }
   function schrittAdresse(){
     const titel = S.leistung === 'hausbesuch' ? 'q5h' : (istGut() ? 'q5g' : 'q5');
     return h3(tx(titel)) + sub(tx('q5s')) +
       feld('kf2-strasse', tx('strasse_l'), S.strasse, { ph:tx('strasse_ph'), auto:'address-line1' }) + feld('kf2-plz', tx('plz_l'), S.plz, { ph:tx('plz_ph'), auto:'address-level2' }) +
-      '<label class="kf2-ds"><input type="checkbox" id="kf2-ds"' + (S.ds ? ' checked' : '') + '><span>' + tx('ds') + '</span></label>' +
+      newsletterBlock() + '<label class="kf2-ds"><input type="checkbox" id="kf2-ds"' + (S.ds ? ' checked' : '') + '><span>' + tx('ds') + '</span></label>' +
       '<div class="kf2-gotcha" aria-hidden="true"><input type="text" id="kf2-gotcha" tabindex="-1" autocomplete="off"></div>' +
       fehlerBox + go(S.sendet ? tx('sendet') : tx('senden'), false);
   }
@@ -307,7 +318,7 @@ const PRAXIS_INFO = {
   function schrittFirma(){
     return h3(tx('q_firma')) + sub(tx('q_firmas')) +
       feld('kf2-firma', tx('firma_l'), S.firma, { ph:tx('firma_ph'), auto:'organization' }) + feld('kf2-plz', tx('ort_l'), S.plz, { ph:tx('plz_ph'), auto:'address-level2' }) +
-      '<label class="kf2-ds"><input type="checkbox" id="kf2-ds"' + (S.ds ? ' checked' : '') + '><span>' + tx('ds') + '</span></label>' +
+      newsletterBlock() + '<label class="kf2-ds"><input type="checkbox" id="kf2-ds"' + (S.ds ? ' checked' : '') + '><span>' + tx('ds') + '</span></label>' +
       '<div class="kf2-gotcha" aria-hidden="true"><input type="text" id="kf2-gotcha" tabindex="-1" autocomplete="off"></div>' +
       fehlerBox + go(S.sendet ? tx('sendet') : tx('senden'), false);
   }
@@ -383,11 +394,13 @@ const PRAXIS_INFO = {
     if(st === 'firma'){
       if(S.firma.trim().length < 2) return fehler('e_firma', 'kf2-firma');
       if(S.plz.trim().length < 2) return fehler('e_adr', 'kf2-plz');
+      if(nlMailNoetig() && !/^\S+@\S+\.\S+$/.test(S.nlmail.trim())) return fehler('e_nlmail', 'kf2-nlmail');
       if(!S.ds) return fehler('e_ds', 'kf2-ds');
       return true;
     }
     if(st === 'adresse'){
       if(S.strasse.trim().length < 3 || S.plz.trim().length < 2) return fehler('e_adr', S.strasse.trim().length < 3 ? 'kf2-strasse' : 'kf2-plz');
+      if(nlMailNoetig() && !/^\S+@\S+\.\S+$/.test(S.nlmail.trim())) return fehler('e_nlmail', 'kf2-nlmail');
       if(!S.ds) return fehler('e_ds', 'kf2-ds');
       return true;
     }
@@ -404,6 +417,7 @@ const PRAXIS_INFO = {
   async function senden(){
     const hp = root.querySelector('#kf2-gotcha');
     if(hp && hp.value){ erfolg(); return; }   // Spam-Falle: still ignorieren
+    if(Date.now() - S.t0 < 6000){ erfolg(); return; }   // Zeit-Falle: in unter 6 Sekunden fuellt kein Mensch fuenf Schritte aus
     const D = T.de, btn = root.querySelector('#kf2-go');
     const leistungTxt = { 'praxis-wels':'Physiotherapie – Praxis Wels', 'praxis-salzburg':'Physiotherapie – Praxis Salzburg', 'hausbesuch':'Hausbesuch', 'gutschein':'Gutschein', 'betrieb':'Betriebliche Gesundheitsförderung' }[S.leistung];
     let wannTxt = '';
@@ -435,11 +449,21 @@ const PRAXIS_INFO = {
     );
     return sendeDaten(daten, btn);
   }
+  // Nachweis der Newsletter-Einwilligung (Datum, Wortlaut, Adresse); erscheint in der E-Mail, die bei Ihnen ankommt
+  function nlDaten(){
+    if(!S.nl) return {};
+    const m = (mailSichtbar() && /^\S+@\S+\.\S+$/.test(S.mail.trim())) ? S.mail.trim() : S.nlmail.trim();
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    return { Newsletter: 'JA - Einwilligung am ' + z(d.getDate()) + '.' + z(d.getMonth() + 1) + '.' + d.getFullYear() + ' um ' + z(d.getHours()) + ':' + z(d.getMinutes()) + ' Uhr (Haekchen selbst gesetzt, nicht vorangekreuzt)', Newsletter_Email: m, Newsletter_Wortlaut: T.de.nl.replace(/<[^>]+>/g, '') };
+  }
   async function sendeDaten(daten, btn){
+    daten = Object.assign(daten, nlDaten(), { Formular_Dauer_Sekunden: Math.round((Date.now() - S.t0) / 1000) });
+    if(S.nl) daten._subject = daten._subject + ' [+ Newsletter]';
     S.sendet = true; if(btn){ btn.textContent = tx('sendet'); btn.disabled = true; }
     try{
+      if(LOKAL){ console.info('[Formular, nur Test am eigenen Rechner, nichts gesendet]', daten); erfolg(); return; }
       const res = await fetch(ENDPUNKT, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify(daten) });
-      if(!res.ok) throw new Error('Formspree ' + res.status);
+      if(!res.ok) throw new Error('Senden ' + res.status);
       erfolg();
     }catch(e){
       S.sendet = false;
@@ -460,6 +484,7 @@ const PRAXIS_INFO = {
   root.addEventListener('change', e => {
     const t = e.target, form = root.querySelector('#kf2-form');
     if(t.id === 'kf2-ds'){ S.ds = t.checked; return; }
+    if(t.id === 'kf2-nl'){ S.nl = t.checked; const w = root.querySelector('#kf2-nlwrap'); if(w) w.hidden = !nlMailNoetig(); const er = root.querySelector('#kf2-err'); if(er) er.textContent = ''; return; }
     if(t.type !== 'radio') return;
     const mitMaus = !!(window.__kf2Maus);
     root.querySelectorAll('input[name="' + t.name + '"]').forEach(r => r.closest('.kf2-card').classList.toggle('on', r.checked));
@@ -495,7 +520,7 @@ const PRAXIS_INFO = {
 
   root.addEventListener('input', e => {
     const id = e.target.id, v = e.target.value;
-    const karte = { 'kf2-datum':'datum', 'kf2-zeit':'zeit', 'kf2-frei':'frei', 'kf2-text':'text', 'kf2-fuer':'fuer', 'kf2-name':'name', 'kf2-tel':'tel', 'kf2-mail':'mail', 'kf2-strasse':'strasse', 'kf2-plz':'plz', 'kf2-ma':'ma', 'kf2-zr':'zr', 'kf2-firma':'firma' }[id];
+    const karte = { 'kf2-datum':'datum', 'kf2-zeit':'zeit', 'kf2-frei':'frei', 'kf2-text':'text', 'kf2-fuer':'fuer', 'kf2-name':'name', 'kf2-tel':'tel', 'kf2-mail':'mail', 'kf2-nlmail':'nlmail', 'kf2-strasse':'strasse', 'kf2-plz':'plz', 'kf2-ma':'ma', 'kf2-zr':'zr', 'kf2-firma':'firma' }[id];
     if(!karte) return;
     S[karte] = v;
     const err = root.querySelector('#kf2-err'); if(err) err.textContent = '';

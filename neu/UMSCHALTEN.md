@@ -4,6 +4,9 @@ Stand: 03.12.2026. Die neue Webseite liegt fertig in diesem Ordner (`neu/`). Die
 Die Fassung für die echten Adressen liegt in `neu/live/` (alte Adressen bleiben gültig: `/`, `/pan-physio_25/preise.html`,
 `/pan-physio_25/ueber_mich.html`, `/pan-physio_25/musikergesundheit.html`; Stile, Skripte und Bilder liegen dann in `/assets/`).
 
+## VOR dem Umschalten: Kontaktformular auf dem Server einrichten
+Die neue Seite sendet an `/api/kontakt`. Ohne die Server-Einstellung (und eine neue Formspree-ID) geht keine Anfrage durch. Anleitung: `neu/SERVER-Kontaktformular.md`.
+
 ## Umschalten (nur mit OK vom Inhaber)
 1. Sicherung der alten Seite: `git tag alte-webseite-vor-umbau`
 2. Neue Dateien über die alten kopieren (im Projektordner, PowerShell):
