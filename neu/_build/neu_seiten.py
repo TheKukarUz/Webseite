@@ -64,10 +64,10 @@ page("preise.html", "Preise — PAN Physio Wels &amp; Salzburg", "Preise für Ph
 def row(h_key, p_key, lead=False, nr="", extra=""):
     h = ('<div class="mg-h"><span class="mg-nr">%s</span><h2 data-lang="%s">%s</h2></div>' % (nr, h_key, de[h_key])) if h_key else '<div></div>'
     return '  <div class="mg%s reveal">%s<div class="txt"><p data-lang="%s">%s</p>%s</div></div>\n' % (' lead-row' if lead else '', h, p_key, de[p_key], extra)
-MC = [("mc1", "Überlastung", "Sehnenreizungen an Hand, Unterarm und Schulter", '<path d="M5 14c2-6 5-8 8-8s5 2 6 5M5 14l-1 5 5-1M19 11l1-4-4 1"/>'),
-      ("mc2", "Dysbalancen", "Muskulär im Nacken- und Rückenbereich", '<path d="M4 8h16M4 16h16M8 4v16M16 4v16"/>'),
+MC = [("mc1", "Überlastung", "Sehnenreizungen an Hand, Unterarm und Schulter", '<path d="M4.9 18.5a9 9 0 1 1 14.2 0"/><path d="M12 13l5.3 3.4"/><circle cx="12" cy="13" r="1.3"/><path d="M12 5.2v1.6M6.2 8.2l1.1 1.1M17.8 8.2l-1.1 1.1"/>'),
+      ("mc2", "Dysbalancen", "Muskulär im Nacken- und Rückenbereich", '<path d="M12 6.4V20M8 20h8M4.5 8.6L19.5 6"/><path d="M4.5 8.6L2.4 14M4.5 8.6L6.6 14M2 14h5a2.5 2.5 0 0 1-5 0zM19.5 6l-2.1 5.4M19.5 6l2.1 5.4M17 11.4h5a2.5 2.5 0 0 1-5 0z"/>'),
       ("mc3", "Druckstellen", "Nervenirritationen an Kinn und Schulter, etwa bei Geige oder Bratsche", '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/>'),
-      ("mc4", "Koordination", "In selteneren Fällen musikerspezifische Dystonie", '<path d="M3 12h3l2-6 4 12 3-9 2 3h4"/>')]
+      ("mc4", "Atmung", "Verspannungen von Zwerchfell und Brustkorb, die Atemführung und Ausdauer beeinträchtigen, vor allem bei Blasinstrumenten und Gesang", '<path d="M12 3v7.5M12 10.5c-1.2 0-2 .6-2.5 1.3M12 10.5c1.2 0 2 .6 2.5 1.3"/><path d="M9.5 11.5C7 12 4.6 15.4 4.1 18.6c-.2 1.5.9 2.4 2.2 2.4 2 0 3.2-1.2 3.2-3.3z"/><path d="M14.5 11.5C17 12 19.4 15.4 19.9 18.6c.2 1.5-.9 2.4-2.2 2.4-2 0-3.2-1.2-3.2-3.3z"/>')]
 def mcards():
     return '<div class="mcs">' + "".join('<div class="mc spot"><span class="mc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span><h3 data-lang="%s-t">%s</h3><p data-lang="%s-d">%s</p></div>' % (ic, k, t, k, d) for k, t, d, ic in MC) + '</div>'
 def mab():

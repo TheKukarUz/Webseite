@@ -591,3 +591,4 @@ main p,main li,.rz-text,.imp-box p,.imp-box li,.lz-body,.praxis-text{text-align:
 
 /* große Zitate und Kurzzeilen bleiben linksbündig (sonst entstehen große Wortlücken) */
 [class*="zitat"],[class*="zitat"] p,.teaser-name,.ki-hint{text-align:left;hyphens:manual;-webkit-hyphens:manual;}
+.mc p{text-align:left;hyphens:manual;-webkit-hyphens:manual;}
