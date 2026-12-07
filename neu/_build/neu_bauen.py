@@ -2,7 +2,7 @@
 import re, json
 from pathlib import Path
 ROOT = Path(r"C:/Users/bened/Desktop/PAN Physio/Physio/Webseite/Webseiten-Dokumente"); N = ROOT/"neu"
-old = (ROOT/"index.html").read_bytes().decode("utf-8").replace("\r\n","\n")
+old = (ROOT/"neu"/"_build"/"alt"/"index.html").read_bytes().decode("utf-8").replace("\r\n","\n")
 logo = re.search(r'<a href="#hero" class="nav-logo".*?(<svg.*?</svg>)', old, re.S).group(1)
 logo = logo.replace(' aria-hidden="true"','')
 lk = re.findall(r'data-lang="(lk-title-\w+)">(.*?)</h3>.*?data-lang="(lk-desc-\w+)">(.*?)</p>', old[old.index('<section id="leistungen">'):old.index('<section id="praxen">')], re.S)

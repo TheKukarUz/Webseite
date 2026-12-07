@@ -3,7 +3,7 @@ import re, base64
 from pathlib import Path
 ROOT = Path(r"C:/Users/bened/Desktop/PAN Physio/Physio/Webseite/Webseiten-Dokumente")
 N = ROOT / "neu"
-raw = (ROOT / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
+raw = (ROOT / "neu" / "_build" / "alt" / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
 L = raw.split("\n")
 def block(a, b): return "\n".join(L[a-1:b-1]) + "\n"   # Zeilen a .. b-1 (1-basiert)
 

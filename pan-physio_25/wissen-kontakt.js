@@ -7,7 +7,7 @@
   var form = document.getElementById('w-form');
   if(!form) return;
 
-  var ENDPUNKT = 'https://formspree.io/f/xlgvjelb';
+  var ENDPUNKT = '/api/kontakt';   // der eigene Server leitet an Formspree weiter
   var ANLIEGEN = {
     frage: 'Frage zu einem Artikel',
     fehler: 'Fehler melden',

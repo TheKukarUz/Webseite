@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 ROOT = Path(r"C:/Users/bened/Desktop/PAN Physio/Physio/Webseite/Webseiten-Dokumente"); N = ROOT / "neu"
-old = (ROOT / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
+old = (ROOT / "neu" / "_build" / "alt" / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
 
 c0 = old.index("/* ── GRATIS-PHYSIO-POPUP: gilt bis")
 c1 = old.index("/* ── Ende GRATIS-PHYSIO-POPUP (CSS) ── */") + len("/* ── Ende GRATIS-PHYSIO-POPUP (CSS) ── */")

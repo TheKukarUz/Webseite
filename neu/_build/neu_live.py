@@ -14,7 +14,7 @@ ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "translatio
 for a in ASSETS: shutil.copy2(N / a, L / "assets" / a)
 shutil.copytree(N / "img", L / "assets" / "img", dirs_exist_ok=True)
 
-old = (ROOT / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
+old = (ROOT / "neu" / "_build" / "alt" / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
 og_old = re.search(r'<link rel="canonical".*?(?=<link href="https://fonts)', old, re.S).group(0)   # Kopf der alten Startseite (kanonische Adresse, OG, Twitter, Favicon)
 OG_NEU = "https://www.pan-physio.com/assets/img/og-bild.jpg"   # neues Vorschaubild (1200x630, ca. 90 KB, im neuen Stil)
 og_old = re.sub(r'https://www\.pan-physio\.com/Bilder/Og-Image\.png', OG_NEU, og_old)
@@ -22,7 +22,7 @@ og_old = og_old.replace('<meta property="og:image:type" content="image/png">', '
 BILDTEXT = "PAN Physio: Physiotherapie in Wels und Salzburg"
 # Strukturierte Daten der alten Unterseiten (Leistung/Preise) uebernehmen, Preise stimmen mit den neuen Seiten ueberein
 def ld_alt(datei):
-    t = (ROOT / "pan-physio_25" / datei).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    t = (ROOT / "neu" / "_build" / "alt" / "pan-physio_25" / datei).read_bytes().decode("utf-8").replace("\r\n", "\n")
     return "".join('<script type="application/ld+json">%s</script>\n' % m for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S))
 LD_ALT = {"preise": ld_alt("preise.html"), "ueber-mich": ld_alt("ueber_mich.html"), "musikergesundheit": ld_alt("musikergesundheit.html")}
 SEITENNAME = {"preise": "Preise", "ueber-mich": "Über mich", "musikergesundheit": "Musikergesundheit"}

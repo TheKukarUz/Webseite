@@ -15,7 +15,7 @@ for a, b in (("../pan-physio_25/preise.html","preise.html"),("../pan-physio_25/u
 head_end = V.index('<div id="progress"></div>')
 HEAD = V[:head_end].replace('{{EXTRA_CSS}}', '').replace('<link rel="stylesheet" href="kf2.css">' + chr(10), '')
 i0 = V.index('<header id="nav">'); i1 = V.index('<main id="main">')
-old = (ROOT/"index.html").read_bytes().decode("utf-8").replace(chr(13)+chr(10), chr(10))
+old = (ROOT/"neu"/"_build"/"alt"/"index.html").read_bytes().decode("utf-8").replace(chr(13)+chr(10), chr(10))
 LOGO = re.search(r'<a href="#hero" class="nav-logo".*?(<svg.*?</svg>)', old, re.S).group(1).replace(' aria-hidden="true"','')
 KOPF = V[i0:i1].replace("{{LOGO}}", LOGO)
 f0 = V.index('<footer>'); f1 = V.index('</footer>') + len('</footer>')

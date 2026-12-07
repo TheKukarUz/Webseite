@@ -3,6 +3,7 @@ Die Originale in pan-physio_25/ werden nur GELESEN. Es entstehen:
   - neu/wissen*.html            (Vorschau; Stile/Skripte der Wissensplattform kommen aus ../pan-physio_25/)
   - neu/live/pan-physio_25/...  (Fassung fuer die echten Adressen; nur wenn neu_live.py schon gelaufen ist)
   - neu/nav.css und neu/wissen-nav.js (nur Kopfzeile; kopiert nach neu/live/assets/)
+HINWEIS: Seit dem Umschalten (07.12.2026) liegen die Wissensseiten in pan-physio_25/ schon mit der neuen Kopfzeile; das Skript ist nur noch fuer neue, unveraenderte Artikel gedacht.
 Reihenfolge: neu_seiten.py, neu_bauen.py, neu_live.py, dann DIESES Skript. Vor dem Umschalten noch einmal ausfuehren,
 damit zwischenzeitlich geaenderte Artikel uebernommen werden. Nur Seiten, die in Git erfasst sind (keine Entwuerfe)."""
 import re, shutil, subprocess
@@ -58,6 +59,8 @@ erfasst = subprocess.run(["git", "ls-files", "pan-physio_25"], cwd=ROOT, capture
 seiten = sorted(Path(p).name for p in erfasst if re.fullmatch(r"pan-physio_25/wissen(-[^/]+)?\.html", p))
 for name in seiten:
     s = (W / name).read_bytes().decode("utf-8")
+    if '<header class="w-bar">' not in s:   # seit dem Umschalten (07.12.2026) tragen die Originale die neue Kopfzeile schon
+        print("schon umgebaut, uebersprungen:", name); continue
     (N / name).write_text(umbauen(s, True), encoding="utf-8")
     if L.exists():
         (L / "pan-physio_25").mkdir(parents=True, exist_ok=True)
