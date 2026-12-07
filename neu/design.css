@@ -134,8 +134,8 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 .ts-info{position:relative;display:inline-block;vertical-align:middle;margin-left:12px;font-family:var(--ui);}
 .ts-info-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(255,255,255,0.5);border-radius:50%;font-size:13px;font-style:italic;font-family:var(--serif);cursor:pointer;transition:background .25s,color .25s;}
 .ts-info:hover .ts-info-icon,.ts-info.open .ts-info-icon{background:#fff;color:var(--accent);}
-.ts-info-tip{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(320px,80vw);padding:14px 16px;border-radius:14px;background:var(--card);color:var(--ink2);font-size:13.5px;line-height:1.6;text-align:left;box-shadow:0 18px 40px -16px rgba(0,0,0,0.5);transform:translate(-50%,6px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;}
-.ts-info:hover .ts-info-tip,.ts-info:focus .ts-info-tip,.ts-info.open .ts-info-tip{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.ts-info-tip{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(320px,80vw);padding:14px 16px;border-radius:14px;background:var(--card);color:var(--ink2);font-size:13.5px;line-height:1.6;text-align:left;box-shadow:0 18px 40px -16px rgba(0,0,0,0.5);transform:translate(calc(-50% + var(--dx,0px)),6px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;}
+.ts-info:hover .ts-info-tip,.ts-info:focus .ts-info-tip,.ts-info.open .ts-info-tip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0);}
 .ts-sub{position:relative;margin:24px auto 36px;font-family:var(--serif);font-size:clamp(18px,1.9vw,22px);color:rgba(242,239,230,0.85);}
 
 /* ── Leistungen ────────────────────────────────────────────────────── */
@@ -208,7 +208,7 @@ body.menu-open .mmenu{opacity:1;visibility:visible;}
 .ki-link:hover{color:var(--accent);background-size:100% 2px;}
 .k-form{display:flex;flex-direction:column;}
 .k-form .kf2{flex:1;}
-@media(max-width:900px){.kontakt{grid-template-columns:1fr;gap:34px;}}
+@media(max-width:900px){.kontakt{grid-template-columns:minmax(0,1fr);gap:34px;}}
 
 /* ── Rezensionen ───────────────────────────────────────────────────── */
 .rez{columns:3;column-gap:22px;}
@@ -555,3 +555,20 @@ footer .wrap{position:relative;}
 .mg-zitat>*{position:relative;z-index:1;}
 .mg-zitat::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;background:radial-gradient(520px circle at var(--mx,30%) var(--my,50%),rgba(43,122,116,0.5),transparent 66%);transition:opacity .4s;}
 .mg-zitat:hover::after{opacity:1;}
+
+/* Rezensionen: eine dunkle Karte als Gegengewicht (wie die Hausbesuch-Karte bei den Preisen) */
+.rez .rz.dunkel{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 34px 60px -34px rgba(22,24,29,0.7);}
+.rz.dunkel::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(43,122,116,0.55),transparent 64%);}
+.rz.dunkel .rz-sterne{color:#8FC3B5;}
+.rz.dunkel .rz-text{color:rgba(246,242,234,0.9);}
+.rz.dunkel .rz-autor{color:var(--paper);}
+.rz.dunkel .rz-autor span{opacity:.6;}
+.rz.dunkel::after{color:#8FC3B5;opacity:.22;}
+.rz.dunkel:hover{border-color:rgba(143,195,181,0.45);}
+.rz.dunkel:hover::after{opacity:.38;}
+
+/* Handy: lange Wörter (z. B. "Gesundheitsförderung") dürfen umbrechen, damit die Seite nicht breiter als der Bildschirm wird */
+.lz-title,.pb-title,.pb-sub{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;}
+.h2,.ts-title{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;}
+@media(max-width:480px){.pb-title{font-size:25px;}.pb.breit{padding:24px 24px;}}
+.pb-kopf>div{min-width:0;}

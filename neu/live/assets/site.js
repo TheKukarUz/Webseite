@@ -106,6 +106,17 @@ document.querySelectorAll('.ts-info').forEach(el => el.addEventListener('keydown
   if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); el.classList.toggle('open'); }
 }));
 document.addEventListener('click', e => { if(!e.target.closest('.ts-info')) document.querySelectorAll('.ts-info.open').forEach(el => el.classList.remove('open')); });
+// Der Hinweiskasten bleibt immer ganz im Bild (am Handy ragte er sonst rechts über den Rand und machte die Seite breiter)
+function tsInfoEinpassen(){
+  document.querySelectorAll('.ts-info-tip').forEach(tip => {
+    tip.style.setProperty('--dx', '0px');
+    const r = tip.getBoundingClientRect(), w = document.documentElement.clientWidth, rand = 12; let dx = 0;
+    if(r.right > w - rand) dx = w - rand - r.right; if(r.left + dx < rand) dx = rand - r.left;
+    tip.style.setProperty('--dx', Math.round(dx) + 'px');
+  });
+}
+tsInfoEinpassen(); window.addEventListener('resize', tsInfoEinpassen); window.addEventListener('load', tsInfoEinpassen); if(document.fonts && document.fonts.ready) document.fonts.ready.then(tsInfoEinpassen);
+
 
 // ══ Kopfzeile, Fortschritt, Mobilmenü ═════════════════════════════════
 (function(){

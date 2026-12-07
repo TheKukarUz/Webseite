@@ -18,14 +18,14 @@ MODAL = {"physio":"Physiotherapie","haus":"Hausbesuche","regen":"Mikron&auml;hrs
 lz = ""
 for i,(tk,tt,dk,dd) in enumerate(lk,1):
     k = tk.split("-")[-1]
-    lz += (f'      <article class="lz reveal" style="--d:{0.05*(i-1):.2f}s" data-key="{MODAL[k]}" data-bild="img/leistungen/{k}.jpg"><span class="lz-nr">{i:02d}</span>'
+    lz += (f'      <article class="lz reveal" style="--d:{0.05*(i-1):.2f}s" data-key="{MODAL[k]}" data-bild="img/leistungen/{k}.webp"><span class="lz-nr">{i:02d}</span>'
            f'<div class="lz-kopf"><span class="lz-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICON[k]}</svg></span><h3 class="lz-title" id="lz-t{i}" data-lang="{tk}">{tt}</h3></div>'
            f'<p class="lz-desc" data-lang="{dk}">{dd}</p><button type="button" class="lz-pfeil" aria-labelledby="lz-t{i}"><span aria-hidden="true">&rarr;</span></button></article>' + chr(10))
 pd = {k:v for k,v in re.findall(r'data-lang="(praxis-(?:wels|sbg)-desc)">(.*?)</p>', old, re.S)}
 rez = json.loads((N/"_build"/"_rez.json").read_text(encoding="utf-8"))
 rz = ""
 for i,(txt,autor) in enumerate(rez):
-    rz += f'''      <figure class="rz spot reveal" style="--d:{0.06*(i%3):.2f}s"><div class="rz-sterne" aria-label="5 von 5 Sternen">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><blockquote class="rz-text">{txt}</blockquote><figcaption class="rz-autor">{autor}</figcaption></figure>\n'''
+    rz += f'''      <figure class="rz spot reveal{" dunkel" if i == 2 else ""}" style="--d:{0.06*(i%3):.2f}s"><div class="rz-sterne" aria-label="5 von 5 Sternen">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><blockquote class="rz-text">{txt}</blockquote><figcaption class="rz-autor">{autor}</figcaption></figure>\n'''
 def modal(n): return (N/f"modal-{n}.html").read_text(encoding="utf-8")
 def oz(rows):
     out=""

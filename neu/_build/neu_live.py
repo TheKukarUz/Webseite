@@ -5,7 +5,9 @@ Die Dateien (Stile, Skripte, Bilder) kommen nach /assets/. Nichts wird an der Li
 import re, shutil
 from pathlib import Path
 ROOT = Path(r"C:/Users/bened/Desktop/PAN Physio/Physio/Webseite/Webseiten-Dokumente"); N = ROOT / "neu"; L = N / "live"
-if L.exists(): shutil.rmtree(L)
+L.mkdir(exist_ok=True)
+for _x in list(L.iterdir()):   # Inhalt leeren, den Ordner selbst behalten (kann von einem Programm gerade geoeffnet sein)
+    shutil.rmtree(_x) if _x.is_dir() else _x.unlink()
 (L / "assets" / "img").mkdir(parents=True); (L / "pan-physio_25").mkdir()
 
 ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "translations.js", "t-ueber.js", "t-musik.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js", "hero-tinte.js", "noten.js"]
@@ -14,6 +16,22 @@ shutil.copytree(N / "img", L / "assets" / "img", dirs_exist_ok=True)
 
 old = (ROOT / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
 og_old = re.search(r'<link rel="canonical".*?(?=<link href="https://fonts)', old, re.S).group(0)   # Kopf der alten Startseite (kanonische Adresse, OG, Twitter, Favicon)
+OG_NEU = "https://www.pan-physio.com/assets/img/og-bild.jpg"   # neues Vorschaubild (1200x630, ca. 90 KB, im neuen Stil)
+og_old = re.sub(r'https://www\.pan-physio\.com/Bilder/Og-Image\.png', OG_NEU, og_old)
+og_old = og_old.replace('<meta property="og:image:type" content="image/png">', '<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
+BILDTEXT = "PAN Physio: Physiotherapie in Wels und Salzburg"
+# Strukturierte Daten der alten Unterseiten (Leistung/Preise) uebernehmen, Preise stimmen mit den neuen Seiten ueberein
+def ld_alt(datei):
+    t = (ROOT / "pan-physio_25" / datei).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    return "".join('<script type="application/ld+json">%s</script>\n' % m for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S))
+LD_ALT = {"preise": ld_alt("preise.html"), "ueber-mich": ld_alt("ueber_mich.html"), "musikergesundheit": ld_alt("musikergesundheit.html")}
+SEITENNAME = {"preise": "Preise", "ueber-mich": "Über mich", "musikergesundheit": "Musikergesundheit"}
+def brotkrumen(name, url):
+    import json
+    d = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "PAN Physio", "item": "https://www.pan-physio.com/"},
+        {"@type": "ListItem", "position": 2, "name": SEITENNAME[name], "item": url}]}
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(d, ensure_ascii=False)
 
 TARGET = {"index": "/", "preise": "/pan-physio_25/preise.html", "ueber-mich": "/pan-physio_25/ueber_mich.html", "musikergesundheit": "/pan-physio_25/musikergesundheit.html"}
 LINKS = [("index.html#", "/#"), ('href="index.html"', 'href="/"'), ('href="preise.html"', 'href="/pan-physio_25/preise.html"'),
@@ -28,6 +46,7 @@ def umbauen(name):
     for a, b in (("../weihnachten.", "/weihnachten."), ("../pan-glitch.js", "/pan-glitch.js"), ("../Bilder/", "/Bilder/"), ("../pan-physio_25/", "/pan-physio_25/")):
         s = s.replace(a, b)
     for a, b in LINKS: s = s.replace(a, b)
+    s = s.replace("https://www.pan-physio.com/Bilder/Og-Image.png", OG_NEU)   # auch im JSON-LD der Startseite
     url = "https://www.pan-physio.com" + TARGET[name]
     title = re.search(r"<title>(.*?)</title>", s).group(1)
     desc = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
@@ -36,8 +55,10 @@ def umbauen(name):
     else:
         kopf = ('<link rel="canonical" href="%s">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="PAN Physio">\n'
                 '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n'
-                '<meta property="og:image" content="https://www.pan-physio.com/Bilder/Og-Image.png">\n<meta property="og:locale" content="de_AT">\n'
-                '<meta name="twitter:card" content="summary_large_image">\n') % (url, title, desc, url)
+                '<meta property="og:image" content="' + OG_NEU + '">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                '<meta property="og:image:alt" content="' + BILDTEXT + '">\n<meta property="og:locale" content="de_AT">\n'
+                '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="' + OG_NEU + '">\n') % (url, title, desc, url)
+        kopf += LD_ALT[name] + brotkrumen(name, url)
     s = s.replace('<link rel="icon" type="image/x-icon"', kopf + '<link rel="icon" type="image/x-icon"', 1)
     out = L / ("index.html" if name == "index" else "pan-physio_25/" + TARGET[name].split("/")[-1])
     out.write_text(s, encoding="utf-8"); return out
@@ -48,3 +69,11 @@ for f in L.rglob("*.html"):
     t = f.read_text(encoding="utf-8")
     rest = re.findall(r'(?:href|src)="(?!https?:|/|#|mailto:|tel:|data:|javascript:)[^"]*"', t)
     print(f.relative_to(L), "relative Reste:", rest[:5])
+
+# Aufräumen: nur Bilder mitnehmen, die wirklich verwendet werden (Originale/Entwürfe bleiben in neu/img)
+verwendet = "".join(f.read_text(encoding="utf-8", errors="ignore") for f in list(L.rglob("*.html")) + list(L.rglob("*.css")) + list(L.rglob("*.js")))
+entfernt = 0
+for f in list((L / "assets" / "img").rglob("*")):
+    if f.is_file() and ("img/" + f.relative_to(L / "assets" / "img").as_posix()) not in verwendet:
+        f.unlink(); entfernt += 1
+print("Nicht verwendete Bilder nicht mitgenommen:", entfernt)

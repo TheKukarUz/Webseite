@@ -80,10 +80,10 @@ mg = kopfbereich("eyebrow-musiker", de["eyebrow-musiker"], "title-musiker", de["
 mg = mg.replace("</section>", '<div class="wrap noten-wrap"><div class="noten" aria-hidden="true"></div></div>\n</section>', 1)
 mg += '<section class="sec" style="padding-top:36px;padding-bottom:0"><div class="wrap">\n'
 mg += row("", "musiker-p1", True) + row("musiker-h-beschwerden", "musiker-p2", nr="01", extra=mcards()) + row("musiker-h-instrument", "musiker-p3", nr="02")
-mg += '  <div class="mg-zitat reveal"><div class="eyebrow"><span data-lang="musiker-eyebrow-personal">%s</span></div><p data-lang="musiker-p4">%s</p><div class="mz-wer"><img src="img/musiker-rund.jpg" width="56" height="56" alt="" loading="lazy"><span>Benedikt Panić, BSc</span></div></div>\n' % (de["musiker-eyebrow-personal"], de["musiker-p4"])
+mg += '  <div class="mg-zitat reveal"><div class="eyebrow"><span data-lang="musiker-eyebrow-personal">%s</span></div><p data-lang="musiker-p4">%s</p><div class="mz-wer"><img src="img/musiker-rund.webp" width="56" height="56" alt="" loading="lazy"><span>Benedikt Panić, BSc</span></div></div>\n' % (de["musiker-eyebrow-personal"], de["musiker-p4"])
 mg += mab()
 mg += '</div></section>\n'
-mg += ('<section class="mg-band"><div class="mg-band-bild"><img src="img/musiker.jpg" width="1500" height="1001" alt="Benedikt Panić – Physiotherapeut und Musiker" loading="lazy"></div>\n'
+mg += ('<section class="mg-band"><div class="mg-band-bild"><img src="img/musiker.webp" width="1500" height="1001" alt="Benedikt Panić – Physiotherapeut und Musiker" loading="lazy"></div>\n'
        '  <div class="mg-band-text reveal">\n'
        '    <h2 data-lang="musiker-h-therapie">%s</h2>\n    <p data-lang="musiker-p5">%s</p>\n    <p data-lang="musiker-p6">%s</p>\n'
        '  </div>\n</section>\n') % (de["musiker-h-therapie"], de["musiker-p5"], de["musiker-p6"])
@@ -92,7 +92,7 @@ page("musikergesundheit.html", "Musikergesundheit — PAN Physio Wels &amp; Salz
 
 # ═══ Über mich ═══
 bilder = ["DSC09969","DSC09985","DSC09872","DSC09835","DSC09802","DSC09798","DSC09918","DSC00100","DSC09792","DSC09769","DSC00168","DSC00068"]
-imgs = "".join('      <img class="portrait-slide%s"%s src="../Bilder/ueber-mich/%s.jpg" alt="Benedikt Panić, Physiotherapeut PAN Physio Wels">\n' % (' active' if i == 0 else '', '' if i == 0 else ' loading="lazy"', b) for i, b in enumerate(bilder))
+imgs = "".join('      <img class="portrait-slide%s"%s src="../Bilder/ueber-mich/%s.jpg" alt="%s">\n' % (' active' if i == 0 else '', '' if i == 0 else ' loading="lazy"', b, 'Benedikt Panić, Physiotherapeut bei PAN Physio in Wels und Salzburg' if i == 0 else '') for i, b in enumerate(bilder))
 tags = [("tag-physiotherapie","Physiotherapie","Physiotherapie"),("tag-motivational-interviewing","Motivational Interviewing","Motivational Interviewing"),("tag-mikronährstoffe","Mikronährstoffe","Mikron&auml;hrstoffe"),("tag-haus","Hausbesuche","Hausbesuche"),("tag-betriebliche","Betriebliche Gesundheitsprävention","Betriebliche")]
 tag_html = "".join('<button class="chip" data-lang="%s" onclick="openLeistungInfo(\'%s\')">%s</button>' % (k, arg, de[k]) for k, _, arg in tags)
 u = kopfbereich("eyebrow-ueber", de["eyebrow-ueber"], "title-ueber", de["title-ueber"], "ueber-tagline", de["ueber-tagline"])
