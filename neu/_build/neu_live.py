@@ -12,6 +12,8 @@ for _x in list(L.iterdir()):   # Inhalt leeren, den Ordner selbst behalten (kann
 
 ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "rv.js", "translations.js", "t-ueber.js", "t-musik.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js", "hero-tinte.js", "noten.js"]
 for a in ASSETS: shutil.copy2(N / a, L / "assets" / a)
+import hashlib
+VERSION = {a: hashlib.md5((N / a).read_bytes()).hexdigest()[:8] for a in ASSETS}
 shutil.copytree(N / "img", L / "assets" / "img", dirs_exist_ok=True)
 
 old = (ROOT / "neu" / "_build" / "alt" / "index.html").read_bytes().decode("utf-8").replace("\r\n", "\n")
@@ -42,7 +44,7 @@ def umbauen(name):
     s = (N / (name + ".html")).read_text(encoding="utf-8")
     s = s.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow">')
     # Dateien nach /assets/
-    for a in ASSETS: s = s.replace('"%s"' % a, '"/assets/%s"' % a)
+    for a in ASSETS: s = s.replace('"%s"' % a, '"/assets/%s?v=%s"' % (a, VERSION[a]))   # Versionsnummer: geaenderte Dateien kommen sofort bei allen an (kein alter Browser-Zwischenspeicher)
     s = s.replace('"img/', '"/assets/img/')
     for a, b in (("../weihnachten.", "/weihnachten."), ("../pan-glitch.js", "/pan-glitch.js"), ("../Bilder/", "/Bilder/"), ("../pan-physio_25/", "/pan-physio_25/")):
         s = s.replace(a, b)
