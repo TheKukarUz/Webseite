@@ -592,3 +592,23 @@ main p,main li,.rz-text,.imp-box p,.imp-box li,.lz-body,.praxis-text{text-align:
 /* große Zitate und Kurzzeilen bleiben linksbündig (sonst entstehen große Wortlücken) */
 [class*="zitat"],[class*="zitat"] p,.teaser-name,.ki-hint{text-align:left;hyphens:manual;-webkit-hyphens:manual;}
 .mc p{text-align:left;hyphens:manual;-webkit-hyphens:manual;}
+
+/* ── Rezension schreiben (rv.js) ─────────────────────────────────────── */
+.rez-cta{display:flex;justify-content:center;margin-top:34px;}
+.rv-box{max-width:560px;}
+.rv-titel{font-family:var(--head);font-weight:500;font-size:clamp(28px,4vw,36px);line-height:1.15;color:var(--ink);margin:0 0 10px;}
+.rv-titel em{font-style:italic;color:var(--accent);}
+.rv-box p{text-align:left;hyphens:manual;}
+.rv-sub{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0 0 22px;text-align:left!important;}
+.rv-zeile{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+.rv-sterne{display:flex;gap:4px;}
+.rv-star{width:44px;height:44px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:rgba(22,24,29,0.22);font-size:24px;line-height:1;cursor:pointer;transition:color .2s,border-color .2s,background .2s,transform .2s;}
+.rv-star:hover{border-color:var(--accent);transform:translateY(-1px);}
+.rv-star.an{color:var(--accent);border-color:rgba(30,95,91,0.45);background:var(--accent-bg);}
+.rv-star:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;}
+.rv-box textarea.kf2-in{resize:vertical;min-height:130px;line-height:1.55;}
+.rv-box .kf2-hinweis{margin:-2px 0 12px;}
+.rv-box .kf2-go{margin-top:16px;}
+.rv-dank{text-align:center;padding:6px 0 0;}
+.rv-dank p{font-size:15px;line-height:1.65;color:var(--ink2);margin:0 0 6px;text-align:center!important;}
+@media(max-width:520px){.rv-zeile{grid-template-columns:1fr;}.rv-star{width:42px;height:42px;}}
