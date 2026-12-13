@@ -36,7 +36,7 @@ def brotkrumen(name, url):
     return '<script type="application/ld+json">%s</script>\n' % json.dumps(d, ensure_ascii=False)
 
 TARGET = {"index": "/", "preise": "/pan-physio_25/preise.html", "ueber-mich": "/pan-physio_25/ueber_mich.html", "musikergesundheit": "/pan-physio_25/musikergesundheit.html"}
-LINKS = [("index.html#", "/#"), ('href="index.html"', 'href="/"'), ('href="preise.html"', 'href="/pan-physio_25/preise.html"'),
+LINKS = [("index.html?anliegen=", "/?anliegen="), ("index.html#", "/#"), ('href="index.html"', 'href="/"'), ('href="preise.html"', 'href="/pan-physio_25/preise.html"'),
          ('href="ueber-mich.html"', 'href="/pan-physio_25/ueber_mich.html"'), ('href="musikergesundheit.html"', 'href="/pan-physio_25/musikergesundheit.html"'),
          ('href="wissen.html"', 'href="/pan-physio_25/wissen.html"')]
 

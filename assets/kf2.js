@@ -559,4 +559,6 @@ const PRAXIS_INFO = {
   window.kf2Waehle = (l) => { clearTimeout(timer); Object.assign(S, leer()); S.leistung = l; zeige(1); const k = document.getElementById('kontakt'); if(k) k.scrollIntoView({ behavior:'smooth' }); };
 
   render(false);
+  // Aufruf von der Preise-Seite: index.html?anliegen=betrieb#kontakt waehlt gleich "Betriebliche Gesundheitsfoerderung" vor
+  try{ if(new URLSearchParams(location.search).get('anliegen') === 'betrieb') window.addEventListener('load', () => setTimeout(() => window.kf2Waehle('betrieb'), 150)); }catch(e){}
 })();

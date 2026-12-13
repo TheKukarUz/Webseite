@@ -612,3 +612,10 @@ main p,main li,.rz-text,.imp-box p,.imp-box li,.lz-body,.praxis-text{text-align:
 .rv-dank{text-align:center;padding:6px 0 0;}
 .rv-dank p{font-size:15px;line-height:1.65;color:var(--ink2);margin:0 0 6px;text-align:center!important;}
 @media(max-width:520px){.rv-zeile{grid-template-columns:1fr;}.rv-star{width:42px;height:42px;}}
+
+/* Preise: Karte "Betriebliche Gesundheitsfoerderung" fuehrt zum Kontaktformular */
+a.pb-link{text-decoration:none;color:inherit;cursor:pointer;}
+a.pb-link .price{display:inline-flex;align-items:center;gap:10px;}
+a.pb-link .pfeil{display:inline-block;color:var(--accent);transition:transform .35s var(--ease);}
+a.pb-link:hover .pfeil{transform:translateX(5px);}
+a.pb-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
