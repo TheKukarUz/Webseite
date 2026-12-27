@@ -118,7 +118,7 @@ const PRAXIS_INFO = {
   const root = document.getElementById('kf2');
   if(!root) return;
 
-  const ENDPUNKT = 'https://formspree.io/f/xlgvjelb';
+  const ENDPUNKT = '/api/kontakt';
   const BETRAEGE = [55, 75, 95];   // Gutschein-Vorschläge in Euro (= Praxispreise für 30/45/60 Minuten)
   const BESCHWERDEN = ['ruecken','nacken','schulter','knie','huefte','fuss','neuro','postop','sonstiges'];
 

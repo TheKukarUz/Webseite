@@ -20,7 +20,7 @@ LOGO = re.search(r'<a href="#hero" class="nav-logo".*?(<svg.*?</svg>)', old, re.
 KOPF = V[i0:i1].replace("{{LOGO}}", LOGO)
 f0 = V.index('<footer>'); f1 = V.index('</footer>') + len('</footer>')
 FUSS = V[f0:f1]
-LOGO_SCRIPTS = '<script src="translations.js"></script>\n{{EXTRA_T}}<script src="site.js"></script>\n{{EXTRA_JS}}<script src="mikro.js"></script>\n<script src="wortmarke.js"></script>\n<script src="../weihnachten.js" defer></script>\n<script src="../pan-glitch.js" defer></script>\n</body>\n</html>\n'
+LOGO_SCRIPTS = '<script src="translations.js"></script>\n<script src="t-leistung.js"></script>\n{{EXTRA_T}}<script src="site.js"></script>\n{{EXTRA_JS}}<script src="mikro.js"></script>\n<script src="wortmarke.js"></script>\n<script src="../weihnachten.js" defer></script>\n<script src="../pan-glitch.js" defer></script>\n</body>\n</html>\n'
 
 def sub_links(s):   # Anker der Startseite -> index.html#...
     return re.sub(r'href="#(\w+)"', lambda m: 'href="index.html#' + m.group(1) + '"', s)
@@ -53,7 +53,8 @@ ABLAUF_PREISE = ('<section class="sec ablauf"><div class="wrap">\n'
     schritt(3, "", "Honorarnote", "Die Verrechnung erfolgt als Wahltherapie. Eine teilweise Rückerstattung durch die Krankenkasse ist je nach Versicherung und Verordnung möglich.") +
     '</ol>\n</div></section>\n')
 pa = V.index('<div class="preise">'); pb = V.index('</p>', V.index('class="preis-note')) + 4
-preise_block = V[pa:pb]
+preise_block = V[pa:pb] + ('\n<p class="x-mehr reveal"><a class="textlink" href="hausbesuche.html" data-lang="x-mehr-haus">Mehr zu Hausbesuchen</a>'
+                          '<a class="textlink" href="betriebliche-gesundheit.html" data-lang="x-mehr-bgf">Mehr für Unternehmen</a></p>')
 inhalt = kopfbereich("eyebrow-preise", "Transparente Kosten", "title-preise", "Meine <em>Preise</em>") \
     + '<section class="sec" style="padding-top:36px"><div class="wrap">\n' + preise_block + '\n</div></section>\n' \
     + ABLAUF_PREISE \
@@ -82,6 +83,8 @@ mg += '<section class="sec" style="padding-top:36px;padding-bottom:0"><div class
 mg += row("", "musiker-p1", True) + row("musiker-h-beschwerden", "musiker-p2", nr="01", extra=mcards()) + row("musiker-h-instrument", "musiker-p3", nr="02")
 mg += '  <div class="mg-zitat reveal"><div class="eyebrow"><span data-lang="musiker-eyebrow-personal">%s</span></div><p data-lang="musiker-p4">%s</p><div class="mz-wer"><img src="img/musiker-rund.webp" width="56" height="56" alt="" loading="lazy"><span>Benedikt Panić, BSc</span></div></div>\n' % (de["musiker-eyebrow-personal"], de["musiker-p4"])
 mg += mab()
+mg += ('  <p class="x-mehr reveal"><a class="textlink" href="../pan-physio_25/wissen-prp-plaettchenreiches-plasma-und-der-zusammenhang-mit-ellbogentendinopathie.html">'
+       'Zum Weiterlesen: PRP beim Tennisellenbogen</a></p>\n')
 mg += '</div></section>\n'
 mg += ('<section class="mg-band"><div class="mg-band-bild"><img src="img/musiker.webp" width="1500" height="1001" alt="Benedikt Panić – Physiotherapeut und Musiker" loading="lazy"></div>\n'
        '  <div class="mg-band-text reveal">\n'
@@ -111,3 +114,5 @@ u += cta("hero-tagline", "Individuelle Therapie nach Maß — in der Praxis oder
 page("ueber-mich.html", "Über mich — Benedikt Panić, PAN Physio", "Benedikt Panić, Physiotherapeut in Wels &amp; Salzburg: Wer ich bin und wofür ich stehe.", "ueber-mich.html", u,
      modals=(N/"modal-werdegang.html").read_text(encoding="utf-8") + "\n" + (N/"modal-leistung.html").read_text(encoding="utf-8") + "\n",
      extra_t='<script src="t-ueber.js"></script>\n', extra_js='<script src="ueber-mich.js"></script>\n')
+
+exec((SC / "neu_leistungen.py").read_text(encoding="utf-8"))

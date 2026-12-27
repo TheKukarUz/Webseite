@@ -10,7 +10,7 @@ for _x in list(L.iterdir()):   # Inhalt leeren, den Ordner selbst behalten (kann
     shutil.rmtree(_x) if _x.is_dir() else _x.unlink()
 (L / "assets" / "img").mkdir(parents=True); (L / "pan-physio_25").mkdir()
 
-ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "rv.js", "translations.js", "t-ueber.js", "t-musik.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js", "hero-tinte.js", "noten.js"]
+ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "rv.js", "translations.js", "t-ueber.js", "t-musik.js", "t-leistung.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js", "hero-tinte.js", "noten.js"]
 for a in ASSETS: shutil.copy2(N / a, L / "assets" / a)
 import hashlib
 VERSION = {a: hashlib.md5((N / a).read_bytes()).hexdigest()[:8] for a in ASSETS}
@@ -28,6 +28,17 @@ def ld_alt(datei):
     return "".join('<script type="application/ld+json">%s</script>\n' % m for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S))
 LD_ALT = {"preise": ld_alt("preise.html"), "ueber-mich": ld_alt("ueber_mich.html"), "musikergesundheit": ld_alt("musikergesundheit.html")}
 SEITENNAME = {"preise": "Preise", "ueber-mich": "Über mich", "musikergesundheit": "Musikergesundheit"}
+def ld_leistung(url, name, beschreibung):
+    import json
+    d = {"@context": "https://schema.org", "@type": "Service", "@id": url + "#leistung", "name": name, "description": beschreibung, "url": url,
+         "provider": {"@type": "PhysicalTherapist", "@id": "https://www.pan-physio.com/#organization", "name": "PAN Physio", "url": "https://www.pan-physio.com/"},
+         "areaServed": [{"@type": "City", "name": "Wels"}, {"@type": "City", "name": "Salzburg"}]}
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(d, ensure_ascii=False)
+LD_ALT["hausbesuche"] = ld_leistung("https://www.pan-physio.com/pan-physio_25/hausbesuche.html", "Physiotherapie als Hausbesuch", "Physiotherapie bei Ihnen zuhause in Wels und Salzburg.")
+LD_ALT["betriebliche-gesundheit"] = ld_leistung("https://www.pan-physio.com/pan-physio_25/betriebliche-gesundheitsfoerderung.html", "Betriebliche Gesundheitsförderung", "Workshops zu ergonomischem Arbeiten, Bewegung im Berufsalltag und Belastungsmanagement.")
+LD_ALT["fakten"] = ""
+SEITENNAME.update({"hausbesuche": "Hausbesuche", "betriebliche-gesundheit": "Betriebliche Gesundheitsförderung", "fakten": "Auf einen Blick"})
+
 def brotkrumen(name, url):
     import json
     d = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -35,10 +46,13 @@ def brotkrumen(name, url):
         {"@type": "ListItem", "position": 2, "name": SEITENNAME[name], "item": url}]}
     return '<script type="application/ld+json">%s</script>\n' % json.dumps(d, ensure_ascii=False)
 
-TARGET = {"index": "/", "preise": "/pan-physio_25/preise.html", "ueber-mich": "/pan-physio_25/ueber_mich.html", "musikergesundheit": "/pan-physio_25/musikergesundheit.html"}
+TARGET = {"index": "/", "preise": "/pan-physio_25/preise.html", "ueber-mich": "/pan-physio_25/ueber_mich.html", "musikergesundheit": "/pan-physio_25/musikergesundheit.html",
+          "hausbesuche": "/pan-physio_25/hausbesuche.html", "betriebliche-gesundheit": "/pan-physio_25/betriebliche-gesundheitsfoerderung.html", "fakten": "/pan-physio_25/fakten.html"}
 LINKS = [("index.html?anliegen=", "/?anliegen="), ("index.html#", "/#"), ('href="index.html"', 'href="/"'), ('href="preise.html"', 'href="/pan-physio_25/preise.html"'),
          ('href="ueber-mich.html"', 'href="/pan-physio_25/ueber_mich.html"'), ('href="musikergesundheit.html"', 'href="/pan-physio_25/musikergesundheit.html"'),
-         ('href="wissen.html"', 'href="/pan-physio_25/wissen.html"')]
+         ('href="wissen.html"', 'href="/pan-physio_25/wissen.html"'), ('href="hausbesuche.html"', 'href="/pan-physio_25/hausbesuche.html"'),
+         ('href="betriebliche-gesundheit.html"', 'href="/pan-physio_25/betriebliche-gesundheitsfoerderung.html"'),
+         ('href="fakten.html"', 'href="/pan-physio_25/fakten.html"'), ('href="fakten.html#seiten"', 'href="/pan-physio_25/fakten.html#seiten"')]
 
 def umbauen(name):
     s = (N / (name + ".html")).read_text(encoding="utf-8")

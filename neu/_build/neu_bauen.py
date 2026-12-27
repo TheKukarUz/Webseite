@@ -15,12 +15,14 @@ ICON = {
  "bgf": '<path d="M4 21V5l9-2v18M13 8l7 2v11M3 21h18M8 8h2M8 12h2M8 16h2"/>',
 }
 MODAL = {"physio":"Physiotherapie","haus":"Hausbesuche","regen":"Mikron&auml;hrstoffe","mi":"Motivational Interviewing","bgf":"Betriebliche"}
+MEHR = {k: ' <a class="textlink lz-mehr" href="%s" data-lang="x-mehr-%s">%s</a>' % (h, k, t) for k, h, t in
+        (("haus", "hausbesuche.html", "Mehr zu Hausbesuchen"), ("bgf", "betriebliche-gesundheit.html", "Mehr für Unternehmen"))}
 lz = ""
 for i,(tk,tt,dk,dd) in enumerate(lk,1):
     k = tk.split("-")[-1]
     lz += (f'      <article class="lz reveal" style="--d:{0.05*(i-1):.2f}s" data-key="{MODAL[k]}" data-bild="img/leistungen/{k}.webp"><span class="lz-nr">{i:02d}</span>'
            f'<div class="lz-kopf"><span class="lz-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICON[k]}</svg></span><h3 class="lz-title" id="lz-t{i}" data-lang="{tk}">{tt}</h3></div>'
-           f'<p class="lz-desc" data-lang="{dk}">{dd}</p><button type="button" class="lz-pfeil" aria-labelledby="lz-t{i}"><span aria-hidden="true">&rarr;</span></button></article>' + chr(10))
+           f'<p class="lz-desc"><span data-lang="{dk}">{dd}</span>{MEHR.get(k, "")}</p><button type="button" class="lz-pfeil" aria-labelledby="lz-t{i}"><span aria-hidden="true">&rarr;</span></button></article>' + chr(10))
 pd = {k:v for k,v in re.findall(r'data-lang="(praxis-(?:wels|sbg)-desc)">(.*?)</p>', old, re.S)}
 rez = json.loads((N/"_build"/"_rez.json").read_text(encoding="utf-8"))
 rz = ""
@@ -44,5 +46,17 @@ for k,v in {"{{LOGO}}":logo,"{{LEISTUNGEN}}":lz,"{{REZENSIONEN}}":rz,"{{WELS_DES
     assert k in html, k
     html = html.replace(k, v)
 ld = re.search(r'<script type="application/ld\+json">.*?</script>', old, re.S).group(0)
+# Strukturierte Daten ergaenzen: Telefon, Profile, Verband, Leistungen als verknuepfte Eintraege
+daten = json.loads(re.search(r">(.*)</script>", ld, re.S).group(1))
+B = "https://www.pan-physio.com/"
+praxis = daten["@graph"][0]
+praxis["telephone"] = "+436507711308"
+praxis["sameAs"] = ["https://www.instagram.com/pan.physio/"]
+praxis["memberOf"] = {"@type": "Organization", "name": "Physio Austria", "url": "https://www.physioaustria.at"}
+LEISTUNGEN = [("Physiotherapie und Bewegungstherapie", "pan-physio_25/preise.html"), ("Physiotherapie als Hausbesuch", "pan-physio_25/hausbesuche.html"),
+              ("Musikergesundheit", "pan-physio_25/musikergesundheit.html"), ("Betriebliche Gesundheitsförderung", "pan-physio_25/betriebliche-gesundheitsfoerderung.html")]
+praxis["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Leistungen", "itemListElement": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": B + u + "#leistung", "name": n, "url": B + u, "provider": {"@id": B + "#organization"}}} for n, u in LEISTUNGEN]}
+ld = '<script type="application/ld+json">%s</script>' % json.dumps(daten, ensure_ascii=False)
 html = html.replace("</head>", ld + chr(10) + "</head>", 1)
 (N/"index.html").write_text(html, encoding="utf-8"); print("ok", len(html)//1024, "KB")

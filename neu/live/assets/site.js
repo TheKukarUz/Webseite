@@ -34,7 +34,10 @@ const SEITEN_EN = {
   'PAN Physio — Physiotherapie in Wels & Salzburg': ['PAN Physio — Physiotherapy in Wels & Salzburg', 'Physiotherapy in Wels & Salzburg: movement analysis, home visits and a specialisation in musicians’ health. Book your appointment with PAN Physio.'],
   'Preise — PAN Physio Wels & Salzburg': ['Prices — PAN Physio Wels & Salzburg', 'Prices for physiotherapy in the practice and on home visits: transparent and as private-pay therapy. PAN Physio, Wels & Salzburg.'],
   'Über mich — Benedikt Panić, PAN Physio': ['About me — Benedikt Panić, PAN Physio', 'Benedikt Panić, physiotherapist in Wels & Salzburg: who I am and what I stand for.'],
-  'Musikergesundheit — PAN Physio Wels & Salzburg': ['Musicians’ health — PAN Physio Wels & Salzburg', 'Physiotherapy for musicians: body, instrument and everyday musical life considered together. PAN Physio, Wels & Salzburg.']
+  'Musikergesundheit — PAN Physio Wels & Salzburg': ['Musicians’ health — PAN Physio Wels & Salzburg', 'Physiotherapy for musicians: body, instrument and everyday musical life considered together. PAN Physio, Wels & Salzburg.'],
+  'Physiotherapie als Hausbesuch — PAN Physio': ['Physiotherapy home visits — PAN Physio', 'Physiotherapy at your home in Wels and Salzburg: when a home visit makes sense, what it costs and how it works.'],
+  'Betriebliche Gesundheitsförderung — PAN Physio': ['Workplace health promotion — PAN Physio', 'Workshops on ergonomic working, movement during the working day and load management. For companies in Wels and Salzburg.'],
+  'PAN Physio auf einen Blick — Fakten & Sitemap': ['PAN Physio at a glance — facts & sitemap', 'Key facts about PAN Physio: locations, hours, services, prices and contact, plus an overview of all pages.']
 };
 
 function setLang(lang){
@@ -253,7 +256,7 @@ function markiereHeute(){
   const rows = document.querySelectorAll('.lz[data-key]'); if(!rows.length) return;
   const open = r => { if(typeof openLeistungInfo === 'function') openLeistungInfo(r.dataset.key); };
   rows.forEach(r => {
-    r.addEventListener('click', () => open(r));
+    r.addEventListener('click', e => { if(!e.target.closest('a')) open(r); });   // Links in der Karte fuehren zur Seite
     const b = r.querySelector('.lz-pfeil'); if(b) b.addEventListener('click', e => { e.stopPropagation(); open(r); });
   });
   const box = document.querySelector('.lz-vorschau'); if(!box || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;

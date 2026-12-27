@@ -619,3 +619,16 @@ a.pb-link .price{display:inline-flex;align-items:center;gap:10px;}
 a.pb-link .pfeil{display:inline-block;color:var(--accent);transition:transform .35s var(--ease);}
 a.pb-link:hover .pfeil{transform:translateX(5px);}
 a.pb-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+/* ── Seiten Hausbesuche / Unternehmen / Auf einen Blick ── */
+.x-liste{list-style:none;margin:0;padding:0;}
+.x-liste li{padding:9px 0;border-bottom:1px solid var(--rule2);}
+.x-liste li:last-child{border-bottom:0;}
+.x-preis{max-width:430px;margin-bottom:26px;font-family:var(--ui,inherit);line-height:1.5;}
+.x-mehr{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;margin-top:30px;}
+.lz-mehr{white-space:nowrap;font-size:.92em;position:relative;z-index:2;}
+.x-fakten{margin:0 0 50px;}
+.x-fakt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px 70px;padding:20px 0;border-top:1px solid var(--rule);}
+.x-fakt dt{font-family:var(--head);font-size:21px;}
+.x-fakt dd{margin:0;line-height:1.75;color:var(--ink2);}
+@media (max-width:800px){.x-fakt{grid-template-columns:1fr;}}

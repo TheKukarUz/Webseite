@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /neu/
+Disallow: /neu2/
 
 Sitemap: https://www.pan-physio.com/sitemap.xml

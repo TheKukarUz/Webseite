@@ -2,68 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.pan-physio.com/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/ueber_mich.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/preise.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/musikergesundheit.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/wissen.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/wissen-arthrose.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/wissen-rechtliches.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/wissen-prp-plaettchenreiches-plasma-und-der-zusammenhang-mit-ellbogentendinopathie.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/wissen-wenn-jeder-alles-kann.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/wissen-achtsamkeit.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.pan-physio.com/pan-physio_25/wissen-muskelaufbau-im-alter.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.pan-physio.com/pan-physio_25/hausbesuche.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pan-physio.com/pan-physio_25/betriebliche-gesundheitsfoerderung.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pan-physio.com/pan-physio_25/fakten.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
