@@ -191,8 +191,9 @@ a{color:inherit;}
 .w-fussnoten{margin:52px 0 0;background:rgba(30,95,91,0.06);border-left:3px solid var(--accent);font-family:var(--ui);}
 .w-fussnoten summary{display:flex;align-items:center;gap:14px;min-height:52px;padding:14px 22px;cursor:pointer;list-style:none;font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);user-select:none;transition:background .2s;}
 .w-fussnoten summary::-webkit-details-marker{display:none;}
-.w-fussnoten summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s ease;}
+.w-fussnoten summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s cubic-bezier(.65,0,.35,1);}
 .w-fussnoten[open] summary::after{transform:rotate(225deg) translateY(-2px);}
+.w-fussnoten.schliesst summary::after{transform:rotate(45deg) translateY(-2px);}
 .w-fussnoten summary:hover{background:rgba(30,95,91,0.07);}
 .w-fussnoten summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;}
 .w-fn-liste{margin:0;padding:4px 22px 18px 46px;font-size:14.5px;line-height:1.6;color:var(--ink2);}
@@ -251,7 +252,7 @@ a{color:inherit;}
 .w-toc-k > a.aktiv{color:var(--ink);}
 .w-toc-k > a.aktiv small{color:var(--accent);opacity:1;}
 .w-toc-k.offen::before{content:"";position:absolute;left:-19px;top:2px;bottom:0;width:2px;background:var(--accent);border-radius:2px;}
-.w-toc-sub{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .3s ease;}
+.w-toc-sub{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .18s cubic-bezier(.65,0,.35,1),opacity .18s ease;}
 .w-toc-sub > ol{overflow:hidden;min-height:0;}
 .w-toc-k.offen .w-toc-sub{grid-template-rows:1fr;opacity:1;}
 .w-toc-sub li a{font-size:13px;line-height:1.4;padding:5px 0 5px 12px;}

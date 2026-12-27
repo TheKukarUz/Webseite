@@ -20,7 +20,7 @@ LOGO = re.search(r'<a href="#hero" class="nav-logo".*?(<svg.*?</svg>)', old, re.
 KOPF = V[i0:i1].replace("{{LOGO}}", LOGO)
 f0 = V.index('<footer>'); f1 = V.index('</footer>') + len('</footer>')
 FUSS = V[f0:f1]
-LOGO_SCRIPTS = '<script src="translations.js"></script>\n<script src="t-leistung.js"></script>\n{{EXTRA_T}}<script src="site.js"></script>\n{{EXTRA_JS}}<script src="mikro.js"></script>\n<script src="wortmarke.js"></script>\n<script src="../weihnachten.js" defer></script>\n<script src="../pan-glitch.js" defer></script>\n</body>\n</html>\n'
+LOGO_SCRIPTS = '<script src="translations.js"></script>\n<script src="t-leistung.js"></script>\n{{EXTRA_T}}<script src="site.js"></script>\n{{EXTRA_JS}}<script src="mikro.js"></script>\n<script src="bewegung.js"></script>\n<script src="wortmarke.js"></script>\n<script src="../weihnachten.js" defer></script>\n<script src="../pan-glitch.js" defer></script>\n</body>\n</html>\n'
 
 def sub_links(s):   # Anker der Startseite -> index.html#...
     return re.sub(r'href="#(\w+)"', lambda m: 'href="index.html#' + m.group(1) + '"', s)
@@ -44,7 +44,7 @@ def cta(text_key, text, klein=False):
 
 # ═══ Preise ═══
 def schritt(nr, k, t, d):
-    return '<li class="schritt reveal" style="--d:%.2fs"><span class="s-nr">%s</span><h3 data-lang="pa-t%s">%s</h3><p data-lang="pa-d%s">%s</p></li>' % (0.08 * (nr - 1), "0%d" % nr, nr, t, nr, d)
+    return '<li class="schritt reveal" style="--d:%.2fs"><span class="s-nr">%s</span><h3 data-lang="pa-t%s">%s</h3><p data-lang="pa-d%s">%s</p></li>' % (0.03 * (nr - 1), "0%d" % nr, nr, t, nr, d)
 ABLAUF_PREISE = ('<section class="sec ablauf"><div class="wrap">\n'
     '  <div class="sec-head reveal"><div><div class="eyebrow"><span data-lang="pa-eyebrow">Ablauf</span></div><h2 class="h2" data-lang="pa-title">So kommen Sie zu Ihrem <em>Termin</em></h2></div></div>\n'
     '  <ol class="schritte">' +

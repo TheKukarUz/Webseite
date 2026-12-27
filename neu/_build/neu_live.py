@@ -10,7 +10,7 @@ for _x in list(L.iterdir()):   # Inhalt leeren, den Ordner selbst behalten (kann
     shutil.rmtree(_x) if _x.is_dir() else _x.unlink()
 (L / "assets" / "img").mkdir(parents=True); (L / "pan-physio_25").mkdir()
 
-ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "rv.js", "translations.js", "t-ueber.js", "t-musik.js", "t-leistung.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js", "hero-tinte.js", "noten.js"]
+ASSETS = ["design.css", "kf2.css", "popup.css", "site.js", "kf2.js", "rv.js", "translations.js", "t-ueber.js", "t-musik.js", "t-leistung.js", "ueber-mich.js", "mikro.css", "mikro.js", "wortmarke.js", "hero-tinte.js", "noten.js", "bewegung.js"]
 for a in ASSETS: shutil.copy2(N / a, L / "assets" / a)
 import hashlib
 VERSION = {a: hashlib.md5((N / a).read_bytes()).hexdigest()[:8] for a in ASSETS}

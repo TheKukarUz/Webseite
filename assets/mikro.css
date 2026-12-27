@@ -23,7 +23,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(30,95,91,.45) transparent;}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:3px;}
 .h2,.ph-title,.lz-title,.teaser-zitat,.pb-title{text-wrap:balance;}
 p,.lz-desc,.praxis-desc{text-wrap:pretty;}
-.kf2-card:active,.kf2-chip:active,.lz-pfeil:active,.chip:active,.lang button:active{transform:scale(.97);}
+
 
 /* Kontext-Cursor: Ring folgt dem Zeiger, wird über Knöpfen größer und zeigt bei Karten ein Wort */
 .mc-ring{position:fixed;left:0;top:0;z-index:9999;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(30,95,91,.55);border-radius:50%;pointer-events:none;opacity:0;

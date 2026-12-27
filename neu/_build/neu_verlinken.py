@@ -67,3 +67,15 @@ if ".w-mehr" not in css:
 .w-mehr a:hover{color:var(--accent);}
 """, encoding="utf-8")
 version()
+
+def bewegung():   # gemeinsames Skript fuer Knopfdruck, Aufklappen, Versatz, Erfolgs-Puls
+    import hashlib
+    v = hashlib.md5((P.parent / "neu" / "bewegung.js").read_bytes()).hexdigest()[:8]
+    tag = '<script src="/assets/bewegung.js?v=%s" defer></script>' % v
+    for f in P.glob("wissen*.html"):
+        if f.name == "wissen-schluckauf.html": continue
+        t = f.read_bytes().decode("utf-8")
+        n = re.sub(r'<script src="/assets/bewegung\.js[^"]*" defer></script>', tag, t)
+        if "/assets/bewegung.js" not in n: n = n.replace("</body>", tag + ("\r\n" if "\r\n" in n else "\n") + "</body>", 1)
+        if n != t: f.write_bytes(n.encode("utf-8"))
+bewegung()
