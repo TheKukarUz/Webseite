@@ -33,7 +33,7 @@
   // ── Auf- und Zuklappen (Fußnoten, Erklärungen) in 180 ms ──
   document.addEventListener('click', e => {
     const s = e.target.closest('summary');
-    if(!s || ruhig.matches || e.target.closest('a') || s.parentElement.tagName !== 'DETAILS') return;
+    if(!s || e.defaultPrevented || ruhig.matches || e.target.closest('a') || s.parentElement.tagName !== 'DETAILS') return;
     e.preventDefault();
     const d = s.parentElement;
     const auf = !d.open || d.classList.contains('schliesst');
