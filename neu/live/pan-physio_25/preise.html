@@ -65,6 +65,7 @@
 <link rel="stylesheet" href="/assets/mikro.css?v=ea8b3092">
 <link rel="stylesheet" href="/weihnachten.css">
 <script>document.documentElement.classList.remove('no-js')</script>
+<link rel="stylesheet" href="/assets/popup.css?v=704d9904">
 </head>
 <body>
 <div id="progress"></div>
@@ -159,6 +160,92 @@
     <div class="f-mark spot-f" role="img" aria-label="PAN Physio"><span class="f-mark-txt" aria-hidden="true">PAN <em>Physio</em></span></div>
   </div>
 </footer>
+
+<!-- ══ HINWEIS-POPUP: Praxis Wels ═════════════════════════════════════════════════════
+     Erscheint einmal pro Sitzung. Zeilen mit data-bis verschwinden ab diesem Zeitpunkt von selbst, Zeilen mit data-ab erscheinen erst dann.
+     Zum Entfernen: diese Datei leeren und neu bauen. Die frühere Geburtstagsaktion liegt im Git-Verlauf. -->
+<div id="hinweis-popup" class="gp" role="dialog" aria-modal="true" aria-labelledby="gp-titel" hidden>
+  <div class="gp-backdrop" data-gp-close></div>
+  <div class="gp-box" tabindex="-1">
+    <button type="button" class="gp-close" data-gp-close aria-label="Schließen">&times;</button>
+    <div class="gp-inhalt">
+      <p class="gp-eyebrow" data-en="Current information">Aktuelle Information</p>
+      <h2 class="gp-titel" id="gp-titel"><span data-en="Wels practice">Praxis Wels</span> <em data-bis="2027-01-01T00:00:00+01:00" data-en="closes on 31 December">schließt am 31. Dezember</em><em data-ab="2027-01-01T00:00:00+01:00" data-en="temporarily closed" hidden>vorübergehend geschlossen</em></h2>
+      <p class="gp-lead" data-bis="2027-01-01T00:00:00+01:00" data-en="After that, my practice in Wels will be closed temporarily. For acute appointments I can still visit you at home:">Danach ist meine Praxis in Wels vorübergehend geschlossen. Für Akuttermine komme ich noch zu Ihnen nach Hause:</p>
+      <p class="gp-lead" data-ab="2027-01-01T00:00:00+01:00" data-bis="2027-01-03T00:00:00+01:00" data-en="For acute appointments I can still visit you at home:" hidden>Für Akuttermine komme ich noch zu Ihnen nach Hause:</p>
+      <ul class="gp-fakten">
+        <li data-bis="2027-01-02T00:00:00+01:00"><span data-en="Upper Austria">Oberöster&shy;reich</span><div data-en="Home visits for acute appointments until 1 January 2027">Hausbesuche für Akuttermine bis 1. Jänner 2027</div></li>
+        <li data-bis="2027-01-03T00:00:00+01:00"><span>Salzburg</span><div data-en="Home visits for acute cases on 2 January 2027">Hausbesuche für akute Fälle am 2. Jänner 2027</div></li>
+        <li><span data-en="Practice">Praxis</span><div data-en="The Salzburg practice (Alpenstraße 99) remains for now">Die Praxis in Salzburg (Alpenstraße 99) bleibt vorerst bestehen</div></li>
+      </ul>
+      <p class="gp-nachsatz"><span data-en="I will keep developing the">Die</span> <a href="/pan-physio_25/wissen.html" data-en="knowledge platform">Wissensplattform</a> <span data-en="as far as I am able. For urgent questions and concerns, I am still happy to be available.">wird nach meinen Möglichkeiten weiterentwickelt. Für dringende Fragen und Anliegen bin ich gerne noch verfügbar.</span></p>
+      <div class="gp-knoepfe">
+        <a class="gp-btn" href="tel:+436507711308" data-en="Call me">Anrufen</a>
+        <a class="gp-btn zweit" href="/#kontakt" data-en="Send a message">Nachricht schreiben</a>
+      </div>
+      <p class="gp-klein">+43 650 7711308 &middot; benedikt@pan-physio.com</p>
+    </div>
+    <div class="gp-bild"><img data-src="/assets/img/praxis-wels.jpg" width="1000" height="563" decoding="async" alt="Zeichnung des Ledererturms in Wels"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'pan-wels-hinweis-gesehen';   // sessionStorage: pro Sitzung nur einmal, kein Cookie, kein Tracking
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  if(/^#(impressum|datenschutz)$/.test(location.hash)) return;
+  if(/[?&]anliegen=/.test(location.search)) return;   // gezielter Sprung ins Kontaktformular: nicht dazwischenfunken
+  var pop = document.getElementById('hinweis-popup');
+  if(!pop) return;
+  var box = pop.querySelector('.gp-box'), bild = pop.querySelector('img');
+  var offen = false, davor = null, htmlOverflow = '', jetzt = new Date();
+
+  // Zeitabhaengige Zeilen (Wiener Zeit)
+  [].forEach.call(pop.querySelectorAll('[data-bis],[data-ab]'), function(el){
+    var bis = el.getAttribute('data-bis'), ab = el.getAttribute('data-ab');
+    if((bis && jetzt >= new Date(bis)) || (ab && jetzt < new Date(ab))) el.parentNode.removeChild(el); else el.hidden = false;
+  });
+  try{ if(localStorage.getItem('pan-lang') === 'en') [].forEach.call(pop.querySelectorAll('[data-en]'), function(el){ el.textContent = el.getAttribute('data-en'); }); }catch(e){}
+
+  function fokussierbar(){ return [].slice.call(pop.querySelectorAll('a[href],button:not([disabled])')); }
+  function anderesOffen(){ return !!document.querySelector('[class*="modal"].open,.mobile-menu.open,body.menu-open'); }
+  function oeffnen(){
+    if(offen || anderesOffen()) return;
+    offen = true;
+    davor = document.activeElement;
+    htmlOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    pop.hidden = false;
+    requestAnimationFrame(function(){ pop.classList.add('open'); box.focus({preventScroll:true}); });
+  }
+  function schliessen(){
+    if(!offen) return;
+    offen = false;
+    try{ sessionStorage.setItem(KEY, '1'); }catch(e){}
+    pop.classList.remove('open');
+    document.documentElement.style.overflow = htmlOverflow;
+    setTimeout(function(){ pop.hidden = true; }, 360);
+    if(davor && davor.focus && document.contains(davor)) davor.focus({preventScroll:true});
+  }
+  pop.addEventListener('click', function(e){ if(e.target.closest('[data-gp-close],.gp-btn')) schliessen(); });
+  document.addEventListener('keydown', function(e){
+    if(!offen) return;
+    if(e.key === 'Escape'){ e.preventDefault(); schliessen(); return; }
+    if(e.key !== 'Tab') return;
+    var f = fokussierbar(); if(!f.length) return;
+    var erstes = f[0], letztes = f[f.length - 1], aktiv = document.activeElement;
+    if(!pop.contains(aktiv)){ e.preventDefault(); erstes.focus(); }
+    else if(e.shiftKey && (aktiv === erstes || aktiv === box)){ e.preventDefault(); letztes.focus(); }
+    else if(!e.shiftKey && aktiv === letztes){ e.preventDefault(); erstes.focus(); }
+  });
+
+  // Bild erst hier laden; oeffnen, sobald es da ist (spaetestens nach 3 s)
+  bild.src = bild.getAttribute('data-src');
+  var gezeigt = false;
+  function einmal(){ if(gezeigt) return; gezeigt = true; setTimeout(oeffnen, 500); }
+  if(bild.complete) einmal(); else { bild.addEventListener('load', einmal); bild.addEventListener('error', einmal); setTimeout(einmal, 3000); }
+})();
+</script>
+<!-- ══ Ende HINWEIS-POPUP ═══════════════════════════════════════════════════ -->
 
 <div class="imp-modal" id="impressum-modal">
   <div class="imp-backdrop" onclick="document.getElementById('impressum-modal').classList.remove('open')"></div>

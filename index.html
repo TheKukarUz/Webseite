@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="/assets/mikro.css?v=ea8b3092">
 <link rel="stylesheet" href="/assets/kf2.css?v=8678a833">
 <link rel="stylesheet" href="/weihnachten.css">
-<link rel="stylesheet" href="/assets/popup.css?v=04da2ba7">
+<link rel="stylesheet" href="/assets/popup.css?v=704d9904">
 <script>document.documentElement.classList.remove('no-js')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "PhysicalTherapist", "@id": "https://www.pan-physio.com/#organization", "name": "PAN Physio", "image": "https://www.pan-physio.com/assets/img/og-bild.jpg", "url": "https://www.pan-physio.com/", "email": "benedikt@pan-physio.com", "priceRange": "€€", "address": {"@type": "PostalAddress", "streetAddress": "Dragonerstraße 42a", "addressLocality": "Wels", "postalCode": "4600", "addressCountry": "AT"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "08:00", "closes": "15:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "22:00"}], "areaServed": [{"@type": "City", "name": "Wels"}, {"@type": "City", "name": "Salzburg"}], "availableLanguage": ["German", "English"], "knowsAbout": ["Physiotherapie", "Musikergesundheit", "Bewegungsanalyse", "Manuelle Therapie", "Mikronährstoffberatung", "Prävention"], "employee": {"@id": "https://www.pan-physio.com/#benedikt"}, "department": {"@type": "PhysicalTherapist", "@id": "https://www.pan-physio.com/#salzburg", "name": "PAN Physio – Praxis Salzburg", "parentOrganization": {"@id": "https://www.pan-physio.com/#organization"}, "address": {"@type": "PostalAddress", "streetAddress": "Alpenstraße 99", "addressLocality": "Salzburg", "postalCode": "5020", "addressCountry": "AT"}, "description": "Jeden zweiten Donnerstag, 9:00–13:00 Uhr (nach Vereinbarung)."}, "telephone": "+436507711308", "sameAs": ["https://www.instagram.com/pan.physio/"], "memberOf": {"@type": "Organization", "name": "Physio Austria", "url": "https://www.physioaustria.at"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Leistungen", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://www.pan-physio.com/pan-physio_25/preise.html#leistung", "name": "Physiotherapie und Bewegungstherapie", "url": "https://www.pan-physio.com/pan-physio_25/preise.html", "provider": {"@id": "https://www.pan-physio.com/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://www.pan-physio.com/pan-physio_25/hausbesuche.html#leistung", "name": "Physiotherapie als Hausbesuch", "url": "https://www.pan-physio.com/pan-physio_25/hausbesuche.html", "provider": {"@id": "https://www.pan-physio.com/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://www.pan-physio.com/pan-physio_25/musikergesundheit.html#leistung", "name": "Musikergesundheit", "url": "https://www.pan-physio.com/pan-physio_25/musikergesundheit.html", "provider": {"@id": "https://www.pan-physio.com/#organization"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://www.pan-physio.com/pan-physio_25/betriebliche-gesundheitsfoerderung.html#leistung", "name": "Betriebliche Gesundheitsförderung", "url": "https://www.pan-physio.com/pan-physio_25/betriebliche-gesundheitsfoerderung.html", "provider": {"@id": "https://www.pan-physio.com/#organization"}}}]}}, {"@type": "Person", "@id": "https://www.pan-physio.com/#benedikt", "name": "Benedikt Panić", "jobTitle": "Physiotherapeut", "worksFor": {"@id": "https://www.pan-physio.com/#organization"}, "email": "benedikt@pan-physio.com", "url": "https://www.pan-physio.com/pan-physio_25/ueber_mich.html"}, {"@type": "WebSite", "@id": "https://www.pan-physio.com/#website", "url": "https://www.pan-physio.com/", "name": "PAN Physio", "publisher": {"@id": "https://www.pan-physio.com/#organization"}, "inLanguage": ["de", "en"]}]}</script>
 </head>
@@ -552,49 +552,55 @@
 </div>
 
 
-<!-- ══ GRATIS-PHYSIO-POPUP ═══════════════════════════════════════════════════════════
-     Gilt bis 17.12.2026, 23:59 Uhr (Wiener Zeit); danach erscheint es von selbst nicht mehr (Prüfung im Browser).
-     NACH DER AKTION LÖSCHEN: diesen HTML-Block samt <script> bis "Ende GRATIS-PHYSIO-POPUP", den CSS-Block "GRATIS-PHYSIO-POPUP"
-     weiter oben und das Foto Bilder/gratis-foto.jpg. -->
-<div id="gratis-popup" class="gp" role="dialog" aria-modal="true" aria-labelledby="gp-titel" aria-describedby="gp-lead" hidden>
+<!-- ══ HINWEIS-POPUP: Praxis Wels ═════════════════════════════════════════════════════
+     Erscheint einmal pro Sitzung. Zeilen mit data-bis verschwinden ab diesem Zeitpunkt von selbst, Zeilen mit data-ab erscheinen erst dann.
+     Zum Entfernen: diese Datei leeren und neu bauen. Die frühere Geburtstagsaktion liegt im Git-Verlauf. -->
+<div id="hinweis-popup" class="gp" role="dialog" aria-modal="true" aria-labelledby="gp-titel" hidden>
   <div class="gp-backdrop" data-gp-close></div>
   <div class="gp-box" tabindex="-1">
     <button type="button" class="gp-close" data-gp-close aria-label="Schließen">&times;</button>
     <div class="gp-inhalt">
-      <p class="gp-eyebrow">Zu meinem Geburtstag</p>
-      <h2 class="gp-titel" id="gp-titel">Gratis Physiotherapie <em>für 3 Personen</em></h2>
-      <p class="gp-lead" id="gp-lead">Als Danke für ein so erfüllendes Jahr gebe ich an meinem Geburtstag etwas zurück.</p>
+      <p class="gp-eyebrow" data-en="Current information">Aktuelle Information</p>
+      <h2 class="gp-titel" id="gp-titel"><span data-en="Wels practice">Praxis Wels</span> <em data-bis="2027-01-01T00:00:00+01:00" data-en="closes on 31 December">schließt am 31. Dezember</em><em data-ab="2027-01-01T00:00:00+01:00" data-en="temporarily closed" hidden>vorübergehend geschlossen</em></h2>
+      <p class="gp-lead" data-bis="2027-01-01T00:00:00+01:00" data-en="After that, my practice in Wels will be closed temporarily. For acute appointments I can still visit you at home:">Danach ist meine Praxis in Wels vorübergehend geschlossen. Für Akuttermine komme ich noch zu Ihnen nach Hause:</p>
+      <p class="gp-lead" data-ab="2027-01-01T00:00:00+01:00" data-bis="2027-01-03T00:00:00+01:00" data-en="For acute appointments I can still visit you at home:" hidden>Für Akuttermine komme ich noch zu Ihnen nach Hause:</p>
       <ul class="gp-fakten">
-        <li><span>Wann</span>Montag, 21. Dezember 2026, Uhrzeit nach Absprache</li>
-        <li><span>Wo</span>Praxis Wels, Dragonerstraße 42a</li>
-        <li><span>Was</span>60 Minuten: Befund, Behandlung und Tipps für danach</li>
-        <li><span>Plätze</span>3 Plätze, vergeben per Zufall (dazu 2 Nachrückende)</li>
-        <li><span>Anmeldung</span>bis Donnerstag, 17. Dezember 2026, 23:59 Uhr</li>
+        <li data-bis="2027-01-02T00:00:00+01:00"><span data-en="Upper Austria">Oberöster&shy;reich</span><div data-en="Home visits for acute appointments until 1 January 2027">Hausbesuche für Akuttermine bis 1. Jänner 2027</div></li>
+        <li data-bis="2027-01-03T00:00:00+01:00"><span>Salzburg</span><div data-en="Home visits for acute cases on 2 January 2027">Hausbesuche für akute Fälle am 2. Jänner 2027</div></li>
+        <li><span data-en="Practice">Praxis</span><div data-en="The Salzburg practice (Alpenstraße 99) remains for now">Die Praxis in Salzburg (Alpenstraße 99) bleibt vorerst bestehen</div></li>
       </ul>
-      <a class="gp-btn" href="https://forms.gle/Xm1De6zS9dKGVHj1A" target="_blank" rel="noopener">Jetzt anmelden</a>
-      <p class="gp-klein">Ersetzt keine ärztliche Untersuchung, Heilerfolge werden nicht versprochen. Teilnahme ab 18 Jahren, kein Rechtsanspruch, Bedingungen im Formular.</p>
+      <p class="gp-nachsatz"><span data-en="I will keep developing the">Die</span> <a href="/pan-physio_25/wissen.html" data-en="knowledge platform">Wissensplattform</a> <span data-en="as far as I am able. For urgent questions and concerns, I am still happy to be available.">wird nach meinen Möglichkeiten weiterentwickelt. Für dringende Fragen und Anliegen bin ich gerne noch verfügbar.</span></p>
+      <div class="gp-knoepfe">
+        <a class="gp-btn" href="tel:+436507711308" data-en="Call me">Anrufen</a>
+        <a class="gp-btn zweit" href="/#kontakt" data-en="Send a message">Nachricht schreiben</a>
+      </div>
+      <p class="gp-klein">+43 650 7711308 &middot; benedikt@pan-physio.com</p>
     </div>
-    <div class="gp-bild"><img data-src="/Bilder/gratis-foto.jpg" width="800" height="1200" decoding="async" alt="Benedikt Panić lächelt und behandelt in der Praxis den Nacken einer entspannt liegenden Person"></div>
+    <div class="gp-bild"><img data-src="/assets/img/praxis-wels.jpg" width="1000" height="563" decoding="async" alt="Zeichnung des Ledererturms in Wels"></div>
   </div>
 </div>
 <script>
 (function(){
-  // Bis 17.12.2026, 23:59 Uhr Wiener Zeit (= vor 18.12.2026, 00:00 Uhr +01:00). Danach erscheint das Pop-up nie mehr.
-  if(new Date() >= new Date('2026-12-18T00:00:00+01:00')) return;
-  var KEY = 'pan-gratis-popup-gesehen';   // sessionStorage: pro Sitzung nur einmal, kein Cookie, kein Tracking
+  var KEY = 'pan-wels-hinweis-gesehen';   // sessionStorage: pro Sitzung nur einmal, kein Cookie, kein Tracking
   try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
-  if(/^#(impressum|datenschutz)$/.test(location.hash)) return;   // Aufruf aus der Wissensplattform: dort öffnet sich das Fenster, nicht dazwischenfunken
-  var pop = document.getElementById('gratis-popup');
+  if(/^#(impressum|datenschutz)$/.test(location.hash)) return;
+  if(/[?&]anliegen=/.test(location.search)) return;   // gezielter Sprung ins Kontaktformular: nicht dazwischenfunken
+  var pop = document.getElementById('hinweis-popup');
   if(!pop) return;
-  var box = pop.querySelector('.gp-box');
-  var bild = pop.querySelector('img');
-  var offen = false, davor = null, htmlOverflow = '';
+  var box = pop.querySelector('.gp-box'), bild = pop.querySelector('img');
+  var offen = false, davor = null, htmlOverflow = '', jetzt = new Date();
+
+  // Zeitabhaengige Zeilen (Wiener Zeit)
+  [].forEach.call(pop.querySelectorAll('[data-bis],[data-ab]'), function(el){
+    var bis = el.getAttribute('data-bis'), ab = el.getAttribute('data-ab');
+    if((bis && jetzt >= new Date(bis)) || (ab && jetzt < new Date(ab))) el.parentNode.removeChild(el); else el.hidden = false;
+  });
+  try{ if(localStorage.getItem('pan-lang') === 'en') [].forEach.call(pop.querySelectorAll('[data-en]'), function(el){ el.textContent = el.getAttribute('data-en'); }); }catch(e){}
 
   function fokussierbar(){ return [].slice.call(pop.querySelectorAll('a[href],button:not([disabled])')); }
-  function anderesOffen(){ return !!document.querySelector('[class*="modal"].open,#egg-modal.open,.mobile-menu.open'); }
-
+  function anderesOffen(){ return !!document.querySelector('[class*="modal"].open,.mobile-menu.open,body.menu-open'); }
   function oeffnen(){
-    if(offen || anderesOffen()) return;   // z. B. Impressum über #impressum geöffnet: nicht dazwischenfunken
+    if(offen || anderesOffen()) return;
     offen = true;
     davor = document.activeElement;
     htmlOverflow = document.documentElement.style.overflow;
@@ -611,11 +617,7 @@
     setTimeout(function(){ pop.hidden = true; }, 360);
     if(davor && davor.focus && document.contains(davor)) davor.focus({preventScroll:true});
   }
-
-  pop.addEventListener('click', function(e){
-    if(e.target.closest('[data-gp-close]')) schliessen();
-    else if(e.target.closest('.gp-btn')) setTimeout(schliessen, 0);   // das Formular öffnet in neuem Tab
-  });
+  pop.addEventListener('click', function(e){ if(e.target.closest('[data-gp-close],.gp-btn')) schliessen(); });
   document.addEventListener('keydown', function(e){
     if(!offen) return;
     if(e.key === 'Escape'){ e.preventDefault(); schliessen(); return; }
@@ -627,15 +629,14 @@
     else if(!e.shiftKey && aktiv === letztes){ e.preventDefault(); erstes.focus(); }
   });
 
-  // Das Foto wird erst hier geladen: nach Ablauf oder bei schon gesehenem Pop-up wird nichts übertragen.
-  // Öffnen, sobald das Foto da ist (spätestens nach 3 s), unabhängig davon, wie lange die übrige Seite noch lädt.
+  // Bild erst hier laden; oeffnen, sobald es da ist (spaetestens nach 3 s)
   bild.src = bild.getAttribute('data-src');
   var gezeigt = false;
-  function einmal(){ if(gezeigt) return; gezeigt = true; setTimeout(oeffnen, 700); }
+  function einmal(){ if(gezeigt) return; gezeigt = true; setTimeout(oeffnen, 500); }
   if(bild.complete) einmal(); else { bild.addEventListener('load', einmal); bild.addEventListener('error', einmal); setTimeout(einmal, 3000); }
 })();
 </script>
-<!-- ══ Ende GRATIS-PHYSIO-POPUP ═══════════════════════════════════════════════════ -->
+<!-- ══ Ende HINWEIS-POPUP ═══════════════════════════════════════════════════ -->
 
 <script src="/assets/translations.js?v=57ba92b7"></script>
 <script src="/assets/t-leistung.js?v=f70bdd5a"></script>

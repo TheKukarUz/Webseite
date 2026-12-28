@@ -30,6 +30,7 @@ def page(name, title, desc, kopf_aktiv, inhalt, modals="", extra_t="", extra_js=
     h = HEAD.replace("<title>PAN Physio — Physiotherapie in Wels &amp; Salzburg</title>", "<title>%s</title>" % title)
     h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, h)
     h += '<div id="progress"></div>\n\n' + kopf + '<main id="main">\n' + inhalt + '</main>\n\n' + fuss + '\n\n'
+    h = h.replace("</head>", '<link rel="stylesheet" href="popup.css">\n</head>', 1) + (N/"popup.html").read_text(encoding="utf-8") + "\n"
     h += (N/"modal-impressum.html").read_text(encoding="utf-8") + "\n" + (N/"modal-datenschutz.html").read_text(encoding="utf-8") + "\n" + modals
     h += LOGO_SCRIPTS.replace("{{EXTRA_T}}", extra_t).replace("{{EXTRA_JS}}", extra_js)
     (N/name).write_text(h, encoding="utf-8"); print(name, len(h)//1024, "KB")
