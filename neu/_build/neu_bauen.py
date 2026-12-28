@@ -37,11 +37,10 @@ def oz(rows):
             n = f'<small data-lang="praxis-vereinbarung">nach Vereinbarung</small>' if note=="v" else (f'<small data-lang="praxis-sbg-note">jeden zweiten Donnerstag</small>' if note=="sbg" else "")
             out += f'<span class="tag" data-lang="{tagkey}">{tag}</span><div class="zeit">{zeit}{n}</div>\n'
     return out
-oz_w = oz([("praxis-mo","Montag",None,""),("praxis-di","Dienstag",None,""),("praxis-mi","Mittwoch","8:00 – 15:00 Uhr",""),("praxis-do","Donnerstag",None,""),("praxis-fr","Freitag","8:00 – 22:00 Uhr",""),("praxis-sa","Samstag","8:00 – 22:00 Uhr","v"),("praxis-so","Sonntag","8:00 – 22:00 Uhr","v")])
 oz_s = oz([("praxis-do","Donnerstag","9:00 – 13:00 Uhr","sbg")])
 
 html = open(Path(__file__).parent/"neu_vorlage.html", encoding="utf-8").read()
-for k,v in {"{{LOGO}}":logo,"{{LEISTUNGEN}}":lz,"{{REZENSIONEN}}":rz,"{{WELS_DESC}}":pd["praxis-wels-desc"],"{{SBG_DESC}}":pd["praxis-sbg-desc"],"{{OZ_WELS}}":oz_w,"{{OZ_SBG}}":oz_s,
+for k,v in {"{{LOGO}}":logo,"{{LEISTUNGEN}}":lz,"{{REZENSIONEN}}":rz,"{{WELS_DESC}}":pd["praxis-wels-desc"],"{{SBG_DESC}}":pd["praxis-sbg-desc"],"{{OZ_SBG}}":oz_s,
             "{{EXTRA_CSS}}":'<link rel="stylesheet" href="popup.css">' + chr(10),"{{POPUP}}":(N/"popup.html").read_text(encoding="utf-8") + chr(10),"{{M_IMPRESSUM}}":modal("impressum"),"{{M_DATENSCHUTZ}}":modal("datenschutz"),"{{M_GUTSCHEIN}}":modal("gutschein"),"{{M_LEISTUNG}}":modal("leistung")}.items():
     assert k in html, k
     html = html.replace(k, v)
@@ -51,6 +50,8 @@ daten = json.loads(re.search(r">(.*)</script>", ld, re.S).group(1))
 B = "https://www.pan-physio.com/"
 praxis = daten["@graph"][0]
 praxis["telephone"] = "+436507711308"
+praxis.pop("openingHoursSpecification", None)   # Praxis Wels ab 1.1.2027 vorübergehend zu
+praxis["description"] = "Praxis Wels ab 1. Jänner 2027 vorübergehend geschlossen. Praxis Salzburg weiterhin geöffnet, jeden zweiten Donnerstag."
 praxis["sameAs"] = ["https://www.instagram.com/pan.physio/"]
 praxis["memberOf"] = {"@type": "Organization", "name": "Physio Austria", "url": "https://www.physioaustria.at"}
 LEISTUNGEN = [("Physiotherapie und Bewegungstherapie", "pan-physio_25/preise.html"), ("Physiotherapie als Hausbesuch", "pan-physio_25/hausbesuche.html"),

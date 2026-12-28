@@ -632,3 +632,4 @@ a.pb-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 .x-fakt dt{font-family:var(--head);font-size:21px;}
 .x-fakt dd{margin:0;line-height:1.75;color:var(--ink2);}
 @media (max-width:800px){.x-fakt{grid-template-columns:1fr;}}
+.praxis-status{padding:11px 16px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--card);font-size:14.5px;line-height:1.55;color:var(--ink);}
