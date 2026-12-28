@@ -45,3 +45,5 @@
 .gp [hidden]{display:none;}
 .gp-nachsatz{margin-top:16px;font-size:14.5px;line-height:1.65;color:var(--ink2);}
 .gp-nachsatz a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.gp-akut{padding:14px 18px;border-left:3px solid var(--accent);border-radius:0 14px 14px 0;background:var(--card);font-size:15.5px;line-height:1.65;color:var(--ink);}
+.gp-lead{margin-bottom:18px;}
