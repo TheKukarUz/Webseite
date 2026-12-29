@@ -38,8 +38,8 @@ EN.update({"x-h-eyebrow": "Wels & Salzburg", "x-h-h1": "Physiotherapy as a <em>h
            "x-h-lead": "Therapeutic care in your familiar surroundings. Especially useful with limited mobility, after surgery, or when getting to the practice causes additional stress."})
 inhalt += '<section class="sec" style="padding-top:36px"><div class="wrap">\n'
 inhalt += zeile("01", "x-h-wann", "Wann ein Hausbesuch sinnvoll ist", "When a home visit makes sense",
-    '<p class="praxis-status">' + T("x-h-zurzeit", "Bis Mitte April 2027 bin ich in persönlicher Weiterbildung. Hausbesuche sind in dieser Zeit nur auf Anfrage möglich.",
-                                   "I am away for personal further training until mid-April 2027. During this time home visits are possible on request only.", "span") + '</p>'
+    '<p class="praxis-status">' + T("x-h-zurzeit", "Hausbesuche sind bis 2. Jänner 2027 auf Anfrage möglich.",
+                                   "Home visits are possible on request until 2 January 2027.", "span") + '</p>'
     + absatz("x-h-p1", "Manche Situationen machen den Weg in eine Praxis schwierig oder unnötig stressig. Deshalb können Behandlungen auch direkt bei Ihnen zuhause stattfinden.",
            "Some situations make travelling to a clinic difficult or unnecessarily stressful. For this reason, treatment can also take place directly in your own home.")
     + absatz("x-h-p2", "Hausbesuche ermöglichen eine besonders persönliche Betreuung in gewohnter Umgebung und schaffen gleichzeitig mehr Flexibilität und Komfort im Alltag.",
@@ -97,7 +97,7 @@ fakten = [
     fakt("x-k-verband", "Berufsverband", "Professional body", w("x-v-verband", "Mitglied bei Physio Austria", "Member of Physio Austria")),
     fakt("x-k-wels", "Praxis Wels", "Practice Wels", 'Dragonerstraße 42a, 4600 Wels<br>' + w("x-v-wels", "Ab 1. Jänner 2027 vorübergehend geschlossen", "Temporarily closed from 1 January 2027")),
     fakt("x-k-sbg", "Praxis Salzburg", "Practice Salzburg", 'Alpenstraße 99, 5020 Salzburg<br>' + w("x-v-sbg", "Jeden zweiten Donnerstag, 9–13 Uhr. Termine derzeit relativ rasch möglich.", "Every other Thursday, 9–13. Appointments currently available fairly quickly.")),
-    fakt("x-k-haus", "Hausbesuche", "Home visits", '<a class="textlink" href="hausbesuche.html">' + w("x-v-haus", "Bis Mitte April 2027 nur auf Anfrage", "Until mid-April 2027 on request only") + '</a>'),
+    fakt("x-k-haus", "Hausbesuche", "Home visits", '<a class="textlink" href="hausbesuche.html">' + w("x-v-haus", "Bis 2. Jänner 2027 auf Anfrage", "On request until 2 January 2027") + '</a>'),
     fakt("x-k-leist", "Leistungen", "Services", w("x-v-leist", "Physiotherapie und Bewegungstherapie, Hausbesuche, Regeneration und Gesundheitsfaktoren, Motivational Interviewing, betriebliche Gesundheitsförderung", "Physiotherapy and exercise therapy, home visits, recovery and health factors, motivational interviewing, workplace health promotion")),
     fakt("x-k-schwer", "Schwerpunkt", "Focus", '<a class="textlink" href="musikergesundheit.html">' + w("x-v-schwer", "Musikergesundheit", "Musicians’ health") + '</a>'),
     fakt("x-k-preise", "Preise", "Prices", w("x-v-preise", "Praxis 55 / 75 / 95 €, Hausbesuch 80 / 100 / 125 € (30 / 45 / 60 Minuten); Unternehmen auf Anfrage", "Practice €55 / 75 / 95, home visit €80 / 100 / 125 (30 / 45 / 60 minutes); companies on request")),

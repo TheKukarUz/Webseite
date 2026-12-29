@@ -141,7 +141,7 @@ const PRAXIS_INFO = {
       q1:'Womit kann ich Ihnen helfen?', q1s:'Tippen Sie auf eine Möglichkeit.',
       o_wels:'Physiotherapie in Wels', o_wels_s:'Schließt am 31. Dezember',
       o_salz:'Physiotherapie in Salzburg', o_salz_s:'Jeden 2. Donnerstag · rasch Termine',
-      o_haus:'Hausbesuch', o_haus_s:'Bis Mitte April 2027 auf Anfrage',
+      o_haus:'Hausbesuch', o_haus_s:'Bis 2. Jänner 2027 auf Anfrage',
       o_gut:'Gutschein', o_gut_s:'Gesundheit schenken',
       o_bgf:'Für Unternehmen', o_bgf_s:'Betriebliche Gesundheitsförderung',
       q2w:'Wann soll es losgehen?', q2ws:'Ein Wunsch genügt, den Rest klären wir.',
@@ -181,7 +181,7 @@ const PRAXIS_INFO = {
       q1:'How can I help you?', q1s:'Tap one of the options.',
       o_wels:'Physiotherapy in Wels', o_wels_s:'Closes on 31 December',
       o_salz:'Physiotherapy in Salzburg', o_salz_s:'Every 2nd Thursday · short wait',
-      o_haus:'Home visit', o_haus_s:'On request until mid-April 2027',
+      o_haus:'Home visit', o_haus_s:'On request until 2 January 2027',
       o_gut:'Gift voucher', o_gut_s:'Give the gift of health',
       o_bgf:'For companies', o_bgf_s:'Workplace health promotion',
       q2w:'When would you like to start?', q2ws:'One wish is enough, I will take care of the rest.',
@@ -251,8 +251,9 @@ const PRAXIS_INFO = {
   };
 
   // ── Schritte ──
+  const gibtEs = l => !((l === 'praxis-wels' && new Date() >= new Date('2027-01-01T00:00:00+01:00')) || (l === 'hausbesuch' && new Date() >= new Date('2027-01-03T00:00:00+01:00')));
   function schrittAnliegen(){
-    const o = [['praxis-wels','o_wels','o_wels_s','pin'], ['praxis-salzburg','o_salz','o_salz_s','pin'], ['hausbesuch','o_haus','o_haus_s','home'], ['gutschein','o_gut','o_gut_s','gift'], ['betrieb','o_bgf','o_bgf_s','firma']].filter(x => x[0] !== 'praxis-wels' || new Date() < new Date('2027-01-01T00:00:00+01:00'));   // Praxis Wels: ab 2027 vorübergehend zu
+    const o = [['praxis-wels','o_wels','o_wels_s','pin'], ['praxis-salzburg','o_salz','o_salz_s','pin'], ['hausbesuch','o_haus','o_haus_s','home'], ['gutschein','o_gut','o_gut_s','gift'], ['betrieb','o_bgf','o_bgf_s','firma']].filter(x => gibtEs(x[0]));   // Praxis Wels ab 2027 zu, Hausbesuche ab 3.1.2027 keine mehr
     return h3(tx('q1')) + sub(tx('q1s')) + '<div class="kf2-opts zwei" role="radiogroup" aria-labelledby="kf2-h">' +
       o.map(x => card('leistung', x[0], tx(x[1]), tx(x[2]), x[3], S.leistung === x[0])).join('') + '</div>' + fehlerBox + go(tx('weiter'), true);
   }
@@ -560,5 +561,5 @@ const PRAXIS_INFO = {
 
   render(false);
   // Aufruf von der Preise-Seite: index.html?anliegen=betrieb#kontakt waehlt gleich "Betriebliche Gesundheitsfoerderung" vor
-  try{ const a = new URLSearchParams(location.search).get('anliegen'); if(['betrieb','hausbesuch'].includes(a)) window.addEventListener('load', () => setTimeout(() => window.kf2Waehle(a), 150)); }catch(e){}
+  try{ const a = new URLSearchParams(location.search).get('anliegen'); if(['betrieb','hausbesuch'].includes(a) && gibtEs(a)) window.addEventListener('load', () => setTimeout(() => window.kf2Waehle(a), 150)); }catch(e){}
 })();
